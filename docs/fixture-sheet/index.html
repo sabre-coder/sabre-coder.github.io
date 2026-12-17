@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d3wSrIjxxmaum/9udCmHhh/vSSBS07c7rcFiIcGgnAY='; style-src 'sha256-prkEle/AnQ1V6jPrnzNkuLQyfi/N3cs8xYxvCJp0aH0='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Make a printable sports schedule from CSV or spreadsheet rows. Convert game times to local dates, check daylight saving changes and save a PDF or PNG.">
+<title>Fixture Sheet · Sports schedule and match time converter</title>
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+:root{font:16px/1.44 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#122842;background:#fffdf8;--ink:#122842;--accent:#f76a39;--rule:#ced5d7;--quiet:#435872;--mono:Menlo,Consolas,monospace}
+body,h1,h2,p,fieldset,legend,pre{margin:0}
+[hidden]{display:none!important}
+.wrap{width:min(1150px,90%);margin-inline:auto}
+header{border-bottom:1px solid var(--rule)}
+.bar,.cap,.strip,.mini,nav,.brand,.tick,.actions,footer,.return{display:flex;align-items:center;gap:14px}
+.bar,.cap,.strip,footer{justify-content:space-between;flex-wrap:wrap}
+header .bar{min-height:76px;padding:10px 0}
+.brand{font-size:23px;font-weight:820;gap:10px;letter-spacing:-1.05px}
+nav{gap:22px}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select,summary,input[type=radio],input[type=checkbox]{cursor:pointer}
+button,select,input,textarea{border-radius:7px;border:1px solid #8493a2}
+a,.link,summary{color:#143958;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#7794a7;font-weight:650}
+.link{background:none;border:0;padding:4px 0;border-radius:2px;font-size:inherit}
+a:hover,.link:hover,summary:hover{text-decoration-color:var(--accent);color:#9d3913}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #1262c0;outline-offset:3px}
+nav,footer,.tick,.hint,.message,.notice,summary{font-size:14px}
+button:not(.link){font-weight:680;min-height:44px;padding:10px 17px;line-height:1.1;border:1.5px solid var(--ink)}
+.primary{background:var(--ink);color:white}
+.primary:hover{background:#214c76}
+.secondary,select,input,textarea{background:white}
+.secondary:hover{background:#fff1dd}
+button[disabled]{cursor:not-allowed;opacity:.55}
+.columns{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(36px,6vw,86px);align-items:start;padding:34px 0 36px}
+.columns>*{min-width:0}
+#controls{padding-top:14px}
+.kicker,.cap span{font:700 12px/1.45 var(--mono);letter-spacing:1.1px}
+.kicker span{vertical-align:-1px;display:inline-block;background:repeating-linear-gradient(90deg,var(--accent),var(--accent) 4px,transparent 4px,transparent 7px);width:30px;height:11px;transform:skew(-20deg);margin-right:7px}
+h1{font-size:clamp(36px,4vw,56px);line-height:1.05;letter-spacing:-.058em;margin:12px 0 14px}
+h2{font-size:22px;line-height:1.15;letter-spacing:-.7px}
+.intro{font-size:17px;max-width:49ch;color:var(--quiet);margin-bottom:24px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields.multi{grid-template-columns:repeat(3,minmax(0,1fr))}
+label,legend{font-size:14px;font-weight:650}
+input,select,textarea{display:block;width:100%;min-width:0;line-height:1.3;padding:10px;font-size:16px;font-weight:450;margin:7px 0 0}
+select{min-height:44px;padding:8px}
+#output-fields{margin-top:14px}
+.strip{margin-top:17px;gap:0 13px}
+.mini{font-size:13px;gap:13px;flex-wrap:wrap}
+.hint,.message,.notice,footer{color:var(--quiet)}
+.hint{margin:4px 0 8px}
+textarea{font:13px/1.65 var(--mono);padding:12px;resize:vertical;min-height:128px;white-space:pre;overflow:auto;tab-size:2}
+[aria-invalid=true]{border-color:#af2818}
+.message{margin:7px 0 0;min-height:20px}
+[data-error=true]{color:#952015;font-weight:600}
+.modes{padding:0;border:0;margin-top:16px;min-inline-size:0}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
+.switch label{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 6px;border:1px solid #8493a2;background:white;border-radius:7px;cursor:pointer}
+.switch label:has(:checked){background:#e5eef3;border-color:#102640;box-shadow:inset 0 0 0 1px #102640}
+small{font-size:12px;color:#215936}
+input[type=checkbox],input[type=radio]{width:17px;height:17px;flex-shrink:0;accent-color:#164d77;margin:0}
+.tick{gap:10px;margin:19px 0;align-items:flex-start;cursor:pointer;font-weight:500}
+.tick input{margin-top:2px}
+.notice{border-left:3px solid var(--accent);padding-left:14px}
+.notice .link{padding:0}
+#result{padding:23px 28px 18px;background:#e8efee;border:1px solid #c6d4d3;border-radius:14px}
+.cap{margin-bottom:20px;gap:7px}
+.cap h2{font-size:18px}
+.cap span{font-size:11px;letter-spacing:.6px}
+.proof{margin:auto;width:min(95%,408px);aspect-ratio: .72;background:#fffdf6;box-shadow:0 15px 34px #17354518,0 1px 4px #17354526;display:grid;place-items:center}
+#empty{padding:25px;text-align:center;color:var(--quiet)}
+canvas{display:block;width:100%;height:auto}
+.actions{gap:9px;margin-top:24px;flex-wrap:wrap}
+.actions>*{flex:1;min-width:0}
+.actions select{flex:0.8;margin:0;min-width:99px}
+.actions button{white-space:nowrap;min-width:108px}
+#export-note{font-size:13px;text-align:center}
+details{margin-top:9px}
+summary{padding:5px 0;width:fit-content}
+pre,code{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.6}
+pre{margin-top:12px}
+.jump{display:none}
+footer{font-size:13px;border-top:1px solid var(--rule);padding:18px 0 27px}
+dialog{padding:26px;border:1px solid #c3ced2;border-radius:12px;max-width:min(94%,590px);background:#fffdf7;color:inherit;box-shadow:0 15px 60px #081c3740;font-size:15px;max-height:87dvh}
+dialog::backdrop{background:#122842b3}
+dialog p,dialog li{margin:13px 0}
+dialog ul{padding-left:20px}
+dialog pre,.pay{border:1px solid var(--rule);padding:12px;background:white;border-radius:6px}
+.pay{display:flex;gap:12px;align-items:center;margin:11px 0}
+.pay img{width:128px;max-width:45%;image-rendering:pixelated;height:auto}
+.pay code{display:block;margin-top:3px;user-select:all}
+.pay div{min-width:0}
+.return{flex-wrap:wrap}
+#new-game>label{display:block;margin-top:16px}
+#new-game input{min-height:44px;max-width:100%}
+#new-game{max-width:min(94%,460px)}
+#new-game .fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#game-error{color:#922213;font-weight:600}
+@media(max-width:390px){#new-game .fields{grid-template-columns:1fr}}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1050px){
+.wrap{width:93%}.columns{gap:32px}#result{padding:20px}
+.fields.multi{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:870px){
+.wrap{width:min(92%,596px)}.columns{grid-template-columns:100%;padding-top:24px;gap:24px}
+#controls{padding-top:0}.jump{display:inline-block;font-size:14px;margin-bottom:20px}
+#result .jump{margin:16px 0 0}.intro{margin-bottom:7px}
+h1{font-size:clamp(33px,8vw,48px)}.proof{width:min(98%,416px)}
+}
+@media(max-width:480px){
+header .bar,nav{gap:6px 15px}header .bar{padding-block:12px}
+.brand{font-size:20px;gap:6px}.brand svg{width:29px;height:29px}
+nav,.mini{font-size:13px}nav{gap:12px}
+#result{padding:15px}.cap{margin-bottom:16px}.cap h2{font-size:16px}
+.actions{display:grid;grid-template-columns:1fr 1fr;margin-top:18px}
+.actions select{grid-column:span 2}.actions button{min-width:0;padding-inline:6px}
+textarea{font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:190px}.fields{gap:10px}
+dialog{padding:18px}.pay{flex-direction:column;align-items:flex-start}.pay img{max-width:100%;align-self:center}
+}
+@media(max-width:365px){
+.fields,.fields.multi,.switch{grid-template-columns:minmax(0,1fr)}
+.switch{gap:5px}.actions{gap:6px}.actions button{font-size:14px}
+}
+@media(forced-colors:active){button,.switch label{border:1px solid ButtonText}}</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg viewBox="0 0 44 44" width="35" height="35" aria-hidden="true"><g transform="rotate(-22 22 22)" fill="none" stroke="#112940" stroke-width="2.4"><circle cx="22" cy="22" r="20" fill="#ff693c"/><path d="M2 22H42M22 2V42M9 7Q27 22 9 37M35 7Q17 22 35 37"/></g></svg>Fixture Sheet</div>
+    <nav aria-label="Resources"><button class="link" id="guide" type="button">Format guide</button>
+
+    <a href="https://github.com/sabre-coder/fixture-sheet" rel="noreferrer">Source</a></nav>
+  </div>
+</header>
+<main class="wrap columns">
+  <section aria-labelledby="heading" id="controls">
+    <p class="kicker"><span aria-hidden="true"></span> SPORTS SCHEDULE MAKER</p>
+    <h1 id="heading">Local match times</h1>
+    <p class="intro">Add up to ten games or paste a schedule. Pick a city and print local dates and times. Your fixtures stay in this tab.</p>
+    <a class="jump" href="#result">Jump to preview ↓</a>
+    <noscript>Use a browser with JavaScript to create a sheet.</noscript>
+    <div class="fields">
+      <label for="title">Sheet title
+        <input id="title" maxlength="32" autocomplete="off" value="Autumn Cup">
+      </label>
+      <label for="from">Times entered in
+        <select id="from"></select>
+      </label>
+    </div>
+    <div class="strip"><label for="fixtures">Fixtures</label><div class="mini">
+      <button type="button" id="add-game" class="link">Add game</button>
+      <button type="button" id="blank" class="link">Clear rows</button>
+      <button type="button" id="restore" class="link">Use example</button>
+      <button type="button" id="undo" hidden class="link">Undo</button>
+    </div></div>
+    <p class="hint" id="format">Date, time, match, venue (optional). Paste comma or tab columns.</p>
+    <textarea rows="7" id="fixtures" wrap="soft" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="format feedback" placeholder="2027-03-20,18:30,Blues v Hawks,Bay Oval">date,time,match,venue
+2027-03-20,18:30,North Shore v Foxes,Bay Oval
+2027-03-21,16:30,Swifts v Mariners,Hill Park
+2027-03-27,14:00,Foxes v Swifts,Harbour Ground
+2027-03-28,16:30,Mariners v North Shore,Bay Oval
+2027-04-03,19:00,North Shore v Swifts,Hill Park
+2027-04-04,16:30,Foxes v Mariners,Harbour Ground</textarea>
+    <p class="message" id="feedback" role="status"></p>
+
+    <div class="fields" id="output-fields">
+      <label for="city">Show local times in<select id="city"></select></label>
+
+      <label for="theme">Colours<select id="theme"><option value="court">Court blue</option><option value="club">Mulberry</option><option value="ink">Black &amp; white</option></select></label>
+    </div>
+    <label class="tick"><input type="checkbox" checked id="credit">Include a link to the free editor on the sheet</label>
+
+  </section>
+  <section id="result" aria-labelledby="output-title">
+    <div class="cap"><h2 id="output-title">Print preview</h2><span id="kind"></span></div>
+    <div class="proof">
+      <canvas id="sheet" width="2160" height="3000" role="img" aria-label="Match schedule. The text version follows below."></canvas>
+      <div hidden id="empty">Check the highlighted input to see the updated preview.</div>
+    </div>
+    <div class="actions">
+      <label for="paper" class="sr">Paper size</label>
+      <select id="paper"><option>A4</option><option value="Letter">US Letter</option></select>
+      <button type="button" class="primary" id="pdf" disabled>Save PDF</button>
+      <button type="button" class="secondary" id="png" disabled>Save PNG</button>
+    </div>
+    <p class="message" role="status" id="export-note"></p>
+    <details id="text"><summary>View text schedule</summary><pre id="plain"></pre></details>
+    <a class="jump" href="#controls">Back to fixtures ↑</a>
+  </section>
+</main>
+<footer class="wrap"><span>Use your own fixtures. Check dates and changes before sharing.</span>
+  <a href="https://github.com/sabre-coder/fixture-sheet/blob/main/LICENSE.md" rel="noreferrer">Use terms</a>
+
+</footer>
+<dialog id="new-game" aria-labelledby="game-title">
+ <div class="bar"><h2 id="game-title">Add game</h2><button type="button" class="secondary close">Cancel</button></div>
+ <p id="replaces"></p>
+ <p>Enter the kickoff in <strong id="zone"></strong>. Change this city under “Times entered in” before adding a game.</p>
+ <div class="fields">
+   <label for="date">Local date<input id="date" type="date" min="2000-01-01" max="2099-12-31" required></label>
+   <label for="time">Local time<input id="time" type="time" step="60" required></label>
+ </div>
+ <label for="match">Match<input id="match" autocomplete="off" placeholder="Blues v Hawks" required></label>
+ <label for="place">Venue (optional)<input id="place" autocomplete="off" placeholder="Bay Oval"></label>
+ <label id="which" hidden for="offset">Choose the right clock offset<select id="offset"></select></label>
+ <p id="game-error" role="alert"></p>
+ <button class="primary" type="button" id="append">Add to sheet</button>
+</dialog>
+<dialog id="help" aria-labelledby="help-title">
+ <div class="bar"><h2 id="help-title">Format guide</h2><button type="button" class="secondary close">Close</button></div>
+ <p>Copy up to ten rows from a spreadsheet or enter one game per line. Use the local date and time at the <strong>same source city</strong> for every game. Choose that city under “Times entered in”. A fixture is a scheduled game.</p>
+ <pre>date,time,match,venue
+2027-03-20,18:30,Blues v Hawks,Bay Oval
+2027-03-21,16:30,Swifts v Mariners</pre>
+ <ul>
+   <li>Use year-month-day and 24-hour time. Include the header or leave it out. Use 2000–2099. The result is sorted by kickoff.</li>
+   <li>Separate cells with commas or tabs. In comma-separated rows, quote a venue with a comma, like <code>"Field 3, West"</code>. Avoid extra columns and line breaks inside a cell.</li>
+   <li>Use up to 26 characters for the title, 38 for a match and 28 for a venue. Wide letters may need shorter wording. Review the preview for missing characters.</li>
+   <li>When clocks go back, a time may occur twice. Choose the correct UTC offset, such as <code>02:30+11:00</code> or <code>02:30+10:00</code> for Sydney on 4 April 2027. Use UTC for rows with a Z suffix. A skipped time needs correction.</li>
+   <li>Each printed date is local to its column. Keep your browser’s time zone rules current and recheck future fixtures.</li>
+ </ul>
+ <p>Print the PDF on the selected paper at actual size. The full PNG is 2,160 × 3,000 pixels. These exports are images. Use the text version for an accessible alternative.</p>
+ <p>Nothing is uploaded. Changing a setting updates the preview. Closing the tab discards changes. Keep private details out of shared exports.</p>
+</dialog>
+
+<script>// Fixture Sheet · time conversion and spreadsheet reader · MIT
+'use strict';
+const Schedule = (() => {
+  // Modern civil time in the listed locations. See the Vancouver fix below.
+  const places = Object.freeze({
+    'UTC':'UTC', 'Adelaide':'Australia/Adelaide', 'Amsterdam':'Europe/Amsterdam',
+    'Auckland':'Pacific/Auckland', 'Bangkok':'Asia/Bangkok', 'Barcelona':'Europe/Madrid',
+    'Berlin':'Europe/Berlin', 'Bogotá':'America/Bogota', 'Brisbane':'Australia/Brisbane',
+    'Buenos Aires':'America/Argentina/Buenos_Aires', 'Cairo':'Africa/Cairo',
+    'Cape Town':'Africa/Johannesburg', 'Chatham':'Pacific/Chatham', 'Chicago':'America/Chicago',
+    'Christchurch':'Pacific/Auckland', 'Colombo':'Asia/Colombo', 'Dallas':'America/Chicago',
+    'Darwin':'Australia/Darwin', 'Delhi':'Asia/Kolkata', 'Denver':'America/Denver',
+    'Dhaka':'Asia/Dhaka', 'Dubai':'Asia/Dubai', 'Dublin':'Europe/Dublin',
+    'Honolulu':'Pacific/Honolulu', 'Hong Kong':'Asia/Hong_Kong', 'Istanbul':'Europe/Istanbul',
+    'Jakarta':'Asia/Jakarta', 'Johannesburg':'Africa/Johannesburg', 'Kathmandu':'Asia/Kathmandu',
+    'Kolkata':'Asia/Kolkata', 'Kuala Lumpur':'Asia/Kuala_Lumpur', 'Lagos':'Africa/Lagos',
+    'London':'Europe/London', 'Lord Howe':'Australia/Lord_Howe', 'Los Angeles':'America/Los_Angeles',
+    'Madrid':'Europe/Madrid', 'Manila':'Asia/Manila', 'Melbourne':'Australia/Melbourne',
+    'Mexico City':'America/Mexico_City', 'Montreal':'America/Toronto', 'Mumbai':'Asia/Kolkata',
+    'Nairobi':'Africa/Nairobi', 'New York':'America/New_York', 'Paris':'Europe/Paris',
+    'Perth':'Australia/Perth', 'Phoenix':'America/Phoenix', 'Rio':'America/Sao_Paulo',
+    'Rome':'Europe/Rome', 'San Francisco':'America/Los_Angeles', 'São Paulo':'America/Sao_Paulo',
+    'Seoul':'Asia/Seoul', 'Shanghai':'Asia/Shanghai', 'Singapore':'Asia/Singapore',
+    'Sydney':'Australia/Sydney', 'Tokyo':'Asia/Tokyo', 'Toronto':'America/Toronto',
+    'Vancouver':'America/Vancouver', 'Wellington':'Pacific/Auckland'
+  });
+  const limit = 10;
+  const pads = v => String(v).padStart(2,'0');
+  const sign = mins => (mins<0?'-':'+') + pads(Math.floor(Math.abs(mins)/60)) + ':' + pads(Math.abs(mins)%60);
+  const cache = new Map();
+  let outdatedVancouver = null;
+  function zone(city) {
+    if (!Object.hasOwn(places,city)) throw Error('Choose a listed city or UTC.');
+    const id = places[city];
+    if (!cache.has(id)) {
+      try {
+        cache.set(id, new Intl.DateTimeFormat('en-GB',{
+          timeZone:id, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit',
+          minute:'2-digit', hourCycle:'h23', calendar:'gregory', numberingSystem:'latn'
+        }));
+        // IANA 2026b removed Vancouver's November 2026 rollback. Correct only
+        // hosts still showing UTC−08 on 1 December. Newer rules take priority.
+        const probe=Date.UTC(2026,11,1,12);
+        if(id==='America/Vancouver' && civil(probe,cache.get(id))===probe-8*3600000) {
+          outdatedVancouver=cache.get(id);
+        }
+      } catch { throw Error('This browser has no time zone data for ' + city + '. Try a current browser.'); }
+    }
+    return cache.get(id);
+  }
+  function civil(ms,fmt) {
+    if (fmt===outdatedVancouver && ms>=Date.UTC(2026,10,1,9)) return ms-7*3600000;
+    const p={};
+    for (const part of fmt.formatToParts(ms)) if (part.type!=='literal') p[part.type]=Number(part.value);
+    return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute);
+  }
+  function local(ms,city) {
+    const wall=civil(ms,zone(city)), dt=new Date(wall);
+    const minutes=(wall-ms)/60000;
+    if (!Number.isInteger(minutes)) throw Error('Use whole minutes.');
+    const month='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[dt.getUTCMonth()];
+    const weekday='Sun Mon Tue Wed Thu Fri Sat'.split(' ')[dt.getUTCDay()];
+    return {
+      day:dt.toISOString().slice(0,10), date:weekday+' '+dt.getUTCDate()+' '+month+' '+dt.getUTCFullYear(),
+      time:pads(dt.getUTCHours())+':'+pads(dt.getUTCMinutes()), offset:sign(minutes)
+    };
+  }
+  function instant(date,time,city) {
+    const dt=/^(20\d\d)-(\d\d)-(\d\d)$/.exec(date);
+    const tm=/^([01]?\d|2[0-3]):([0-5]\d)(Z|[+-](?:0\d|1[0-4]):[0-5]\d)?$/.exec(time);
+    if (!dt) throw Error('Use a date like 2027-03-28. Supported years are 2000–2099.');
+    if (!tm) throw Error('Use 24-hour time like 19:30. An optional offset looks like 19:30+11:00.');
+    const wall=Date.UTC(+dt[1],+dt[2]-1,+dt[3],+tm[1],+tm[2]);
+    if (new Date(wall).toISOString().slice(0,10)!==date) throw Error('That date does not exist.');
+    const specified=tm[3]==='Z'?'+00:00':tm[3];
+    const fmt=zone(city);
+    // Enumerate all modern quarter-hour offsets for the listed zones. A
+    // round trip identifies BOTH instants in a fold, and none in a gap.
+    const possible=[];
+    for (let minutes=-14*60; minutes<=14*60; minutes+=15) {
+      const ms=wall-minutes*60000;
+      if (civil(ms,fmt)===wall) possible.push({ms,offset:sign(minutes)});
+    }
+    if (!possible.length) throw Error('That local time does not exist in '+city+'. Check the clock change.');
+    const selected=specified ? possible.find(x=>x.offset===specified) : possible.length===1?possible[0]:null;
+    if (!selected) {
+      const choices=possible.map(p=>pads(+tm[1])+':'+tm[2]+p.offset).join(' or ');
+      const problem=Error((specified?'Offset conflicts with '+city:'That time occurs twice in '+city)+'. Enter '+choices+'.');
+      if(!specified) problem.offsets=possible.map(p=>p.offset);
+      throw problem;
+    }
+    return selected.ms;
+  }
+  function label(input,what,max) {
+    if (typeof input!=='string' || /[\u0000-\u001F\u007F-\u009F\u061C\u200B-\u200F\u2028-\u202E\u2060-\u206F\uFEFF\uD800-\uDFFF]/u.test(input)) {
+      throw Error('Remove hidden characters from '+what+'.');
+    }
+    const text=input.normalize('NFC').trim().replace(/\s+/gu,' ');
+    if (!/[\p{L}\p{N}]/u.test(text) || [...text].length>max) throw Error('Use 1–'+max+' characters including letters or numbers for '+what+'.');
+    return text;
+  }
+  // One fixture per physical line. Allow CSV double-quote escapes. Reject
+  // incomplete quotes and anything trailing a closed field but a separator.
+  function cells(line,sep) {
+    let s='',quoted=false,closed=false;
+    const fields=[];
+    for(let j=0;j<line.length;j++){
+      const c=line[j];
+      if(quoted){
+        if(c!=='"') s+=c;
+        else if(line[j+1]==='"') {s+='"';j++;}
+        else {quoted=false;closed=true;}
+      } else if(c===sep){
+        fields.push(s.trim()); s='';closed=false;
+      } else if(c==='"' && !closed && !s.trim()){
+        quoted=true; s='';
+      } else if(c==='"' || (closed&&c!==' ')){
+        throw Error('Check quotation marks. Double a quote inside a quoted field.');
+      } else s+=c;
+    }
+    if(quoted) throw Error('Finish the quoted field on the same line.');
+    fields.push(s.trim());
+    return fields;
+  }
+  function read(text,source) {
+    if(typeof text!=='string'||text.length>6000) throw Error('Paste up to 6,000 characters.');
+    const lines=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+    const firstIndex=lines.findIndex(s=>s.trim());
+    if(firstIndex<0) throw Error('Add a fixture before saving.');
+    const sep=lines[firstIndex].includes('\t')?'\t':',';
+    const rows=[], seen=new Set();
+    for (const [i,line] of lines.entries()){
+      if(!line.trim()) continue;
+      try{
+        if(line.length>512) throw Error('One row is too long. Check the line breaks.');
+        const cols=cells(line,sep);
+        if(i===firstIndex && (cols.length===3||cols.length===4) &&
+           /^date$/i.test(cols[0]) && /^time$/i.test(cols[1]) &&
+           /^(match|fixture|game)$/i.test(cols[2]) && (cols.length===3||/^venue$/i.test(cols[3]))) continue;
+        if(cols.length<3||cols.length>4) throw Error('Use date, time, match and an optional venue. Separate columns with commas or tabs.');
+        if(rows.length>=limit) throw Error('Use up to '+limit+' fixtures on a sheet.');
+        const [date,time,match,venue]=cols;
+        const ms=instant(date,time,source);
+        const name=label(match,'the match',38);
+        const location=venue?label(venue,'the venue',28):'';
+        const key=JSON.stringify([ms,name.toLowerCase(),location.toLowerCase()]);
+        if(seen.has(key)) throw Error('Duplicate fixture. Check the date, time, match and venue.');
+        seen.add(key);
+        rows.push({ms,name,location});
+      } catch(e) {throw Error('Row '+(i+1)+' · '+e.message);}
+    }
+    if(!rows.length) throw Error('Add a fixture below the header.');
+    return rows.sort((a,b)=>a.ms-b.ms);
+  }
+  function convert(text,source,cities){
+    if(!Array.isArray(cities)||cities.length<1||cities.length>2) throw Error('Choose one or two cities.');
+    cities.forEach(zone);
+    if(new Set(cities).size!==cities.length) throw Error('Choose a different second city.');
+    return read(text,source).map(r=>({...r,clocks:cities.map(c=>local(r.ms,c))}));
+  }
+  return Object.freeze({places,limit,label,instant,local,read,convert});
+})();
+if (typeof module!=='undefined') module.exports=Schedule;
+// Lossless PNG and PDF helpers adapted from Counter Card · MIT
+// Copyright (c) 2026 sabre-coder. See LICENSE-MIT.
+'use strict';
+const Paper=(()=>{
+  const pxInch=300;
+  function u32(n) {
+    const out = new Uint8Array(4);
+    new DataView(out.buffer).setUint32(0, n);
+    return out;
+  }
+  function checksum(bytes) {
+    let c = 0xffffffff;
+    for (const b of bytes) {
+      c ^= b;
+      for (let bit=0; bit<8; bit++) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
+    }
+    return (c ^ 0xffffffff) >>> 0;
+  }
+  function atPrintSize(bytes) {
+    const ppm = Math.round(pxInch / 0.0254);
+    const fields = new Uint8Array([112,72,89,115, ...u32(ppm), ...u32(ppm), 1]);
+    const parts = [bytes.subarray(0,33),u32(9),fields,u32(checksum(fields))];
+    const buf = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    for (let i=33; i<bytes.length;) {
+      const end = i+buf.getUint32(i)+12;
+      const type = String.fromCharCode(...bytes.subarray(i+4,i+8));
+      if (end>bytes.length) throw Error('Incomplete canvas image.');
+      if (type!=='pHYs') parts.push(bytes.subarray(i,end));
+      i=end;
+    }
+    return new Blob(parts,{type:'image/png'});
+  }
+  function sheet(format){
+    const paper = {A4:[595.276,841.890], Letter:[612,792]};
+    if (!Object.hasOwn(paper, format)) throw Error('Choose A4 or Letter.');
+    const [width, height] = paper[format];
+    const w=518.4, h=720; // 7.2 × 10 inches at 300 ppi
+    return {width,height,w,h,x:(width-w)/2,y:(height-h)/2};
+  }
+  // A single lossless RGB image. No PDF links, forms, JavaScript or user strings.
+  async function pdf(canvas,format) {
+    const {width,height,w,h,x,y} = sheet(format);
+    if (canvas.width!==2160||canvas.height!==3000) throw Error("Unexpected export size.");
+    const pixels = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+    const rgb = new Uint8Array(pixels.length/4*3);
+    for (let i=0,j=0; i<pixels.length; i+=4) {
+      rgb[j++] = pixels[i]; rgb[j++] = pixels[i+1]; rgb[j++] = pixels[i+2];
+    }
+    let encoded = rgb, filter = '';
+    if (typeof CompressionStream==='function') {
+      const stream = new Blob([rgb]).stream().pipeThrough(new CompressionStream('deflate'));
+      encoded = new Uint8Array(await new Response(stream).arrayBuffer());
+      filter = ' /Filter /FlateDecode';
+    }
+    const f = n => Number(n.toFixed(3));
+    const commands = 'q '+[w,0,0,h,f(x),f(y)].join(' ')+' cm /Art Do Q\n';
+    const parts = [], offsets = [0];
+    let size = 0;
+    const add = chunk => {
+      const bytes = typeof chunk==='string' ? new TextEncoder().encode(chunk) : chunk;
+      parts.push(bytes); size+=bytes.length;
+    };
+    function object(n,content){
+      offsets[n]=size;
+      add(n+' 0 obj\n');
+      for (const piece of content) add(piece);
+      add('\nendobj\n');
+    }
+    add('%PDF-1.4\n'); add(new Uint8Array([37,238,237,236,235,10]));
+    object(1,['<< /Type /Catalog /Pages 2 0 R >>']);
+    object(2,['<< /Type /Pages /Kids [3 0 R] /Count 1 >>']);
+    object(3,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+width+' '+height+'] /Resources << /XObject << /Art 4 0 R >> >> /Contents 5 0 R >>']);
+    object(4,['<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+
+      ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Interpolate false'+filter+' /Length '+encoded.length+
+      ' >>\nstream\n',encoded,'\nendstream']);
+    object(5,['<< /Length '+commands.length+' >>\nstream\n', commands, 'endstream']);
+    const start=size;
+    add('xref\n0 6\n0000000000 65535 f \n');
+    for (const off of offsets.slice(1)) add(String(off).padStart(10,'0')+' 00000 n \n');
+    add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+    return new Blob(parts,{type:'application/pdf'});
+  }
+  return {atPrintSize,sheet,pdf};
+})();
+if (typeof module!=='undefined') module.exports=Paper;
+// Fixture Sheet · printable artwork
+'use strict';
+const Poster = (() => {
+  const colours={
+    court:{ink:'#122842', accent:'#ff6736',pop:'#ffe895',paper:'#fffdf6',wash:'#e4eced',field:'#20405c'},
+    club:{ink:'#421d3b', accent:'#9be0b8',pop:'#ffae8d',paper:'#fffaf4',wash:'#f3e9ed',field:'#714064'},
+    ink:{ink:'#151515', accent:'#e0e0e0',pop:'#fafafa',paper:'#ffffff',wash:'#efefef',field:'#555555'}
+  };
+  const W=720,H=1000;
+  function paint(canvas,info){
+    const {cities,rows,title,source,theme,example,credit}=info;
+    const {ink,accent,pop,paper,wash,field}=colours[theme];
+    const mono='Menlo,"SFMono-Regular",Consolas,"Liberation Mono",monospace';
+    const sans='"Helvetica Neue",Arial,sans-serif';
+    const c=canvas.getContext('2d',{alpha:false,willReadFrequently:true});
+    if(canvas.width!==2160||canvas.height!==3000) throw Error('Use the full sheet size.');
+    const dark=theme!=='ink', bg=dark?ink:paper, fg=dark?paper:ink;
+    const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h);};
+    function line(x,y,x2,y2,col,width=1){
+      c.beginPath(); c.moveTo(x,y); c.lineTo(x2,y2); c.strokeStyle=col; c.lineWidth=width;c.stroke();
+    }
+    function circle(x,y,r,col,width=0) {
+      c.beginPath();c.arc(x,y,r,0,Math.PI*2);
+      if(width){c.lineWidth=width;c.strokeStyle=col;c.stroke();}
+      else {c.fillStyle=col;c.fill();}
+    }
+    function words(text,x,mid,size,width,options={}){
+      const {weight=700,font=sans,col=ink,align='left',min=12,name='text'}=options;
+      c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;
+      for(let px=size;px>=min;px--){
+        c.font=weight+' '+px+'px '+font;
+        if(c.measureText(text).width<=width){c.fillText(text,x,mid+1);return;}
+      }
+      throw Error('Shorten '+name+' to fit this sheet.');
+    }
+    function pitch(){
+      c.save();
+      c.beginPath(); c.rect(469,0,251,182); c.clip();
+      c.translate(616,95); c.rotate(-0.42);
+      rect(-62,-160,126,320,field);
+      rect(65,-160,16,320,accent);
+      rect(86,-160,5,320,dark?pop:ink);
+      circle(0,0,104,fg,2.4);circle(0,0,75,fg,2.4);
+      line(-182,0,182,0,fg,2);
+      line(0,-160,0,160,fg,2);
+      for(let j=0;j<6;j++)line(-56,47+j*9,-14,47+j*9,fg,2.5);
+      circle(0,0,43,accent);circle(0,0,43,ink,2.2);
+      // Seams bend over the centre of the ball.
+      c.save(); c.beginPath();c.arc(0,0,43,0,2*Math.PI);c.clip();c.rotate(-0.35);
+      circle(-52,0,46,ink,2.4);circle(52,0,46,ink,2.4);
+      line(-46,0,46,0,ink,2.4); line(0,-46,0,46,ink,2.4);
+      c.restore();
+      circle(-76,-35,9,pop);circle(-76,-35,9,ink,2);
+      circle(70,69,7,fg);
+      c.restore();
+    }
+    c.save();
+    try{
+      c.setTransform(3,0,0,3,0,0); c.direction='ltr';
+      rect(0,0,W,H,paper); rect(0,0,W,182,bg); pitch();
+      for(let i=0;i<4;i++) rect(34+i*9,30,6,13,i<3?accent:fg);
+      words('MATCH SCHEDULE',85,36,15,235,{font:mono,col:fg});
+      words(title,31,90,58,430,{weight:800,col:fg,min:24,name:'the sheet title'});
+      const n=String(rows.length).padStart(2,'0');
+      words(n+(rows.length===1?' GAME':' GAMES')+'   /   '+(cities.length===1?'LOCAL TIME':'LOCAL TIMES')+'   /   24 HOUR',35,149,15,430,{font:mono,col:dark?pop:ink});
+      const two=cities.length===2;
+      const anchors=two?[427,607]:[549],first=two?336:415;
+      if (rows.length<=3) {
+        // Short lists read as individual match posters, with one time block
+        // per city. One game can use the full page without an empty table.
+        const count=rows.length, single=count===1;
+        const block=699/count;
+        const centres=two?[190,530]:[360];
+        const sizes=count===1?[52,25,26,27,67,22]:count===2?[36,19,22,21,44,18]:[28,17,18,17,30,14];
+        rows.forEach((row,i)=>{
+          const top=190+i*block;
+          const positions=count===1?[106,176,321,396,476,552]:count===2?[52,91,154,198,247,294]:[32,61,100,131,165,199];
+          const [titleY,venueY,cityY,dateY,timeY,offsetY]=positions.map(y=>top+y);
+          if(i)line(30,top,690,top,ink,2);
+          const centered={align:'center'};
+          words(row.name,360,row.location?titleY:(titleY+venueY)/2,sizes[0],636,{...centered,min:18,name:'the match on line '+(i+1)});
+          if(row.location)words(row.location,360,venueY,sizes[1],625,{...centered,weight:500});
+          const start=cityY-(single?50:count===2?23:18),end=offsetY+(single?55:count===2?25:16);
+          rect(30,start,660,end-start,wash);
+          if(two)line(360,start+13,360,end-13,paper,3);
+          centres.forEach((x,j)=>{
+            const clock=row.clocks[j];
+            const opts={...centered,font:mono};
+            words(cities[j],x,cityY,sizes[2],298,centered);
+            words(clock.date,x,dateY,sizes[3],298,{...centered,weight:500});
+            words(clock.time,x,timeY,sizes[4],298,opts);
+            words('UTC'+clock.offset,x,offsetY,sizes[5],298,{...opts,weight:500});
+            rect(x-35,start-2,70,6,dark?accent:ink);
+          });
+        });
+      } else {
+        rect(30,182,660,55,wash);
+        words('Match & venue',45,208,18,240);
+        for(let j=0;j<cities.length;j++) words(cities[j],anchors[j],208,19,two?156:230,{align:'center',min:15});
+        const available=662;
+        const rh=available/rows.length;
+        const compact=rh<88;
+        const roomy=rh>135;
+        rows.forEach((row,i)=>{
+          const top=237+i*rh,mid=top+rh/2;
+          const matchSize=compact?21:roomy?30:25;
+          const room=first-57;
+          line(30,top,690,top,i?wash:ink,i?2:1);
+          if(i%2===0)rect(30,mid-14,5,28,accent);
+          const named=row.location!=='';
+          const dy=compact?11:roomy?19:15;
+          const opts={min:15,name:'the match on line '+(i+1)};
+          c.font='700 '+matchSize+'px '+sans;
+          const split=row.name.split(/\s+/);
+          let lines=[row.name];
+          if(c.measureText(row.name).width>room && (!compact||!named) && split.length>1){
+            let best=Infinity;
+            for(let k=1;k<split.length;k++){
+              const p=[split.slice(0,k).join(' '),split.slice(k).join(' ')];
+              const width=Math.max(...p.map(t=>c.measureText(t).width));
+              if(width<best){lines=p;best=width;}
+            }
+          }
+          const textSize=lines.length===2?Math.min(matchSize,Math.floor(rh/4)):matchSize;
+          lines.forEach((text,j)=>words(text,46,mid+(j-(lines.length-1)/2)*(textSize+3)-(named?dy:0),textSize,room,opts));
+          if(named)words(row.location,46,mid+(lines.length===2?textSize+4:dy+3),compact?15:17,room,{weight:500,min:13,name:'the venue on line '+(i+1)});
+          row.clocks.forEach((clock,j)=>{
+            const pos=anchors[j],dateWidth=two?164:238;
+            const delta=compact?21:roomy?33:27;
+            words(clock.date,pos,mid-delta,compact?15:17,dateWidth,{align:'center',weight:500});
+            words(clock.time,pos,mid,compact?23:roomy?35:30,dateWidth,{font:mono,align:'center'});
+            words('UTC'+clock.offset,pos,mid+delta,compact?13:14,dateWidth,{font:mono,weight:500,align:'center'});
+          });
+        });
+        [first,...(two?[517]:[])].forEach(x=>line(x,243,x,893,wash,1.4));
+      }
+      line(30,899,690,899,ink,2);
+      words('INPUT  /  '+source.toUpperCase(),32,928,15,288,{font:mono});
+      words(example?'FICTIONAL EXAMPLE':'CHECK FOR SCHEDULE CHANGES',686,928,15,338,{font:mono,align:'right'});
+      if(credit) words('sabre-coder.github.io/fixture-sheet/',31,968,15,470,{font:mono,weight:500});
+      else words('Dates shown in each local time zone',31,968,16,475,{weight:500});
+      for(let i=0;i<16;i++)rect(531+i*10,961,7,14,i%3===0?accent:ink);
+    } finally {c.restore();}
+  }
+  function plain(info){
+    return [info.title+(info.example?' · Fictional example':''),
+      info.cities.join(' / ')+' · 24-hour time',
+      ...info.rows.map(r=>[r.name+(r.location?' · '+r.location:''),
+          ...r.clocks.map((clock,j)=>info.cities[j]+' · '+clock.date+' · '+clock.time+' UTC'+clock.offset)].join('\n')),
+      'Original times in '+info.source+'. Check for schedule changes.'].join('\n\n');
+  }
+  return {paint,plain};
+})();
+'use strict';
+(() => {
+  const el=id=>document.getElementById(id);
+  const value=id=>el(id).value;
+  const form=el('controls');
+  const canvas=el('sheet');
+  const demo=el('fixtures').defaultValue;
+  const initialTitle=el('title').defaultValue;
+  const pair=el('pair'),paid=el('paid');
+  const inputs=['title','fixtures','from','city','theme',...(pair?['other']:[])];
+  let busy=false,ready=null,backup=null,delay;
+  const useTwo=()=>!!pair?.checked;
+  function example(){
+    return value('title')===initialTitle && value('fixtures')===demo && value('from')==='London'
+      && value('city')==='Sydney' && (!useTwo()||value('other')==='Perth');
+  }
+  function locked(){
+    return useTwo() && !example() && !paid.checked;
+  }
+  function tell(id,note,error=false){
+    el(id).textContent=note;
+    el(id).dataset.error=String(error);
+  }
+  const downloads=['pdf','png'].map(el);
+  function available(){
+    downloads.forEach(b=>{b.disabled=busy||!ready;});
+    if(busy) return;
+    if(!ready){
+      tell('export-note',el('feedback').textContent,true);
+      return;
+    }
+    tell('export-note',locked()?'Preview only. Select an export to review the group licence.':
+      (useTwo()&&!ready.example?'Group licence selected in this tab.':'PDF for print · PNG for sharing'));
+    el('kind').textContent=ready.example?'EXAMPLE':locked()?'PREVIEW ONLY':'YOUR SHEET';
+  }
+  function invalidate(){
+    ready=null;
+    canvas.hidden=true;
+    el('empty').hidden=false;
+    el('plain').textContent='';
+    el('kind').textContent='CHECK INPUT';
+    downloads.forEach(b=>b.disabled=true);
+  }
+  function render(){
+    clearTimeout(delay);
+    const cities=useTwo()?[value('city'),value('other')]:[value('city')];
+    if(pair) el('other-field').hidden=!useTwo();
+    el('output-fields').classList.toggle('multi',useTwo());
+    for(const id of inputs)el(id).removeAttribute('aria-invalid');
+    let field='title';
+    try{
+      const title=Schedule.label(value('title'),'the title',26);
+      field=useTwo()&&cities[0]===cities[1]?'other':'fixtures';
+      const source=value('from');
+      const rows=Schedule.convert(value('fixtures'),source,cities);
+      const info={title,rows,source,cities,theme:value('theme'),example:example(),credit:el('credit').checked};
+      Poster.paint(canvas,info);
+      ready=info;
+      canvas.hidden=false;
+      el('empty').hidden=true;
+      el('plain').textContent=Poster.plain(info);
+      const note=rows.length+(rows.length===1?' game':' games')+' · '+source+' to '+cities.join(' and ');
+      canvas.setAttribute('aria-label',note+'. A text schedule follows the export buttons.');
+      tell('feedback',note+(info.example?' · Fictional example':''));
+    } catch(e){
+      invalidate();
+      const target=/sheet title/.test(e.message)?'title':field;
+      el(target).setAttribute('aria-invalid','true');
+      tell('feedback',e.message,true);
+      el('empty').textContent=e.message;
+    }
+    available();
+  }
+  for(const [id,city] of [['from','London'],['city','Sydney'],['other','Perth']]){
+    if(!el(id))continue;
+    for(const name of Object.keys(Schedule.places)){
+      el(id).add(new Option(name,name,city===name,city===name));
+    }
+  }
+  function saveDraft(){
+    backup={fields:inputs.map(value),two:useTwo(),credit:el('credit').checked};
+    el('undo').hidden=false;
+  }
+  function mode(two){
+    if(pair) el(two?'pair':'solo').checked=true;
+  }
+  function clearOffset(){
+    el('offset').replaceChildren();
+    el('which').hidden=true;
+    el('game-error').textContent='';
+  }
+  el('add-game').onclick=()=>{
+    for(const id of ['date','time','match','place'])el(id).value='';
+    clearOffset();
+    el('zone').textContent=value('from');
+    el('replaces').textContent=value('fixtures')===demo?
+      'Your first game replaces the fictional examples. You can undo this.':
+      'This game will be added to your current list. You can undo this.';
+    el('new-game').showModal();
+  };
+  for(const id of ['date','time']) el(id).oninput=clearOffset;
+  el('append').onclick=()=>{
+    let field='date';
+    try{
+      const source=value('from');
+      const date=value('date');
+      if(!date)throw Error('Choose the match date.');
+      field='time';
+      if(!value('time'))throw Error('Choose the match time.');
+      if(!el('which').hidden&&!value('offset')) {
+        field='offset'; throw Error('Choose which UTC offset applies to this game.');
+      }
+      const time=value('time')+value('offset');
+      Schedule.instant(date,time,source);
+      field='match';
+      const name=Schedule.label(value('match'),'the match',38);
+      field='place';
+      const venue=value('place').trim()?Schedule.label(value('place'),'the venue',28):'';
+      const old=value('fixtures')===demo?'':value('fixtures').replace(/[\r\n]+$/,'');
+      const first=old.split(/\r\n?|\n/).find(s=>s.trim())||'';
+      const sep=first.includes('\t')?'\t':',';
+      const escape=s=>s.includes(sep)||s.includes('"')?'"'+s.replaceAll('"','""')+'"':s;
+      const line=[date,time,escape(name),...(venue?[escape(venue)]:[])].join(sep);
+      const next=(old.trim()?old+'\n':'')+line;
+      field=null;
+      Schedule.read(next,source);
+      saveDraft();
+      el('fixtures').value=next;
+      el('new-game').close();
+      render();
+      el('fixtures').scrollTop=el('fixtures').scrollHeight;
+    }catch(e){
+      el('game-error').textContent=e.message;
+      if(e.offsets){
+        el('which').hidden=false;
+        el('offset').replaceChildren(new Option('Select an offset',''),
+          ...e.offsets.map(x=>new Option('UTC'+x,x)));
+        field='offset';
+      }
+      if(field)el(field).focus();
+    }
+  };
+  el('restore').onclick=()=>{
+    saveDraft();mode(!!pair);
+    el('fixtures').value=demo; el('title').value=initialTitle;
+    el('city').value='Sydney'; el('from').value='London';
+    if(pair)el('other').value='Perth';
+    el('theme').value='court'; el('credit').checked=true;
+    render();
+  };
+  el('blank').onclick=()=>{
+    saveDraft();
+    el('fixtures').value='';
+    render();el('fixtures').focus();
+  };
+  el('undo').onclick=()=>{
+    if(!backup)return;
+    inputs.forEach((id,i)=>el(id).value=backup.fields[i]);
+    el('credit').checked=backup.credit;
+    mode(backup.two);backup=null;el('undo').hidden=true;
+    render();el('fixtures').focus();
+  };
+  form.addEventListener('input',e=>{
+    if(!['title','fixtures'].includes(e.target.id)) {render();return;}
+    invalidate();
+    tell('feedback','Checking rows…');tell('export-note','');
+    el('empty').textContent='Updating schedule…';
+    clearTimeout(delay);
+    delay=setTimeout(render,110);
+  });
+  form.addEventListener('change',render);
+  for(const close of document.querySelectorAll('.close')){
+    close.onclick=()=>close.closest('dialog').close();
+  }
+  el('guide').onclick=()=>el('help').showModal();
+  if(pair){
+    paid.checked=false;
+    const terms=el('licence');
+    el('terms').onclick=el('more').onclick=()=>terms.showModal();
+    el('free-mode').onclick=()=>{mode(false);terms.close();render();};
+    paid.onchange=available;
+    terms.onclose=render;
+  }
+  const png=()=>new Promise((resolve,reject)=>{
+    canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image unavailable.')),'image/png');
+  });
+  async function save(type){
+    if(busy)return;
+    render();
+    if(!ready)return;
+    if(locked()){el('licence').showModal();return;}
+    const version=ready;
+    busy=true;available();
+    tell('export-note','Preparing '+type.toUpperCase()+'…');
+    try{
+      const file=type==='pdf'?await Paper.pdf(canvas,value('paper')):
+        Paper.atPrintSize(new Uint8Array(await (await png()).arrayBuffer()));
+      if(ready!==version||locked())return;
+      const link=document.createElement('a');
+      const url=URL.createObjectURL(file);
+      link.download='Fixture-Sheet-'+(version.example?'sample-':'')+version.cities.length+'-city.'+type;
+      link.href=url;
+      document.body.append(link);
+      try {link.click();} finally {link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+      tell('export-note','Download requested. Check the file before sharing.');
+    }catch{
+      tell('export-note','Could not prepare the file. Try an up-to-date browser.',true);
+    }finally{
+      busy=false;
+      downloads.forEach(b=>{b.disabled=!ready;});
+      if(version!==ready)available();
+    }
+  }
+  downloads.forEach(b=>b.addEventListener('click',()=>save(b.id)));
+  window.addEventListener('pageshow',()=>{if(paid)paid.checked=false;render();});
+  render();
+})();</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 # Sabre Tools
 
 [Open the tool directory](https://sabre-coder.github.io/) or see the
-[machine-readable index](docs/tools.json). Eleven free browser demos
+[machine-readable index](docs/tools.json). Twelve free browser demos
 cover card game sound effects, EV memberships,
 [kerbside charging costs](https://sabre-coder.github.io/ev-pass-check/kerbside/),
 [wallet history exports](https://sabre-coder.github.io/bitcoin-statement-kit/#units),
@@ -9,6 +9,7 @@ cover card game sound effects, EV memberships,
 [a reading recap](https://sabre-coder.github.io/reading-shelf/),
 [illustrated sleep calendars](https://sabre-coder.github.io/ink-calendar/),
 [printable QR signs](https://sabre-coder.github.io/qr-sign/),
+[sports schedules in local time](https://sabre-coder.github.io/fixture-sheet/),
 [folding signs for musicians](https://sabre-coder.github.io/gig-sign/),
 [e-ink icons](https://sabre-coder.github.io/ink-icons/)
 and [GitHub release download counts](https://sabre-coder.github.io/buck/).
@@ -38,6 +39,8 @@ has [separate terms for free personal and business signs](docs/qr-sign/TERMS.md)
 [Gig Sign](docs/gig-sign/) folds into a table tent, with its own
 [terms for one QR image on both sides](docs/gig-sign/TERMS.md).
 Both editors lay out your images without uploading them.
+[Fixture Sheet](docs/fixture-sheet/) converts pasted match times to a printable
+schedule under [separate one-city terms](docs/fixture-sheet/TERMS.md).
 The [reading recap](docs/reading-shelf/) has its own
 [personal-use and sharing terms](docs/reading-shelf/TERMS.md).
 

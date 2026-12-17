@@ -157,6 +157,16 @@
       "output": "Illustrated reading recap PNG or monochrome 24-bit BMP for Xteink X4 or X3 with CrossPoint",
       "scope": "Free personal use and sharing of your uninscribed recap. Offline edition adds local CSV import and optional personal inscriptions.",
       "licence": "https://github.com/sabre-coder/bookplate/blob/main/LICENSE.md"
+    },
+    {
+      "id": "fixture-sheet",
+      "name": "Fixture Sheet",
+      "demo": "https://sabre-coder.github.io/fixture-sheet/",
+      "source": "https://github.com/sabre-coder/fixture-sheet",
+      "input": "One to ten fixtures with local date, time, match and optional venue. Enter games or paste CSV or tab-separated rows from one source city.",
+      "output": "Local dates, 24-hour times and UTC offsets for one destination city. Text, single-page A4 or US Letter PDF and 300 ppi PNG.",
+      "scope": "Free one-city schedules. No live sports feed. Confirm future changes in local rules and kickoff times with the organiser.",
+      "licence": "https://github.com/sabre-coder/sabre-coder.github.io/blob/main/docs/fixture-sheet/TERMS.md"
     }
   ],
   "skillIndex": "https://sabre-coder.github.io/.well-known/agent-skills/index.json"
