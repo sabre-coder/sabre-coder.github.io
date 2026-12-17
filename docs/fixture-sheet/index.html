@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d3wSrIjxxmaum/9udCmHhh/vSSBS07c7rcFiIcGgnAY='; style-src 'sha256-prkEle/AnQ1V6jPrnzNkuLQyfi/N3cs8xYxvCJp0aH0='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iB5S8Imzp2ldFxjMOVs35yUi2FQgGkaBg7BWXCQ4J/M='; style-src 'sha256-CmMGsC5nFg2XxWt6vb2NRfLgWBoaDp8qQX3DIRgcwV4='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Make a printable sports schedule from CSV or spreadsheet rows. Convert game times to local dates, check daylight saving changes and save a PDF or PNG.">
-<title>Fixture Sheet · Sports schedule and match time converter</title>
+<meta name="description" content="Make a printable sports schedule from CSV or spreadsheet rows. Convert game times to local dates, check daylight saving and export an ICS calendar, PDF or PNG.">
+<title>Fixture Sheet · Sports schedule, calendar and local match times</title>
 <link rel="canonical" href="https://sabre-coder.github.io/fixture-sheet/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sabre Tools">
 <meta property="og:title" content="Fixture Sheet · Printable sports schedules in local time">
 <meta property="og:url" content="https://sabre-coder.github.io/fixture-sheet/">
-<meta property="og:description" content="Paste up to ten games. Check dates around midnight, then download a one-page PDF or PNG.">
+<meta property="og:description" content="Paste up to ten games. Check dates around midnight, then save an ICS calendar, one-page PDF or PNG.">
 <link rel="icon" href="data:,">
 <style>*{box-sizing:border-box}
 :root{font:16px/1.44 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#122842;background:#fffdf8;--ink:#122842;--accent:#f76a39;--rule:#ced5d7;--quiet:#435872;--mono:Menlo,Consolas,monospace}
@@ -87,6 +87,18 @@ details{margin-top:9px}
 summary{padding:5px 0;width:fit-content}
 pre,code{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.6}
 pre{margin-top:12px}
+#series-status{margin-bottom:18px;padding-left:12px;border-left:3px solid var(--accent);font-weight:600}
+.season{border:1px solid #d7dcd9;background:#f3f6f5;padding:12px 14px;border-radius:10px;margin:0 0 17px;scroll-margin-top:20px}
+.season p,.calendar p,.two{font-size:14px;color:var(--quiet)}
+.season p:empty{display:none}
+.season p{margin-top:8px}
+.series{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.series button:not(.link){font-size:14px;flex:1 1 164px;padding-inline:8px}
+#season-note{font-weight:600;color:var(--ink)}
+.calendar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 15px;padding:15px 0;border-top:1px solid var(--rule)}
+.calendar button:not(.link){font-size:14px}
+.calendar p{font-size:13px;flex:1 1 172px}
+.two{margin-top:12px}
 .jump{display:none}
 footer{font-size:13px;border-top:1px solid var(--rule);padding:18px 0 27px}
 dialog{padding:26px;border:1px solid #c3ced2;border-radius:12px;max-width:min(94%,590px);background:#fffdf7;color:inherit;box-shadow:0 15px 60px #081c3740;font-size:15px;max-height:87dvh}
@@ -145,8 +157,21 @@ dialog{padding:18px}.pay{flex-direction:column;align-items:flex-start}.pay img{m
   <section aria-labelledby="heading" id="controls">
     <p class="kicker"><span aria-hidden="true"></span> SPORTS SCHEDULE MAKER</p>
     <h1 id="heading">Local match times</h1>
-    <p class="intro">Add up to ten games or paste a schedule. Pick a city and print local dates and times. Your fixtures stay in this tab.</p>
-    <a class="jump" href="#result">Jump to preview ↓</a>
+    <p class="intro">Add up to ten games or paste a schedule. Pick a city, print local times or save a free calendar file. Your fixtures stay in this tab.</p>
+    <a class="jump" href="#result">Jump to preview and downloads ↓</a>
+    <p id="series-status" role="status" hidden></p>
+    <details id="cricket" class="season" hidden>
+      <summary>December cricket · 2026</summary>
+      <p>Load the remaining scheduled starts. Use Undo to bring back your previous sheet.</p>
+      <div class="series">
+        <button class="secondary" type="button" data-preset="india-sri-lanka">India v Sri Lanka</button>
+        <button class="secondary" type="button" data-preset="boxing-day-test">Boxing Day Test</button>
+      </div>
+      <p>Checked 17 Dec 2026. Times may change. Later Test days depend on the result. Check the schedule before travel.</p>
+      <p><a href="https://www.bcci.tv/news/article/first-odi-between-india-and-sri-lanka-shifted-from-delhi-to-visakhapatnam">BCCI fixtures</a> · <a href="https://www.mcg.org.au/events">MCG events</a></p>
+
+      <p id="season-note" role="status"></p>
+    </details>
     <noscript>Use a browser with JavaScript to create a sheet.</noscript>
     <div class="fields">
       <label for="title">Sheet title
@@ -193,7 +218,12 @@ dialog{padding:18px}.pay{flex-direction:column;align-items:flex-start}.pay img{m
       <button type="button" class="secondary" id="png" disabled>Save PNG</button>
     </div>
     <p class="message" role="status" id="export-note"></p>
+    <div class="calendar">
+      <button id="ics" type="button" aria-describedby="ics-note" class="secondary" disabled>Save calendar (.ics)</button>
+      <p id="ics-note">Free · One 15-minute start marker per game. No automatic updates. Check dates before importing.</p>
+    </div>
     <details id="text"><summary>View text schedule</summary><pre id="plain"></pre></details>
+    <p class="two"><a href="https://github.com/sabre-coder/fixture-sheet#free-use-and-two-city-exports">Compare two cities in the offline editor ↗</a></p>
     <a class="jump" href="#controls">Back to fixtures ↑</a>
   </section>
 </main>
@@ -229,6 +259,7 @@ dialog{padding:18px}.pay{flex-direction:column;align-items:flex-start}.pay img{m
    <li>Each printed date is local to its column. Keep your browser’s time zone rules current and recheck future fixtures.</li>
  </ul>
  <p>Print the PDF on the selected paper at actual size. The full PNG is 2,160 × 3,000 pixels. These exports are images. Use the text version for an accessible alternative.</p>
+ <p>Save the calendar file and import it once in your calendar app. Each entry marks 15 minutes at the start, displays in the calendar’s time zone and leaves you free. It includes the match and venue. No alarm is added by the file. Your calendar app can apply its own defaults. Recheck changed fixtures manually and remove old entries before reimporting.</p>
  <p>Nothing is uploaded. Changing a setting updates the preview. Closing the tab discards changes. Keep private details out of shared exports.</p>
 </dialog>
 
@@ -395,6 +426,89 @@ const Schedule = (() => {
   return Object.freeze({places,limit,label,instant,local,read,convert});
 })();
 if (typeof module!=='undefined') module.exports=Schedule;
+// Fixture Sheet · personal calendar files · MIT
+'use strict';
+const MatchCalendar = (() => {
+  const utf8=new TextEncoder();
+  function safe(value) {
+    if (typeof value!=='string' || /[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(value))
+      throw Error('Remove hidden characters from the match or venue.');
+    return value.replaceAll('\\','\\\\').replaceAll(',','\\,').replaceAll(';','\\;');
+  }
+  // RFC 5545 section 3.1. Count UTF-8 octets including the continuation space.
+  function fold(line) {
+    let width=0, out='';
+    for(const c of line) {
+      const size=utf8.encode(c).length;
+      if(width+size>75) {out+='\r\n ';width=1;}
+      out+=c;width+=size;
+    }
+    return out;
+  }
+  function stamp(ms) {
+    if (!Number.isSafeInteger(ms)) throw Error('Expected an exact time.');
+    const iso=new Date(ms).toISOString();
+    if (!/^\d{4}-/.test(iso)) throw Error('Invalid calendar year.');
+    return iso.slice(0,19).replaceAll('-','').replaceAll(':','')+'Z';
+  }
+  async function write(rows,now=Date.now()) {
+    if (!Array.isArray(rows)||!rows.length||rows.length>10) throw Error('Choose 1 to 10 fixtures.');
+    if (!globalThis.crypto?.subtle) throw Error('Use a current browser with Web Crypto to save the calendar.');
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sabre-coder//Fixture Sheet 1.0//EN','CALSCALE:GREGORIAN'];
+    const when=stamp(now);
+    const used=new Set();
+    for (const {ms,name,location=''} of rows) {
+      const summary=safe(name), venue=safe(location);
+      if (!summary.trim()||ms%60000!==0) throw Error('Expected a name and a whole-minute start.');
+      const start=stamp(ms);
+      // Viewer time zones and export order never change an event's identity.
+      const key=JSON.stringify([start,name.normalize('NFC'),location.normalize('NFC')]);
+      const hash=await globalThis.crypto.subtle.digest('SHA-256',utf8.encode(key));
+      const uid=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')+'@fixture-sheet.sabre-coder.github.io';
+      if(used.has(uid)) throw Error('Duplicate fixture.');
+      used.add(uid);
+      lines.push('BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+when,'DTSTART:'+start,
+        'DURATION:PT15M','TRANSP:TRANSPARENT','SUMMARY:Start · '+summary);
+      if(venue) lines.push('LOCATION:'+venue);
+      lines.push('DESCRIPTION:15-minute start marker. Check the schedule before travel. No live updates.',
+        'END:VEVENT');
+    }
+    lines.push('END:VCALENDAR');
+    return lines.map(fold).join('\r\n')+'\r\n';
+  }
+  return Object.freeze({write});
+})();
+if (typeof module!=='undefined') module.exports=MatchCalendar;
+// Fixture Sheet · factual start times checked 17 Dec 2026 · see README for sources.
+'use strict';
+const Cricket = (() => {
+  const series = new Map([
+    ['india-sri-lanka', {
+      title:'India v Sri Lanka', from:'Kolkata', second:'Delhi',
+      rows:[
+        ['2026-12-19','14:00','India v Sri Lanka · ODI 3','Ahmedabad'],
+        ['2026-12-22','19:00','India v Sri Lanka · T20I 1','Rajkot'],
+        ['2026-12-24','19:00','India v Sri Lanka · T20I 2','Cuttack'],
+        ['2026-12-27','19:00','India v Sri Lanka · T20I 3','Pune']
+      ]
+    }],
+    ['boxing-day-test', {
+      title:'Boxing Day Test', from:'Melbourne', second:'Auckland',
+      rows:[26,27,28,29,30].map((d,i)=>['2026-12-'+d,'10:30',
+        'Australia v NZ · Day '+(i+1)+(i>0?' (if played)':''),'MCG'])
+    }]
+  ]);
+  function upcoming(id,clock,now=Date.now()) {
+    const item=series.get(id);
+    if(!item||!Number.isFinite(now)) return null;
+    const rows=item.rows.filter(([date,time])=>clock.instant(date,time,item.from)>now);
+    if (!rows.length) return null;
+    return {title:item.title,from:item.from,second:item.second,count:rows.length,
+      csv:['date,time,match,venue',...rows.map(r=>r.join(','))].join('\n')};
+  }
+  return Object.freeze({upcoming});
+})();
+if (typeof module!=='undefined') module.exports=Cricket;
 // Lossless PNG and PDF helpers adapted from Counter Card · MIT
 // Copyright (c) 2026 sabre-coder. See LICENSE-MIT.
 'use strict';
@@ -656,7 +770,7 @@ const Poster = (() => {
     el(id).textContent=note;
     el(id).dataset.error=String(error);
   }
-  const downloads=['pdf','png'].map(el);
+  const downloads=['pdf','png','ics'].map(el);
   function available(){
     downloads.forEach(b=>{b.disabled=busy||!ready;});
     if(busy) return;
@@ -664,7 +778,7 @@ const Poster = (() => {
       tell('export-note',el('feedback').textContent,true);
       return;
     }
-    tell('export-note',locked()?'Preview only. Select an export to review the group licence.':
+    tell('export-note',locked()?'Two-city PDF and PNG need a group licence. Save the calendar for free.':
       (useTwo()&&!ready.example?'Group licence selected in this tab.':'PDF for print · PNG for sharing'));
     el('kind').textContent=ready.example?'EXAMPLE':locked()?'PREVIEW ONLY':'YOUR SHEET';
   }
@@ -719,6 +833,44 @@ const Poster = (() => {
   function mode(two){
     if(pair) el(two?'pair':'solo').checked=true;
   }
+  const season=el('cricket');
+  const choices=Array.from(season.querySelectorAll('button[data-preset]'));
+  const seriesStatus=el('series-status');
+  let unavailable=false;
+  function upcoming(id,now){
+    try {return Cricket.upcoming(id,Schedule,now);}
+    catch {unavailable=true;return null;}
+  }
+  function updateSeries(){
+    const now=Date.now();
+    for(const b of choices){
+      const current=upcoming(b.dataset.preset,now);
+      b.hidden=!current;
+      if(current) b.textContent=current.title+' ('+current.count+')';
+    }
+    season.hidden=choices.every(b=>b.hidden);
+  }
+  function loadSeries(id){
+    updateSeries();
+    const item=upcoming(id);
+    if (!item) {
+      tell('season-note','No upcoming starts remain in that series.');
+      if (season.hidden) tell('feedback','That series has ended. Your fixtures have not changed.');
+      return;
+    }
+    seriesStatus.hidden=true;
+    const original=example();
+    saveDraft();
+    el('fixtures').value=item.csv;
+    el('from').value=item.from;
+    el('title').value=item.title;
+    if(pair && original) el('other').value=item.second;
+    render();
+    tell('season-note','Loaded '+item.title+' · '+item.count+(item.count===1?' start.':' starts.')+' Times entered in '+item.from+'.');
+  }
+  for(const choice of choices) choice.addEventListener('click',()=>loadSeries(choice.dataset.preset));
+  season.addEventListener('toggle',()=>{if(season.open)updateSeries();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateSeries();});
   function clearOffset(){
     el('offset').replaceChildren();
     el('which').hidden=true;
@@ -816,6 +968,10 @@ const Poster = (() => {
     paid.onchange=available;
     terms.onclose=render;
   }
+  async function calendar(rows) {
+    const data=await MatchCalendar.write(rows);
+    return new Blob([data],{type:'text/calendar;charset=utf-8'});
+  }
   const png=()=>new Promise((resolve,reject)=>{
     canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image unavailable.')),'image/png');
   });
@@ -823,23 +979,23 @@ const Poster = (() => {
     if(busy)return;
     render();
     if(!ready)return;
-    if(locked()){el('licence').showModal();return;}
+    if(type!=='ics' && locked()){el('licence').showModal();return;}
     const version=ready;
     busy=true;available();
     tell('export-note','Preparing '+type.toUpperCase()+'…');
     try{
-      const file=type==='pdf'?await Paper.pdf(canvas,value('paper')):
+      const file=type==='ics'?await calendar(version.rows):type==='pdf'?await Paper.pdf(canvas,value('paper')):
         Paper.atPrintSize(new Uint8Array(await (await png()).arrayBuffer()));
-      if(ready!==version||locked())return;
+      if(ready!==version||(type!=='ics'&&locked()))return;
       const link=document.createElement('a');
       const url=URL.createObjectURL(file);
-      link.download='Fixture-Sheet-'+(version.example?'sample-':'')+version.cities.length+'-city.'+type;
+      link.download='Fixture-Sheet-'+(version.example?'sample-':'')+(type==='ics'?'starts.ics':version.cities.length+'-city.'+type);
       link.href=url;
       document.body.append(link);
       try {link.click();} finally {link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
       tell('export-note','Download requested. Check the file before sharing.');
-    }catch{
-      tell('export-note','Could not prepare the file. Try an up-to-date browser.',true);
+    }catch(e){
+      tell('export-note',type==='ics'?'Calendar unavailable. Check the match text and use a current browser.':'Could not prepare the file. Try an up-to-date browser.',true);
     }finally{
       busy=false;
       downloads.forEach(b=>{b.disabled=!ready;});
@@ -847,7 +1003,34 @@ const Poster = (() => {
     }
   }
   downloads.forEach(b=>b.addEventListener('click',()=>save(b.id)));
-  window.addEventListener('pageshow',()=>{if(paid)paid.checked=false;render();});
+  // Only known preset names are accepted. Never interpret a URL as user CSV.
+  const route=location.hash.slice(1);
+  const requested=choices.some(b=>b.dataset.preset===route);
+  const expired=requested&&!upcoming(route);
+  updateSeries();
+  if(!season.hidden&&(route==='cricket'||requested)) season.open=true;
+  if(requested&&example()){
+    if(expired){
+      // An expired link must never quietly download the fictional sample.
+      seriesStatus.hidden=false;
+      seriesStatus.textContent=(unavailable?'This browser could not check the series times.':
+        'No scheduled starts remain in this series.')+' Add your own fixtures or choose Use example.';
+      el('fixtures').value='';
+      el('title').value='My schedule';
+      mode(false);
+    }else loadSeries(route);
+  }
+  function clearNotice(){
+    tell('season-note','');
+    seriesStatus.hidden=true;
+  }
+  for(const id of ['undo','blank','restore','append']) el(id).addEventListener('click',clearNotice);
+  form.addEventListener('input',clearNotice);
+  window.addEventListener('pageshow',()=>{
+    if(paid)paid.checked=false;
+    updateSeries();
+    render();
+  });
   render();
 })();</script>
 </body>

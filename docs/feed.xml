@@ -2,10 +2,26 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://sabre-coder.github.io/feed.xml</id>
   <title>Sabre Tools · Free browser tools</title>
-  <updated>2026-12-17T12:11:53Z</updated>
+  <updated>2026-12-17T12:47:01Z</updated>
   <author><name>Sabre Tools</name><uri>https://sabre-coder.github.io/</uri></author>
   <link rel="self" type="application/atom+xml" href="https://sabre-coder.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/"/>
+  <entry>
+    <id>https://sabre-coder.github.io/fixture-sheet/</id>
+    <title>Turn sports fixtures into a calendar or printable schedule</title>
+    <updated>2026-12-17T12:45:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/fixture-sheet/"/>
+    <category term="Print"/>
+    <summary>Convert up to ten games to your city. Save a PDF, PNG or iCalendar file with one 15-minute start marker per game. Check schedule changes before travel.</summary>
+  </entry>
+  <entry>
+    <id>https://sabre-coder.github.io/bitcoin-statement-kit/</id>
+    <title>Read BlueWallet, Electrum and Sparrow CSV exports</title>
+    <updated>2026-12-17T12:26:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/bitcoin-statement-kit/"/>
+    <category term="Bitcoin"/>
+    <summary>Filter fictional incoming payments from three wallet exports. Try the BlueWallet Accounting example and compare units in BTC and satoshis.</summary>
+  </entry>
   <entry>
     <id>https://sabre-coder.github.io/card-table-sounds/godot/</id>
     <title>Make a sound randomizer for Godot 4</title>
@@ -21,14 +37,6 @@
     <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/card-table-sounds/"/>
     <category term="Game audio"/>
     <summary>Hear different takes of draws, shuffles and scores. Check the attribution text and download original 48 kHz mono WAV files. A separate Godot pack groups the five takes of each action.</summary>
-  </entry>
-  <entry>
-    <id>https://sabre-coder.github.io/fixture-sheet/</id>
-    <title>Local match times for a printable sports schedule</title>
-    <updated>2026-12-17T10:21:15Z</updated>
-    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/fixture-sheet/"/>
-    <category term="Print"/>
-    <summary>Paste up to ten fixtures or enter a single game. Choose the source city and see each local date, time and UTC offset before saving a PDF or PNG.</summary>
   </entry>
   <entry>
     <id>https://sabre-coder.github.io/gig-sign/</id>
@@ -69,14 +77,6 @@
     <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/ev-pass-check/"/>
     <category term="EV charging"/>
     <summary>Compare the price of a membership with the energy costs you could save in a billing period. A separate tool covers stops with extra charges.</summary>
-  </entry>
-  <entry>
-    <id>https://sabre-coder.github.io/bitcoin-statement-kit/</id>
-    <title>Read Electrum and Sparrow wallet exports</title>
-    <updated>2026-12-17T08:21:59Z</updated>
-    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/bitcoin-statement-kit/"/>
-    <category term="Bitcoin"/>
-    <summary>Work through fictional incoming payments. Compare Bitcoin and satoshi units, and see why the choice of wallet export affects the total.</summary>
   </entry>
   <entry>
     <id>https://sabre-coder.github.io/reading-shelf/</id>

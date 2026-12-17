@@ -50,7 +50,7 @@
       "demo": "https://sabre-coder.github.io/bitcoin-statement-kit/",
       "source": "https://github.com/sabre-coder/bitcoin-statement-kit",
       "module": "https://github.com/sabre-coder/bitcoin-statement-kit/blob/main/src/receipts.mjs",
-      "input": "Fictional Sparrow or Electrum history in the demo. Use the parser offline for actual data.",
+      "input": "Fictional BlueWallet Accounting, Sparrow or Electrum history in the demo. Use the parser offline for actual data.",
       "output": "Normalised incoming rows in CSV",
       "scope": "MIT guide, parser and offline converter for complete Sparrow BTC and sats exports. The separate PDF template has its own terms.",
       "skill": "https://github.com/sabre-coder/bitcoin-statement-kit/tree/main/skills/wallet-history-csv",
@@ -174,8 +174,8 @@
       "demo": "https://sabre-coder.github.io/fixture-sheet/",
       "source": "https://github.com/sabre-coder/fixture-sheet",
       "input": "One to ten fixtures with local date, time, match and optional venue. Enter games or paste CSV or tab-separated rows from one source city.",
-      "output": "Local dates, 24-hour times and UTC offsets for one destination city. Text, single-page A4 or US Letter PDF and 300 ppi PNG.",
-      "scope": "Free one-city schedules. No live sports feed. Confirm future changes in local rules and kickoff times with the organiser.",
+      "output": "Local dates, 24-hour times and UTC offsets for one destination city. Text, a personal iCalendar (.ics) file, single-page A4 or US Letter PDF and 300 ppi PNG.",
+      "scope": "Free one-city schedules and one 15-minute calendar marker per game. No live sports feed or automatic updates. Confirm future changes in local rules and kickoff times with the organiser.",
       "licence": "https://github.com/sabre-coder/sabre-coder.github.io/blob/main/docs/fixture-sheet/TERMS.md"
     }
   ],
