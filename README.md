@@ -1,8 +1,9 @@
 # Sabre Tools
 
 [Open the tool directory](https://sabre-coder.github.io/) or see the
-[machine-readable index](docs/tools.json). Five free browser demos
+[machine-readable index](docs/tools.json). Six free browser demos
 cover card game sound effects, EV charging costs, wallet history exports,
+[illustrated sleep calendars](https://sabre-coder.github.io/ink-calendar/),
 [e-ink icons](https://sabre-coder.github.io/ink-icons/)
 and [GitHub release download counts](https://sabre-coder.github.io/buck/).
 
@@ -12,7 +13,9 @@ scripts or third-party packages. Audio loads on request from the separate
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The
 waveforms use the first take of each cue. Audio and other linked files
 keep their project licences. Code for this directory uses the
-[MIT licence](LICENSE).
+[MIT licence](LICENSE). The separate [Bookplate calendar](docs/ink-calendar/)
+including its code and drawings is excluded and has its own
+[personal-use terms](docs/ink-calendar/TERMS.md).
 
 The charging example divides the pass fee by a constant discount in the same
 units. It rounds up to a hundredth of a kWh. The full calculator supports
@@ -23,7 +26,7 @@ Each individual SVG includes its own MIT notice. Projects were created
 with AI assistance.
 
 The public site is served from `docs/`. Its [sitemap](docs/sitemap.xml)
-lists the directory and the five linked demo pages. The directory includes
+lists the directory and the six linked demo pages. The directory includes
 five more projects on GitHub, including the offline
 [Commit Letter editor](https://github.com/sabre-coder/commit-letter). No indexing or search ranking is guaranteed.
 

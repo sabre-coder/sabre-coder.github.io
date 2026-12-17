@@ -95,6 +95,16 @@
       "output": "Reviewed client update as Markdown, optional print layout",
       "scope": "Free Markdown exports and local selector. Designed print layout requires a separate licence for real updates.",
       "licence": "https://github.com/sabre-coder/commit-letter/blob/v1.0.0/LICENSE.md"
+    },
+    {
+      "id": "ink-calendar",
+      "name": "Bookplate sleep calendar",
+      "demo": "https://sabre-coder.github.io/ink-calendar/",
+      "source": "https://github.com/sabre-coder/lamp-and-leaf#bookplate",
+      "input": "Month, year 2000–2099, week start, drawing, colour scheme and screen dimensions",
+      "output": "24-bit uncompressed BMP for Xteink X4 or X3 with CrossPoint, or a portrait PNG",
+      "scope": "Free for personal use. Each image stays on the selected month. The browser creates it locally.",
+      "licence": "https://github.com/sabre-coder/sabre-coder.github.io/blob/main/docs/ink-calendar/TERMS.md"
     }
   ],
   "skillIndex": "https://sabre-coder.github.io/.well-known/agent-skills/index.json"
