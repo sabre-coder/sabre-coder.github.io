@@ -76,6 +76,25 @@
       "output": "Cost per unit and the cheapest whole-pack combination",
       "scope": "Free worked example. The Split Shop skill covers the first household trip for free, with a separate licence for repeat use.",
       "skill": "https://github.com/sabre-coder/buck-split-shop/tree/main/skills/split-shop"
+    },
+    {
+      "id": "ink-icons",
+      "name": "Lamp & Leaf",
+      "demo": "https://sabre-coder.github.io/ink-icons/",
+      "source": "https://github.com/sabre-coder/lamp-and-leaf",
+      "input": "A ZenOS or KOReader icon name or area",
+      "output": "261 transparent monochrome SVGs from 131 distinct drawings",
+      "scope": "Free MIT icons and gallery. The separate Bookplate editor has its own personal-use terms.",
+      "licence": "https://github.com/sabre-coder/lamp-and-leaf/blob/v1.0.0/LICENSE"
+    },
+    {
+      "id": "commit-letter",
+      "name": "Commit Letter",
+      "source": "https://github.com/sabre-coder/commit-letter",
+      "input": "User-selected Git commit subjects from a trusted local checkout or pasted text",
+      "output": "Reviewed client update as Markdown, optional print layout",
+      "scope": "Free Markdown exports and local selector. Designed print layout requires a separate licence for real updates.",
+      "licence": "https://github.com/sabre-coder/commit-letter/blob/v1.0.0/LICENSE.md"
     }
   ],
   "skillIndex": "https://sabre-coder.github.io/.well-known/agent-skills/index.json"

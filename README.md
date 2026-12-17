@@ -1,8 +1,9 @@
 # Sabre Tools
 
 [Open the tool directory](https://sabre-coder.github.io/) or see the
-[machine-readable index](docs/tools.json). Four free browser demos
-cover card game sound effects, EV charging costs, wallet history exports
+[machine-readable index](docs/tools.json). Five free browser demos
+cover card game sound effects, EV charging costs, wallet history exports,
+[e-ink icons](https://sabre-coder.github.io/ink-icons/)
 and [GitHub release download counts](https://sabre-coder.github.io/buck/).
 
 The index is static HTML, CSS and JavaScript. No build step, tracking
@@ -16,11 +17,15 @@ keep their project licences. Code for this directory uses the
 The charging example divides the pass fee by a constant discount in the same
 units. It rounds up to a hundredth of a kWh. The full calculator supports
 different prices at each stop. The CSV guide and examples are fictional.
-Projects were created with AI assistance.
+The icon gallery previews all 131 drawings from the [Lamp & Leaf icon
+pack](https://github.com/sabre-coder/lamp-and-leaf/releases/tag/v1.0.0).
+Each individual SVG includes its own MIT notice. Projects were created
+with AI assistance.
 
 The public site is served from `docs/`. Its [sitemap](docs/sitemap.xml)
-lists the directory and the four linked demo pages. The directory includes
-four further examples on GitHub. No indexing or search ranking is guaranteed.
+lists the directory and the five linked demo pages. The directory includes
+five more projects on GitHub, including the offline
+[Commit Letter editor](https://github.com/sabre-coder/commit-letter). No indexing or search ranking is guaranteed.
 
 ## Agent skills
 
