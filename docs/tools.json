@@ -25,6 +25,16 @@
       "scope": "Free MIT calculator and CSV. Separate terms for the 12-period workbook."
     },
     {
+      "id": "kerbside",
+      "name": "Kerbside EV charging",
+      "demo": "https://sabre-coder.github.io/ev-pass-check/kerbside/",
+      "source": "https://github.com/sabre-coder/ev-pass-check",
+      "module": "https://github.com/sabre-coder/ev-pass-check/blob/main/docs/kerbside/fee.mjs",
+      "input": "Same kWh at two stops, remaining free kWh, cents per kWh at each stop, parking and session costs in AUD",
+      "output": "Two totals, parking break-even, comparison CSV and an optional link with the nine input numbers",
+      "scope": "Free MIT calculator. Uses supplied rates. No location, live price or bay availability lookup."
+    },
+    {
       "id": "wallet-history",
       "name": "Bitcoin CSV example",
       "demo": "https://sabre-coder.github.io/bitcoin-statement-kit/",
@@ -32,8 +42,9 @@
       "module": "https://github.com/sabre-coder/bitcoin-statement-kit/blob/main/src/receipts.mjs",
       "input": "Fictional Sparrow or Electrum history in the demo. Use the parser offline for actual data.",
       "output": "Normalised incoming rows in CSV",
-      "scope": "Free MIT demo and parser, independent of the separate PDF template.",
-      "skill": "https://github.com/sabre-coder/bitcoin-statement-kit/tree/main/skills/wallet-history-csv"
+      "scope": "MIT guide, parser and offline converter for complete Sparrow BTC and sats exports. The separate PDF template has its own terms.",
+      "skill": "https://github.com/sabre-coder/bitcoin-statement-kit/tree/main/skills/wallet-history-csv",
+      "unitConverter": "https://github.com/sabre-coder/bitcoin-statement-kit/tree/main/units"
     },
     {
       "id": "sqlite-refunds",
@@ -92,10 +103,10 @@
       "id": "commit-letter",
       "name": "Commit Letter",
       "source": "https://github.com/sabre-coder/commit-letter",
-      "input": "User-selected Git commit subjects from a trusted local checkout or pasted text",
+      "input": "Selected local Git commit subjects, pasted notes or titles in an experimental Payload CMS panel",
       "output": "Reviewed client update as Markdown, optional print layout",
       "scope": "Free Markdown exports and local selector. Designed print layout requires a separate licence for real updates.",
-      "licence": "https://github.com/sabre-coder/commit-letter/blob/v1.0.0/LICENSE.md"
+      "licence": "https://github.com/sabre-coder/commit-letter/blob/main/LICENSE.md"
     },
     {
       "id": "ink-calendar",
