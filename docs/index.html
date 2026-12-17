@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'self'; style-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Sabre Tools · Game sounds, EV charging calculator and wallet CSV guide</title>
+  <meta name="description" content="Try free browser tools with open source code. Preview card game sounds, compare EV charging fees, filter fictional wallet exports and explore examples for developers.">
+  <link rel="canonical" href="https://sabre-coder.github.io/">
+  <link rel="license" href="LICENSE.txt">
+  <link rel="alternate" type="application/json" href="tools.json" title="Tool directory">
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181f20'/%3E%3Cpath d='M7 12h10l-4 8h12M21 5l-4 7m-4 8-4 7' fill='none' stroke='%23dfff8e' stroke-width='3'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sabre Tools · Free browser demos and open source code">
+  <meta property="og:description" content="Try three small projects and inspect the code that powers them.">
+  <meta property="og:url" content="https://sabre-coder.github.io/">
+  <script defer src="index.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8Z"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect fill="currentColor" x="6" y="6" width="12" height="12" rx="1"/></symbol>
+  </svg>
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <span class="brand">
+      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#181f20"/><path d="M7 12h10l-4 8h12M21 5l-4 7m-4 8-4 7" fill="none" stroke="#dfff8e" stroke-width="3"/></svg>
+      Sabre Tools
+    </span>
+    <nav aria-label="Site"><a href="#code">More projects</a><a href="https://github.com/sabre-coder">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="main">
+    <div class="intro">
+      <h1>Free browser tools</h1>
+      <p>Try a sound, run the numbers or follow a worked example. Each demo links to the source code so you can see how it works.</p>
+    </div>
+    <section class="feature" aria-labelledby="sound-heading">
+      <div class="copy">
+        <p class="label">Game audio</p>
+        <h2 id="sound-heading">Card Table</h2>
+        <p>80 original sound effects for card games. Five variations per action, from the first shuffle to the winning hand. Free to use with credit.</p>
+        <div class="links">
+          <a class="go" href="/card-table-sounds/">Play all 80 sounds <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://github.com/sabre-coder/card-table-sounds">Source</a>
+        </div>
+      </div>
+      <div class="deck">
+        <div class="samples">
+          <button type="button" data-track="audio/shuffle-01.wav" aria-label="Play Shuffle" disabled>
+            <svg class="play" width="32" height="32" aria-hidden="true"><use href="#play"/></svg>
+            <span>Shuffle</span>
+            <svg class="wave" viewBox="0 0 280 50" preserveAspectRatio="none" aria-hidden="true"><path d="M2 16.4v17.2M7 13v24M12 7.899999999999999v34.2M17 6.100000000000001v37.8M22 7.899999999999999v34.2M27 6.100000000000001v37.8M32 7.899999999999999v34.2M37 4.399999999999999v41.2M42 7.899999999999999v34.2M47 11.3v27.4M52 6.100000000000001v37.8M57 11.3v27.4M62 11.3v27.4M67 7.899999999999999v34.2M72 4.399999999999999v41.2M77 7.899999999999999v34.2M82 7.899999999999999v34.2M87 7.899999999999999v34.2M92 9.6v30.8M97 11.3v27.4M102 9.6v30.8M107 11.3v27.4M112 7.899999999999999v34.2M117 9.6v30.8M122 9.6v30.8M127 13v24M132 11.3v27.4M137 13v24M142 11.3v27.4M147 11.3v27.4M152 13v24M157 11.3v27.4M162 9.6v30.8M167 6.100000000000001v37.8M172 4.399999999999999v41.2M177 2.6999999999999993v44.6M182 1v48M187 4.399999999999999v41.2M192 6.100000000000001v37.8M197 7.899999999999999v34.2M202 9.6v30.8M207 16.4v17.2M212 19.9v10.2M217 23.3v3.4M222 1v48M227 1v48M232 6.100000000000001v37.8M237 11.3v27.4M242 18.1v13.8M247 19.9v10.2M252 21.6v6.8M257 21.6v6.8M262 23.3v3.4M267 23.3v3.4M272 23.3v3.4M277 23.3v3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="duration">0.66 s</span>
+          </button>
+          <button type="button" data-track="audio/flip-01.wav" aria-label="Play Flip" disabled>
+            <svg class="play" width="32" height="32" aria-hidden="true"><use href="#play"/></svg>
+            <span>Flip</span>
+            <svg class="wave" viewBox="0 0 280 50" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14.7v20.6M7 18.1v13.8M12 18.1v13.8M17 18.1v13.8M22 14.7v20.6M27 14.7v20.6M32 14.7v20.6M37 11.3v27.4M42 9.6v30.8M47 11.3v27.4M52 6.100000000000001v37.8M57 2.6999999999999993v44.6M62 6.100000000000001v37.8M67 7.899999999999999v34.2M72 6.100000000000001v37.8M77 9.6v30.8M82 11.3v27.4M87 11.3v27.4M92 14.7v20.6M97 14.7v20.6M102 16.4v17.2M107 19.9v10.2M112 21.6v6.8M117 23.3v3.4M122 23.3v3.4M127 23.3v3.4M132 23.3v3.4M137 7.899999999999999v34.2M142 4.399999999999999v41.2M147 1v48M152 6.100000000000001v37.8M157 6.100000000000001v37.8M162 11.3v27.4M167 9.6v30.8M172 13v24M177 19.9v10.2M182 18.1v13.8M187 18.1v13.8M192 21.6v6.8M197 21.6v6.8M202 21.6v6.8M207 21.6v6.8M212 23.3v3.4M217 23.3v3.4M222 23.3v3.4M227 23.3v3.4M232 23.3v3.4M237 23.3v3.4M242 23.3v3.4M247 23.3v3.4M252 23.3v3.4M257 23.3v3.4M262 23.3v3.4M267 23.3v3.4M272 23.3v3.4M277 23.3v3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="duration">0.28 s</span>
+          </button>
+          <button type="button" data-track="audio/win-01.wav" aria-label="Play Win" disabled>
+            <svg class="play" width="32" height="32" aria-hidden="true"><use href="#play"/></svg>
+            <span>Win</span>
+            <svg class="wave" viewBox="0 0 280 50" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7.899999999999999v34.2M7 13v24M12 14.7v20.6M17 16.4v17.2M22 7.899999999999999v34.2M27 11.3v27.4M32 13v24M37 14.7v20.6M42 9.6v30.8M47 7.899999999999999v34.2M52 9.6v30.8M57 11.3v27.4M62 13v24M67 16.4v17.2M72 6.100000000000001v37.8M77 9.6v30.8M82 13v24M87 14.7v20.6M92 16.4v17.2M97 4.399999999999999v41.2M102 1v48M107 2.6999999999999993v44.6M112 7.899999999999999v34.2M117 9.6v30.8M122 11.3v27.4M127 11.3v27.4M132 11.3v27.4M137 13v24M142 14.7v20.6M147 14.7v20.6M152 16.4v17.2M157 16.4v17.2M162 18.1v13.8M167 18.1v13.8M172 19.9v10.2M177 19.9v10.2M182 21.6v6.8M187 21.6v6.8M192 21.6v6.8M197 23.3v3.4M202 23.3v3.4M207 23.3v3.4M212 23.3v3.4M217 23.3v3.4M222 23.3v3.4M227 23.3v3.4M232 23.3v3.4M237 23.3v3.4M242 23.3v3.4M247 23.3v3.4M252 23.3v3.4M257 23.3v3.4M262 23.3v3.4M267 23.3v3.4M272 23.3v3.4M277 23.3v3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="duration">1.11 s</span>
+          </button>
+        </div>
+        <p id="status" role="status">Select a sound to hear the first take.</p>
+        <noscript><p>Open the <a href="/card-table-sounds/">complete library</a> for the sound files.</p></noscript>
+      </div>
+    </section>
+    <div class="pair">
+      <section class="tool ev" aria-labelledby="charge-heading">
+        <p class="label">EV charging</p>
+        <h2 id="charge-heading">Charge Pass</h2>
+        <p>How much charging covers a monthly pass? Test a fixed discount or compare rates at each stop.</p>
+        <div class="demo">
+          <div class="fields">
+            <label>Pass fee ($)<input id="fee" autocomplete="off" inputmode="decimal" value="12" maxlength="7" disabled aria-label="Pass fee in dollars"></label>
+            <label>Discount (¢/kWh)<input id="discount" autocomplete="off" inputmode="decimal" value="15" maxlength="7" disabled aria-label="Discount in cents per kWh"></label>
+          </div>
+          <div class="answer" role="status"><span>Break-even</span><strong id="required">80 kWh</strong></div>
+          <p id="help">Assumes the same discount at each stop, before billing round-off.</p>
+        </div>
+        <div class="links">
+          <a class="go" href="/ev-pass-check/">Compare stops <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://github.com/sabre-coder/ev-pass-check">Source</a>
+        </div>
+      </section>
+      <section class="tool wallet" aria-labelledby="csv-heading">
+        <p class="label">Bitcoin CSV guide</p>
+        <h2 id="csv-heading">Wallet exports</h2>
+        <p>See where Sparrow and Electrum put transaction history. Filter two fictional exports to find incoming amounts, row by row.</p>
+        <div class="demo">
+          <dl>
+            <div><dt>March incoming</dt><dd>101,300 sats</dd></div>
+            <div><dt>March outgoing</dt><dd>−3,400 sats</dd></div>
+            <div class="answer"><dt>Closing balance</dt><dd>97,900 sats</dd></div>
+          </dl>
+          <p>Fictional Sparrow example with a zero starting balance. No wallet uploads.</p>
+        </div>
+        <div class="links">
+          <a class="go" href="/bitcoin-statement-kit/">Explore the CSVs <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://github.com/sabre-coder/bitcoin-statement-kit/blob/main/src/receipts.mjs">Source</a>
+        </div>
+      </section>
+    </div>
+    <section id="code" aria-labelledby="code-heading">
+      <h2 id="code-heading">More projects</h2>
+      <ul>
+        <li><a href="https://github.com/sabre-coder/agent-content-store/tree/main/examples/refund-check">SQLite refund example</a><p>Reproduce a join that counts a cancelled booking twice, then fix the report.</p><small>SQL</small></li>
+        <li><a href="https://github.com/sabre-coder/pydantic-validator-migration-samples">Pydantic migration</a><p>Compare three validator patterns across two pinned versions with test cases.</p><small>Python</small></li>
+        <li><a href="https://github.com/sabre-coder/bitcoin-receipt-log">Bitcoin Receipt Log</a><p>Track new confirmed payments to a public address in a local Markdown file.</p><small>Python</small></li>
+        <li><a href="https://github.com/sabre-coder/buck">GitHub release counts</a><p>Separate known verification requests from other downloads using release metadata.</p><small>Python</small></li>
+        <li><a href="https://github.com/sabre-coder/buck-split-shop#comparing-just-two-packs">Grocery pack comparison</a><p>See when a cheaper price per kilo costs more at the checkout.</p><small>Example</small></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>Card Table sounds by <a href="https://github.com/sabre-coder/card-table-sounds">sabre-coder</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>Built with AI assistance. This index has no analytics or accounts.</p>
+    <div><a href="tools.json">Tools JSON</a> · <a href="https://github.com/sabre-coder/sabre-coder.github.io">Page source</a></div>
+  </footer>
+</body>
+</html>

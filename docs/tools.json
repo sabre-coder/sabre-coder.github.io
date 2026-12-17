@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "source": "https://github.com/sabre-coder/sabre-coder.github.io",
+  "tools": [
+    {
+      "id": "card-table",
+      "name": "Card Table",
+      "demo": "https://sabre-coder.github.io/card-table-sounds/",
+      "source": "https://github.com/sabre-coder/card-table-sounds",
+      "manifest": "https://sabre-coder.github.io/card-table-sounds/pack.json",
+      "skill": "https://github.com/sabre-coder/card-table-sounds/tree/main/skills/card-table-sounds",
+      "input": "cue name and take",
+      "output": "48 kHz mono 16-bit PCM WAV",
+      "scope": "CC BY 4.0 audio, MIT player. 16 cues with 5 variations each.",
+      "licence": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "charge-pass",
+      "name": "Charge Pass",
+      "demo": "https://sabre-coder.github.io/ev-pass-check/",
+      "source": "https://github.com/sabre-coder/ev-pass-check",
+      "module": "https://github.com/sabre-coder/ev-pass-check/blob/main/docs/price.mjs",
+      "input": "One fee in dollars plus up to 180 stops, each with kWh, two rates in cents per kWh and common fees in dollars",
+      "output": "Comparison in cents, CSV",
+      "scope": "Free MIT calculator and CSV. Separate terms for the 12-period workbook."
+    },
+    {
+      "id": "wallet-history",
+      "name": "Bitcoin CSV example",
+      "demo": "https://sabre-coder.github.io/bitcoin-statement-kit/",
+      "source": "https://github.com/sabre-coder/bitcoin-statement-kit",
+      "module": "https://github.com/sabre-coder/bitcoin-statement-kit/blob/main/src/receipts.mjs",
+      "input": "Fictional Sparrow or Electrum history in the demo. Use the parser offline for actual data.",
+      "output": "Normalised incoming rows in CSV",
+      "scope": "Free MIT demo and parser, independent of the separate PDF template."
+    },
+    {
+      "id": "sqlite-refunds",
+      "name": "Refund Check",
+      "source": "https://github.com/sabre-coder/agent-content-store/tree/main/examples/refund-check",
+      "input": "Built-in synthetic bookings and payments in SQLite",
+      "output": "Net receipts and count checks",
+      "scope": "CC0 example data and MIT code"
+    },
+    {
+      "id": "pydantic-migration",
+      "name": "Pydantic validator migration examples",
+      "source": "https://github.com/sabre-coder/pydantic-validator-migration-samples",
+      "input": "Three example Python validators and test cases",
+      "output": "Version-pinned v1 and v2 comparisons",
+      "scope": "MIT samples"
+    },
+    {
+      "id": "receipt-log",
+      "name": "Bitcoin Receipt Log",
+      "source": "https://github.com/sabre-coder/bitcoin-receipt-log",
+      "input": "Public Bitcoin mainnet address sent to two public explorers",
+      "output": "Confirmed incoming payments in Markdown",
+      "scope": "MIT Python tool"
+    },
+    {
+      "id": "release-counts",
+      "name": "Buck release audit",
+      "source": "https://github.com/sabre-coder/buck",
+      "input": "Catalogue of public GitHub repos, tagged releases, file checksums and known test downloads",
+      "output": "Markdown or JSON counts by file",
+      "scope": "MIT audit tool, no individual tracking"
+    },
+    {
+      "id": "groceries",
+      "name": "Grocery pack example",
+      "source": "https://github.com/sabre-coder/buck-split-shop#comparing-just-two-packs",
+      "input": "Two pack prices, quantities and a target",
+      "output": "Cost per unit and the cheapest whole-pack combination",
+      "scope": "Free worked example. Household planner terms apply separately."
+    }
+  ]
+}
