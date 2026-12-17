@@ -2,10 +2,26 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://sabre-coder.github.io/feed.xml</id>
   <title>Sabre Tools · Free browser tools</title>
-  <updated>2026-12-17T10:28:43Z</updated>
+  <updated>2026-12-17T12:11:53Z</updated>
   <author><name>Sabre Tools</name><uri>https://sabre-coder.github.io/</uri></author>
   <link rel="self" type="application/atom+xml" href="https://sabre-coder.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/"/>
+  <entry>
+    <id>https://sabre-coder.github.io/card-table-sounds/godot/</id>
+    <title>Make a sound randomizer for Godot 4</title>
+    <updated>2026-12-17T12:08:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/card-table-sounds/godot/"/>
+    <category term="Game audio"/>
+    <summary>Choose 2 to 128 clip names and a playback order. Save one AudioStreamRandomizer file beside your clips. Audio stays on your device.</summary>
+  </entry>
+  <entry>
+    <id>https://sabre-coder.github.io/card-table-sounds/</id>
+    <title>Preview 80 card game sound effects</title>
+    <updated>2026-12-17T12:08:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/card-table-sounds/"/>
+    <category term="Game audio"/>
+    <summary>Hear different takes of draws, shuffles and scores. Check the attribution text and download original 48 kHz mono WAV files. A separate Godot pack groups the five takes of each action.</summary>
+  </entry>
   <entry>
     <id>https://sabre-coder.github.io/fixture-sheet/</id>
     <title>Local match times for a printable sports schedule</title>
@@ -93,13 +109,5 @@
     <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/ink-icons/"/>
     <category term="Reading"/>
     <summary>Browse 131 original icons for ZenOS and KOReader. Search by control name, see night mode and save individual SVGs.</summary>
-  </entry>
-  <entry>
-    <id>https://sabre-coder.github.io/card-table-sounds/</id>
-    <title>Preview 80 card game sound effects</title>
-    <updated>2026-12-17T02:58:50Z</updated>
-    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/card-table-sounds/"/>
-    <category term="Game audio"/>
-    <summary>Hear different takes of draws, shuffles and scores. Check the attribution text and download original 48 kHz mono WAV files.</summary>
   </entry>
 </feed>

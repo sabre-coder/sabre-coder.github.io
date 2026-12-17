@@ -15,6 +15,16 @@
       "licence": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
+      "id": "godot-sound-variations",
+      "name": "Sound variations for Godot",
+      "demo": "https://sabre-coder.github.io/card-table-sounds/godot/",
+      "source": "https://github.com/sabre-coder/card-table-sounds#godot-4",
+      "module": "https://github.com/sabre-coder/card-table-sounds/blob/main/docs/godot/resource.mjs",
+      "input": "2 to 128 WAV, Ogg Vorbis or MP3 filenames from one folder and a playback order",
+      "output": "Godot 4 AudioStreamRandomizer .tres with relative paths and equal weights",
+      "scope": "MIT tool. Uses filenames only. Optional Card Table pack audio is CC BY 4.0. Playback in Godot is unverified."
+    },
+    {
       "id": "charge-pass",
       "name": "Charge Pass",
       "demo": "https://sabre-coder.github.io/ev-pass-check/",
