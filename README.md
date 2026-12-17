@@ -14,6 +14,21 @@ cover card game sound effects, EV memberships,
 [e-ink icons](https://sabre-coder.github.io/ink-icons/)
 and [GitHub release download counts](https://sabre-coder.github.io/buck/).
 
+## Find a tool or follow releases
+
+Jump to [schedules and signs](https://sabre-coder.github.io/#print),
+[reading and e-ink](https://sabre-coder.github.io/#reading),
+[payments and prices](https://sabre-coder.github.io/#costs)
+or [developer tools](https://sabre-coder.github.io/#developer).
+
+Subscribe to the [Atom feed](https://sabre-coder.github.io/feed.xml) in a feed reader.
+It covers the free tools on this site. Each tool has one stable URL. Its update
+time reflects a change to the published content. The [sitemap](docs/sitemap.xml)
+includes the homepage, and [robots.txt](docs/robots.txt) points to both files.
+The short hexadecimal text file at the site root is a public [IndexNow
+verification file](https://www.indexnow.org/documentation). It lets participating
+search engines check a notice about this site. It grants no account access.
+
 ## Plugins for Codex and Claude Code
 
 [Try three agent plugins](PLUGINS.md) for reviewing GitHub release counts,

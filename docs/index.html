@@ -5,18 +5,21 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'self'; style-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Sabre Tools · Game sounds, EV charging calculator and wallet CSV guide</title>
+  <title>Sabre Tools · Free printable signs, schedules, calculators and game sounds</title>
   <meta name="description" content="Print a QR sign, make a sleep calendar, preview card game sounds, compare EV charging fees, filter fictional wallet exports and explore open source examples.">
   <link rel="canonical" href="https://sabre-coder.github.io/">
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Sabre Tools updates">
   <link rel="license" href="LICENSE.txt">
   <link rel="alternate" type="application/json" href="tools.json" title="Tool directory">
   <link rel="alternate" type="application/json" href="/.well-known/agent-skills/index.json" title="Agent skills index">
   <link rel="stylesheet" href="index.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181f20'/%3E%3Cpath d='M7 12h10l-4 8h12M21 5l-4 7m-4 8-4 7' fill='none' stroke='%23dfff8e' stroke-width='3'/%3E%3C/svg%3E">
+  <meta property="og:site_name" content="Sabre Tools">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sabre Tools · Free browser demos and open source code">
   <meta property="og:description" content="Try browser tools and inspect the code that powers them.">
   <meta property="og:url" content="https://sabre-coder.github.io/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sabre Tools","url":"https://sabre-coder.github.io/"}</script>
   <script defer src="index.js"></script>
 </head>
 <body>
@@ -31,20 +34,25 @@
       <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#181f20"/><path d="M7 12h10l-4 8h12M21 5l-4 7m-4 8-4 7" fill="none" stroke="#dfff8e" stroke-width="3"/></svg>
       Sabre Tools
     </span>
-    <nav aria-label="Site"><a href="#code">More projects</a><a href="https://github.com/sabre-coder">GitHub <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="Site"><a href="#code">By task</a><a href="https://github.com/sabre-coder">GitHub <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main id="main">
     <div class="intro">
       <h1>Free browser tools</h1>
-      <p>Try a sound, run the numbers or follow a worked example. Each demo links to the source code so you can see how it works.</p>
+      <p>Print a sign, compare charging costs or try game audio. Start with a working example and explore the code behind it.</p>
     </div>
+    <nav class="tasks" aria-label="Jump to a task">
+      <a href="#print">Schedules &amp; signs</a><a href="#reading">Reading</a>
+      <a href="#costs">Payments &amp; prices</a><a href="#developer">Developers</a>
+      <a class="feed" href="/feed.xml"><svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true"><circle fill="currentColor" cx="3.5" cy="14.5" r="2"/><path d="M2 9a7 7 0 0 1 7 7M2 3a13 13 0 0 1 13 13" fill="none" stroke="currentColor" stroke-width="2.3"/></svg> Updates (Atom)</a>
+    </nav>
     <section class="feature" aria-labelledby="sound-heading">
       <div class="copy">
         <p class="label">Game audio</p>
         <h2 id="sound-heading">Card Table</h2>
         <p>80 original sound effects for card games. Five variations per action, from the first shuffle to the winning hand. Free to use with credit.</p>
         <div class="links">
-          <a class="go" href="/card-table-sounds/">Play all 80 sounds <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="go" href="/card-table-sounds/">Play 80 card sounds <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a href="https://github.com/sabre-coder/card-table-sounds">Source</a>
         </div>
       </div>
@@ -87,7 +95,7 @@
           <p id="help">Assumes the same discount at each stop, before billing round-off.</p>
         </div>
         <div class="links">
-          <a class="go" href="/ev-pass-check/">Compare stops <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="go" href="/ev-pass-check/">Compare charging plans <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a href="https://github.com/sabre-coder/ev-pass-check">Source</a>
         </div>
       </section>
@@ -104,27 +112,37 @@
           <p>Fictional Sparrow example with a zero starting balance. No wallet uploads.</p>
         </div>
         <div class="links">
-          <a class="go" href="/bitcoin-statement-kit/">Explore the CSVs <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="go" href="/bitcoin-statement-kit/">Explore wallet CSVs <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a href="https://github.com/sabre-coder/bitcoin-statement-kit/blob/main/src/receipts.mjs">Source</a>
         </div>
       </section>
     </div>
     <section id="code" aria-labelledby="code-heading">
-      <h2 id="code-heading">More projects</h2>
-      <ul>
-        <li><a href="/reading-shelf/">Year on the Shelf</a><p>Turn twelve monthly book counts into an illustrated reading recap. Save it for sharing or for your e-reader.</p><small><a href="https://github.com/sabre-coder/bookplate#year-on-the-shelf">Project</a></small></li>
-        <li><a href="/fixture-sheet/">Fixture Sheet</a><p>Paste a match schedule or add a game. Convert dates to your city and print a one-page PDF or share a PNG.</p><small><a href="https://github.com/sabre-coder/fixture-sheet">Project</a></small></li>
-        <li><a href="/gig-sign/">Gig Sign</a><p>Print a folding QR sign for your merch table. Use the same tip link, song or gig calendar on both sides.</p><small><a href="https://github.com/sabre-coder/counter-card#music-table-tents">Project</a></small></li>
-        <li><a href="/qr-sign/">Printable QR signs</a><p>Use your public QR image to make a 5 × 7 inch sign. Save a PDF with trim marks or a 300 ppi PNG.</p><small><a href="https://github.com/sabre-coder/counter-card">Project</a></small></li>
+      <h2 id="code-heading">Browse by task</h2>
+      <h3 id="print">Schedules and signs</h3>
+      <ul aria-labelledby="print">
+        <li><a href="/fixture-sheet/">Printable sports schedule</a><p>Paste a match schedule or add a game. Convert dates to your city and print a one-page PDF or share a PNG.</p><small><a href="https://github.com/sabre-coder/fixture-sheet">Project</a></small></li>
+        <li><a href="/gig-sign/">QR table tent for musicians</a><p>Print a folding QR sign for your merch table. Use the same tip link, song or gig calendar on both sides.</p><small><a href="https://github.com/sabre-coder/counter-card#music-table-tents">Project</a></small></li>
+        <li><a href="/qr-sign/">QR counter sign</a><p>Use your public QR image to make a 5 × 7 inch sign. Save a PDF with trim marks or a 300 ppi PNG.</p><small><a href="https://github.com/sabre-coder/counter-card">Project</a></small></li>
+      </ul>
+      <h3 id="reading">Reading and e-ink</h3>
+      <ul aria-labelledby="reading">
+        <li><a href="/reading-shelf/">Yearly reading recap</a><p>Turn twelve monthly book counts into an illustrated reading recap. Save it for sharing or for your e-reader.</p><small><a href="https://github.com/sabre-coder/bookplate#year-on-the-shelf">Project</a></small></li>
         <li><a href="/ink-calendar/">E-reader sleep calendar</a><p>Pick a drawing and a month. Save a sleep screen for Xteink X4, X3 or KOReader.</p><small><a href="https://github.com/sabre-coder/lamp-and-leaf#bookplate">Project</a></small></li>
-        <li><a href="/ink-icons/">Lamp &amp; Leaf icons</a><p>Find a ZenOS or KOReader control, try night mode and save a free monochrome SVG.</p><small><a href="https://github.com/sabre-coder/lamp-and-leaf">Code</a></small></li>
-        <li><a href="https://github.com/sabre-coder/commit-letter">Commit Letter</a><p>Turn the Git titles you select into a client update. Check the wording and export Markdown offline.</p><small>Herdr</small></li>
+        <li><a href="/ink-icons/">ZenOS and KOReader icons</a><p>Find a ZenOS or KOReader control, try night mode and save a free monochrome SVG.</p><small><a href="https://github.com/sabre-coder/lamp-and-leaf">Code</a></small></li>
+      </ul>
+      <h3 id="costs">Goals, payments and prices</h3>
+      <ul aria-labelledby="costs">
+        <li><a href="/sats-progress/">Bitcoin goal badge</a><p>Make a Bitcoin goal card or README badge. Save a static image without an address or transaction details.</p><small><a href="https://github.com/sabre-coder/bitcoin-receipt-log/tree/main/progress">Code</a></small></li>
+        <li><a href="https://github.com/sabre-coder/bitcoin-receipt-log">Bitcoin receipt log</a><p>Track new confirmed payments to a public address in a local Markdown file.</p><small>Python</small></li>
+        <li><a href="https://github.com/sabre-coder/buck-split-shop#comparing-just-two-packs">Grocery pack prices</a><p>See when a cheaper price per kilo costs more at the checkout.</p><small>Example</small></li>
+      </ul>
+      <h3 id="developer">Developer tools and examples</h3>
+      <ul aria-labelledby="developer">
+        <li><a href="/buck/">GitHub release downloads</a><p>Subtract test downloads and compare snapshots. Save a Markdown report showing what a scan could explain.</p><small><a href="https://github.com/sabre-coder/buck">Code</a></small></li>
+        <li><a href="https://github.com/sabre-coder/commit-letter">Git client updates</a><p>Turn the Git titles you select into a client update. Check the wording and export Markdown offline.</p><small>Herdr</small></li>
         <li><a href="https://github.com/sabre-coder/agent-content-store/tree/main/examples/refund-check">SQLite refund example</a><p>Reproduce a join that counts a cancelled booking twice, then fix the report.</p><small>SQL</small></li>
-        <li><a href="https://github.com/sabre-coder/pydantic-validator-migration-samples">Pydantic migration</a><p>Compare three validator patterns across two pinned versions with test cases.</p><small>Python</small></li>
-        <li><a href="/sats-progress/">Sats Progress</a><p>Make a Bitcoin goal card or README badge. Save a static image without an address or transaction details.</p><small><a href="https://github.com/sabre-coder/bitcoin-receipt-log/tree/main/progress">Code</a></small></li>
-        <li><a href="https://github.com/sabre-coder/bitcoin-receipt-log">Bitcoin Receipt Log</a><p>Track new confirmed payments to a public address in a local Markdown file.</p><small>Python</small></li>
-        <li><a href="/buck/">GitHub release counts</a><p>Subtract test downloads and compare snapshots. Save a Markdown report showing what a scan could explain.</p><small><a href="https://github.com/sabre-coder/buck">Code</a></small></li>
-        <li><a href="https://github.com/sabre-coder/buck-split-shop#comparing-just-two-packs">Grocery pack comparison</a><p>See when a cheaper price per kilo costs more at the checkout.</p><small>Example</small></li>
+        <li><a href="https://github.com/sabre-coder/pydantic-validator-migration-samples">Pydantic migration examples</a><p>Compare three validator patterns across two pinned versions with test cases.</p><small>Python</small></li>
       </ul>
     </section>
   </main>

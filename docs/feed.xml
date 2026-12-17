@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <id>https://sabre-coder.github.io/feed.xml</id>
+  <title>Sabre Tools · Free browser tools</title>
+  <updated>2026-12-17T10:28:43Z</updated>
+  <author><name>Sabre Tools</name><uri>https://sabre-coder.github.io/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://sabre-coder.github.io/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/"/>
+  <entry>
+    <id>https://sabre-coder.github.io/fixture-sheet/</id>
+    <title>Local match times for a printable sports schedule</title>
+    <updated>2026-12-17T10:21:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/fixture-sheet/"/>
+    <category term="Print"/>
+    <summary>Paste up to ten fixtures or enter a single game. Choose the source city and see each local date, time and UTC offset before saving a PDF or PNG.</summary>
+  </entry>
+  <entry>
+    <id>https://sabre-coder.github.io/gig-sign/</id>
+    <title>Make a folding QR sign for a gig</title>
+    <updated>2026-12-17T09:49:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/gig-sign/"/>
+    <category term="Print"/>
+    <summary>Use one reusable QR image on both sides of a table tent. Add an artist’s name and print the folding guide with the artwork.</summary>
+  </entry>
+  <entry>
+    <id>https://sabre-coder.github.io/buck/</id>
+    <title>Check GitHub release downloads and export a Markdown report</title>
+    <updated>2026-12-17T09:33:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/buck/"/>
+    <category term="Development"/>
+    <summary>Compare two snapshots of a public GitHub release. Subtract your test requests and separate unexplained requests from verified use.</summary>
+  </entry>
+  <entry>
+    <id>https://sabre-coder.github.io/sats-progress/</id>
+    <title>Make a Bitcoin goal badge or progress card</title>
+    <updated>2026-12-17T09:05:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/sats-progress/"/>
+    <category term="Bitcoin"/>
+    <summary>Enter totals by hand or use a local receipt log. Export a shareable card or README badge without publishing addresses or transaction IDs.</summary>
+  </entry>
+  <entry>
+    <id>https://sabre-coder.github.io/ev-pass-check/kerbside/</id>
+    <title>Compare free charging allowances and parking fees</title>
+    <updated>2026-12-17T08:33:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/ev-pass-check/kerbside/"/>
+    <category term="EV charging"/>
+    <summary>Compare a single stop at two charging stations. Include the free allowance still available today, session charges and parking.</summary>
+  </entry>
+  <entry>
+    <id>https://sabre-coder.github.io/ev-pass-check/</id>
+    <title>Check when an EV charging pass pays for itself</title>
+    <updated>2026-12-17T08:33:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/ev-pass-check/"/>
+    <category term="EV charging"/>
+    <summary>Compare the price of a membership with the energy costs you could save in a billing period. A separate tool covers stops with extra charges.</summary>
+  </entry>
+  <entry>
+    <id>https://sabre-coder.github.io/bitcoin-statement-kit/</id>
+    <title>Read Electrum and Sparrow wallet exports</title>
+    <updated>2026-12-17T08:21:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/bitcoin-statement-kit/"/>
+    <category term="Bitcoin"/>
+    <summary>Work through fictional incoming payments. Compare Bitcoin and satoshi units, and see why the choice of wallet export affects the total.</summary>
+  </entry>
+  <entry>
+    <id>https://sabre-coder.github.io/reading-shelf/</id>
+    <title>Illustrate a year of reading</title>
+    <updated>2026-12-17T07:37:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/reading-shelf/"/>
+    <category term="Reading"/>
+    <summary>Enter twelve monthly book counts to draw a bookshelf. Save a year-end image or read a text summary of your totals.</summary>
+  </entry>
+  <entry>
+    <id>https://sabre-coder.github.io/qr-sign/</id>
+    <title>Create a printable 5 × 7 inch QR sign</title>
+    <updated>2026-12-17T06:57:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/qr-sign/"/>
+    <category term="Print"/>
+    <summary>Place a public QR image and a destination label on a counter sign. Download a print-ready PDF with trim marks or a 300 ppi PNG.</summary>
+  </entry>
+  <entry>
+    <id>https://sabre-coder.github.io/ink-calendar/</id>
+    <title>Make an e-reader sleep screen calendar</title>
+    <updated>2026-12-17T05:38:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/ink-calendar/"/>
+    <category term="Reading"/>
+    <summary>Pick the month, first day of the week, ink colour and image size. Save a monochrome calendar for an e-reader.</summary>
+  </entry>
+  <entry>
+    <id>https://sabre-coder.github.io/ink-icons/</id>
+    <title>Find monochrome e-reader icons</title>
+    <updated>2026-12-17T05:22:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/ink-icons/"/>
+    <category term="Reading"/>
+    <summary>Browse 131 original icons for ZenOS and KOReader. Search by control name, see night mode and save individual SVGs.</summary>
+  </entry>
+  <entry>
+    <id>https://sabre-coder.github.io/card-table-sounds/</id>
+    <title>Preview 80 card game sound effects</title>
+    <updated>2026-12-17T02:58:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/card-table-sounds/"/>
+    <category term="Game audio"/>
+    <summary>Hear different takes of draws, shuffles and scores. Check the attribution text and download original 48 kHz mono WAV files.</summary>
+  </entry>
+</feed>
