@@ -106,6 +106,16 @@
       "output": "24-bit uncompressed BMP for Xteink X4 or X3 with CrossPoint, or a portrait PNG",
       "scope": "Free for personal use. Each image stays on the selected month. The browser creates it locally.",
       "licence": "https://github.com/sabre-coder/sabre-coder.github.io/blob/main/docs/ink-calendar/TERMS.md"
+    },
+    {
+      "id": "qr-sign",
+      "name": "Counter Card",
+      "demo": "https://sabre-coder.github.io/qr-sign/",
+      "source": "https://github.com/sabre-coder/counter-card",
+      "input": "One reusable public QR image as a 128 to 4096 pixel square PNG of up to 4 MiB, with a title and destination label",
+      "output": "5 × 7 inch sign as a 300 ppi PNG or as a PDF on A4 or US Letter",
+      "scope": "One-code signs are free for your own personal or business use. Scan the print independently. The editor cannot verify destinations.",
+      "licence": "https://github.com/sabre-coder/counter-card/blob/v1.0.0/LICENSE.md"
     }
   ],
   "skillIndex": "https://sabre-coder.github.io/.well-known/agent-skills/index.json"
