@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "card-table-sounds",
+      "description": "Add original card game sound effects for shuffles, deals, turns and scoring. Select a small offline WAV set or audio sprite, rotate takes and include the required audio credit. Use for tabletop or deckbuilding game audio.",
+      "type": "archive",
+      "url": "https://github.com/sabre-coder/card-table-sounds/releases/download/skill-v1.0.0/card-table-sounds.zip",
+      "digest": "sha256:62371b39fd9972f98d2418d32c7b8fd14d645b7b0eed1008072dbbafdf98fd6e"
+    },
+    {
+      "name": "split-shop",
+      "description": "Compare a household grocery list across two shops when pack sizes differ. Find the cheapest mix of whole packs including one extra trip, using supplied prices or a saved Split Shop list. First real shop free, ongoing household use licensed.",
+      "type": "archive",
+      "url": "https://github.com/sabre-coder/buck-split-shop/releases/download/skill-v1.0.0/split-shop.zip",
+      "digest": "sha256:b693bff660f7cc0ed38334bebf6aa4c18227de5dfaa0d9c6546dcdf1028112f8"
+    },
+    {
+      "name": "wallet-history-csv",
+      "description": "Summarise incoming on-chain bitcoin by month from a local Electrum or Sparrow transaction history or a Bitcoin Receipt Log Markdown file. Export an optional label-free CSV. For offline wallet history work only.",
+      "type": "archive",
+      "url": "https://github.com/sabre-coder/bitcoin-statement-kit/releases/download/skill-v1.0.0/wallet-history-csv.zip",
+      "digest": "sha256:43784c695964a117398f37ff65136bfef0acd7a58cfe3b73f39b8b087c6ad848"
+    }
+  ]
+}

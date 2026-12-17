@@ -32,7 +32,8 @@
       "module": "https://github.com/sabre-coder/bitcoin-statement-kit/blob/main/src/receipts.mjs",
       "input": "Fictional Sparrow or Electrum history in the demo. Use the parser offline for actual data.",
       "output": "Normalised incoming rows in CSV",
-      "scope": "Free MIT demo and parser, independent of the separate PDF template."
+      "scope": "Free MIT demo and parser, independent of the separate PDF template.",
+      "skill": "https://github.com/sabre-coder/bitcoin-statement-kit/tree/main/skills/wallet-history-csv"
     },
     {
       "id": "sqlite-refunds",
@@ -72,7 +73,9 @@
       "source": "https://github.com/sabre-coder/buck-split-shop#comparing-just-two-packs",
       "input": "Two pack prices, quantities and a target",
       "output": "Cost per unit and the cheapest whole-pack combination",
-      "scope": "Free worked example. Household planner terms apply separately."
+      "scope": "Free worked example. The Split Shop skill covers the first household trip for free, with a separate licence for repeat use.",
+      "skill": "https://github.com/sabre-coder/buck-split-shop/tree/main/skills/split-shop"
     }
-  ]
+  ],
+  "skillIndex": "https://sabre-coder.github.io/.well-known/agent-skills/index.json"
 }

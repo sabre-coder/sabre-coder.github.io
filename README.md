@@ -21,3 +21,23 @@ Projects were created with AI assistance.
 The public site is served from `docs/`. Its [sitemap](docs/sitemap.xml)
 lists the directory and the three linked demo pages. The directory includes
 five further examples on GitHub. No indexing or search ranking is guaranteed.
+
+## Agent skills
+
+[Read the discovery index](https://sabre-coder.github.io/.well-known/agent-skills/index.json).
+Clients that support the [0.2.0 discovery proposal](https://github.com/cloudflare/agent-skills-discovery-rfc)
+can find three independent ZIP archives here. No sign-in is needed.
+
+| Skill and source | Local example | Terms |
+| --- | --- | --- |
+| [Card Table Sounds](https://github.com/sabre-coder/card-table-sounds/tree/main/skills/card-table-sounds) | Select WAVs or a timed sprite for a game using Python 3.9+ | MIT code and CC BY 4.0 audio |
+| [Split Shop](https://github.com/sabre-coder/buck-split-shop/tree/main/skills/split-shop) | Minimise whole pack and travel costs with Node.js 22+ | Examples and one household trip free, licensed for further use |
+| [Wallet History CSV](https://github.com/sabre-coder/bitcoin-statement-kit/tree/main/skills/wallet-history-csv) | Summarise fictional Electrum or Sparrow exports with Node.js 22+ | MIT |
+
+Each ZIP is served by the original project's GitHub release. For a manual
+check, choose its archive from the JSON, compare its SHA-256 with the
+`digest` there and extract it into a fresh directory named for that skill.
+The sources include `SKILL.md` and the scripts. Review them before deciding
+whether to run anything. Each example runs offline. Always keep private
+records on your own device. There is no need for a payment or a wallet
+connection to try any example.
