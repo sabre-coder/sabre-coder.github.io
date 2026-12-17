@@ -1,8 +1,8 @@
 # Sabre Tools
 
 [Open the tool directory](https://sabre-coder.github.io/) or see the
-[machine-readable index](docs/tools.json). Thirteen free browser demos
-cover card game sound effects, [Godot sound variations](https://sabre-coder.github.io/card-table-sounds/godot/),
+[machine-readable index](docs/tools.json). Fourteen free browser demos
+cover card game sound effects, [a daily card puzzle](https://sabre-coder.github.io/dollar-press/), [Godot sound variations](https://sabre-coder.github.io/card-table-sounds/godot/),
 EV memberships,
 [kerbside charging costs](https://sabre-coder.github.io/ev-pass-check/kerbside/),
 [wallet history exports](https://sabre-coder.github.io/bitcoin-statement-kit/#units),
@@ -39,6 +39,15 @@ summarising wallet CSVs and picking card game audio. See the
 Each plugin includes an [Agent Plugins](https://agent-plugins.org/) manifest
 and the same local scripts as the standalone skill archives. The scripts
 have MIT licences. Card Table audio requires [CC BY 4.0 credit](plugins/card-table-sounds/skills/card-table-sounds/assets/CREDITS.txt).
+
+## Offline Orca panels
+
+[Dollar Press](https://github.com/sabre-coder/dollar-press) is a five-round print shop puzzle.
+Choose three orders and see how sharing setup costs changes the result. Its
+[web version](https://sabre-coder.github.io/dollar-press/) adds optional Card Table sounds.
+[Release Downloads](https://github.com/sabre-coder/release-downloads) compares GitHub release
+snapshots and exports a Markdown report. Both offline panels are free, have no worker
+and request no host permissions.
 
 ## Browser tools
 

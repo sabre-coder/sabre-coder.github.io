@@ -1,0 +1,901 @@
+<!--
+MIT License
+
+Copyright (c) 2026 sabre-coder
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f0df">
+<meta name="description" content="A daily puzzle about the cost of selling art. Choose three of six orders, share setup fees and keep a dollar in each of five rounds.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://sabre-coder.github.io/dollar-press/">
+<title>Dollar Press · A daily print shop puzzle</title>
+<style>/* SPDX-License-Identifier: MIT */
+:root{
+  --ink:#133e34;--paper:#f6f0df;--sheet:#fffdf4;--muted:#4d6457;--accent:#b83b1b;
+  --line:#b7b9a0;--shade:#dcd9bf;--leaf:#dcebc6;--focus:#1340ba;--sun:#ffca53;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  color:var(--ink);background:var(--paper);
+  font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,dl,dd,p{margin:0}
+body{min-height:100vh;background:radial-gradient(#6f664414 .9px,transparent 1px) center/6px 6px;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:3px}
+button{appearance:none;border:none;margin:0;padding:0;font:inherit;font-weight:650;color:inherit;background:none;cursor:pointer;touch-action:manipulation;min-height:44px}
+button:disabled{cursor:default}
+button svg:not(.order svg){flex-shrink:0;display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+[tabindex="-1"]:focus{outline:0}
+.sheet{max-width:1140px;padding:14px clamp(20px,4vw,48px) 24px;margin:auto}
+.top,.brand,.utility,.utility-btn,.intro,.orders-heading,.pair,.simple,footer,.eyebrow,.target,dialog label{display:flex;align-items:center}
+.top,.intro,.orders-heading,.pair,footer{justify-content:space-between}
+.top{padding:0 0 12px;border-bottom:2px solid var(--ink);gap:8px;flex-wrap:wrap}
+.brand{font: bold 27px/1 var(--serif);letter-spacing:-1.1px;gap:8px}
+.utility{gap:14px}
+.utility-btn,.simple{justify-content:center;gap:6px;font-size:14px;line-height:1.1;border-radius:5px}
+.utility-btn{padding:0 6px}
+.simple{padding:0 5px;min-width:44px}
+.simple:disabled{color:var(--muted)}
+.utility-btn[aria-pressed="true"]{color:#165529;background:var(--leaf)}
+.utility-btn[aria-pressed="true"] .off,.utility-btn[aria-pressed="false"] .on{display:none}
+.intro{gap:15px;padding:clamp(20px,3vw,38px) 0 16px}
+h1{font:bold clamp(46px,5.8vw,76px)/1 var(--serif);letter-spacing:-.06em}
+h1 em{color:var(--accent);letter-spacing:-.055em}
+#rate{white-space:nowrap}
+.intro p{margin-top:9px;font-size:clamp(16px,1.5vw,18px);text-wrap:pretty}
+.progress{min-width:144px;align-self:flex-end;padding-bottom:4px}
+.eyebrow,.quantity{font:700 14px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.065em}
+.progress .eyebrow{justify-content:flex-end}
+#marks{display:flex;gap:5px;margin-top:9px}
+#marks i{flex:1;height:8px;border-radius:2px;background:var(--shade);border:1px solid #9d9e86}
+#marks .current{background:var(--accent);border-color:var(--accent)}
+#marks .done{background:var(--ink);border-color:var(--ink)}
+.workbench{display:grid;grid-template-columns:minmax(0,2.06fr) minmax(285px,1fr);gap:clamp(24px,4vw,44px);align-items:start}
+.orders-heading{height:50px}
+.dot{width:8px;height:8px;background:var(--accent);border-radius:100%;margin-right:10px}
+#orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,19px)}
+.order{
+  display:flex;flex-direction:column;position:relative;padding:8px;text-align:left;
+  background:var(--sheet);border:1.5px solid var(--ink);border-radius:12px;
+  box-shadow:0 3px 0 var(--ink);transition:box-shadow .12s,transform .12s,background-color .12s;
+}
+.art{display:block;position:relative;width:100%;aspect-ratio:1.88;overflow:hidden;border-radius:6px}
+.art>svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.number,.check{font:bold 13px/1 var(--mono);background:var(--sheet);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--ink);position:absolute;top:6px;left:6px}
+.check{display:none;background:var(--ink);color:white;left:auto;right:6px;font:bold 16px/1 sans-serif;border:1px solid var(--sheet)}
+.tag{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1px 5px;width:100%;margin-top:9px;padding:0 4px}
+.name{font:bold clamp(19px,1.85vw,24px)/1.15 var(--serif);letter-spacing:-.04em}
+.price{font:bold clamp(19px,1.8vw,23px)/1.15 var(--mono);letter-spacing:-.07em}
+.setup{display:block;color:var(--muted);font:500 14px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:5px 4px 4px}
+.order[aria-pressed="true"]{background:var(--leaf);box-shadow:0 1px 0 var(--ink),0 0 0 2px var(--ink);transform:translateY(2px)}
+.order[aria-pressed="true"] .check{display:grid}
+.order .shared{font-weight:700;color:#11562c}
+.order[aria-disabled="true"][aria-pressed="false"] .art{filter:saturate(.58)}
+.order[aria-disabled="true"]{cursor:default}
+.receipt,#summary{
+  position:relative;margin-top:20px;background:var(--sheet);padding:clamp(18px,2vw,25px) clamp(18px,2.2vw,27px) 13px;
+  border:1px solid #c8c7ae;border-radius:4px;box-shadow:0 7px 0 -2px #e1dcc6,0 12px 22px -10px #47361135;
+}
+.receipt:before{content:"";display:block;position:absolute;left:7px;right:7px;height:10px;top:-5px;background:radial-gradient(circle at center,var(--paper) 4.5px,transparent 5px) center/16px 10px}
+.ticket-top h2{font:bold 28px/1.2 var(--serif);letter-spacing:-.05em}
+.quantity{padding:4px 9px;border-radius:6px;background:var(--paper);letter-spacing:0}
+.rule{border-top:2px dashed var(--line);margin:15px 0}
+#sums{display:grid;gap:9px;font-size:16px}
+#sums>div{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap}
+dt span{font-size:13px;color:var(--muted)}
+dd{font:600 16px/1.25 var(--mono)}
+.profit{font:700 18px/1.25 var(--serif)}
+.profit strong,.summary-total strong{font:700 clamp(30px,3.1vw,39px)/1 var(--mono);letter-spacing:-.075em}
+.meter{margin:13px 0 8px;height:10px;background:#e5e2ce;border-radius:4px;overflow:hidden}
+#fill{width:0;height:100%;background:var(--accent);transition:width .18s ease-out}
+.ready #fill{background:#1d7042}
+.target{font:600 13px/1.3 var(--mono);color:var(--muted)}
+.ready #distance{color:#11562c}
+.primary{display:block;background:var(--ink);color:var(--sheet);padding:14px;width:100%;border-radius:8px;margin:21px 0 3px;letter-spacing:.005em;line-height:1.2;font-size:17px}
+.primary:disabled{background:#e5e4d3;color:#505951}
+.receipt .simple{width:100%;margin-top:4px}
+.verdict,#tip,#notice{padding:12px 14px;border-radius:6px;background:var(--paper);font-size:14px;margin:14px 0 0}
+.verdict h3{font:700 20px/1.2 var(--serif);margin-bottom:4px;color:var(--accent)}
+.verdict+.primary:not(:disabled){margin-top:16px}
+.ready .verdict{background:var(--leaf)}
+.ready h3{color:var(--ink)}
+#tip{margin:0 0 7px}
+#notice{text-align:center;background:#ffe3cf}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;flex-wrap:wrap;gap:8px 14px;color:var(--muted);font-size:13px}
+footer .credit{width:100%;display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#summary{max-width:540px;margin:20px auto 10px;padding:30px}
+.summary-total{font:bold 26px/1.1 var(--serif);margin-top:18px;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font:15px/1.3 var(--mono);margin:18px 0}
+th,td{border-top:1px dashed var(--line);padding:9px 1px;text-align:right}
+th{font-weight:600;color:var(--muted);font-size:13px}
+th:first-child,td:first-child{text-align:left}
+dialog{width:min(430px,93vw);background:var(--sheet);padding:26px;border:2px solid var(--ink);border-radius:14px;color:inherit;line-height:1.5;max-height:90vh}
+dialog::backdrop{background:#19342999}
+dialog h2{font:700 32px/1.15 var(--serif);letter-spacing:-.05em}
+dialog p{margin-top:12px}
+dialog ol{padding-left:23px}
+dialog li{margin-top:8px}
+dialog label{gap:8px;min-height:44px;cursor:pointer}
+input{width:22px;height:22px;accent-color:var(--ink)}
+@media(hover:hover){
+  .order:not([aria-disabled="true"]):hover{box-shadow:0 4px 0 var(--ink),0 0 0 2px var(--ink);transform:translateY(-2px)}
+  .primary:hover:not(:disabled){background:#235c48}
+  .utility-btn:hover,.simple:hover:not(:disabled){background:#e6e1cc}
+}
+
+@media(max-width:900px){
+
+  .sheet{padding:12px 20px 22px}
+  .workbench{gap:20px;grid-template-columns:minmax(0,1.85fr) minmax(245px,1fr)}
+  .order{padding:6px}
+  .tag{padding:0 1px}
+  .setup{margin:4px 1px 3px}
+}
+@media(max-width:759px){
+  .sheet{max-width:620px}
+  .workbench{display:block}
+  .progress{min-width:120px;align-self:auto}
+  .intro{padding:19px 0 6px}
+  .intro p{font-size:15px}
+  .orders-heading{height:45px}
+  .receipt{margin:26px auto 0;padding:17px}
+  .ticket-top h2{font-size:23px}
+  #sums{display:flex;justify-content:space-between;gap:3px;flex-wrap:wrap}
+  #sums>div{display:grid;gap:3px}
+  #sums dt,dt span{font-size:13px}
+  .rule{margin:11px 0}
+  .meter{margin:9px 0 5px}
+  .receipt .primary{margin:13px 0 0}
+  .receipt .simple{margin:3px 0 -7px}
+  .receipt #tip{margin-top:10px}
+  .setup{font-size:13px}
+  .tag{margin-top:7px}
+  .simple, .utility-btn{min-width:44px}
+}
+@media(max-width:560px){
+  .sheet{padding:10px 14px 20px}
+  .intro{display:grid;grid-template-columns:1fr auto;gap:8px 4px;padding:15px 0 0}
+  .intro>div:first-child{display:contents}
+  .intro p{grid-row:2;grid-column:1/-1;margin:0;font-size:14px;line-height:1.3}
+  h1{font-size:clamp(30px,9vw,44px)}
+  .progress{min-width:0;max-width:100%}
+  .progress .eyebrow{font-size:11px;letter-spacing:0}
+  #marks{gap:3px;margin-top:4px}
+  #marks i{height:5px}
+  #orders{gap:12px 9px}
+  .order{padding:5px;border-radius:8px}
+  .name,.price{font-size:clamp(16px,4.2vw,19px)}
+  .tag{gap:3px}
+  .price{font-size:clamp(16px,4.7vw,19px)}
+  .setup{font-size:12px;line-height:1.2}
+  .art{aspect-ratio:1.6;border-radius:4px}
+  .number,.check{top:3px;left:3px;width:19px;height:19px;font-size:11px}
+  .check{left:auto;right:3px;font-size:14px}
+  .top{padding:0 0 5px;gap:2px}
+  .brand{font-size:23px;gap:6px}
+  .brand svg{width:30px;height:32px}
+  .utility{gap:2px}
+  .utility-btn span{display:none}
+  .utility-btn{width:44px}
+  .utility .utility-btn svg{width:23px;height:23px}
+  .eyebrow{font-size:12px}
+  .receipt{margin-top:21px;padding:13px 14px 10px}
+  .quantity{font-size:13px}
+  .rule{margin:8px 0}
+  #summary{padding:18px;margin:22px 0 0}
+  #summary table{font-size:14px}
+  .profit strong,.summary-total strong{font-size:27px}
+  footer{font-size:12px;margin-top:23px;padding-top:11px}
+  dialog{padding:19px;font-size:15px}
+}
+@media(min-width:353px) and (max-width:385px){
+  .tag{gap:2px;padding:0}
+  .tag .name{font-size:15px}
+  .tag .price{font-size:16px}
+}
+@media(max-width:352px){
+  .sheet{padding:6px 10px 12px}
+  .intro{grid-template-columns:1fr auto}
+  .intro h1{font-size:26px}
+  .brand{font-size:20px}
+  .brand svg{width:25px;height:27px}
+  #orders{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tag{display:flex;gap:2px;flex-wrap:wrap;margin-top:5px}
+  .tag .price,.tag .name{font-size:16px}
+  .intro .progress{min-width:72px}
+  .art{aspect-ratio:2}
+  .receipt{padding:12px 10px}
+  #sums{display:grid;gap:4px;grid-template-columns:1fr}
+  #sums>div{display:flex}
+  .rule{margin:7px 0}
+  .intro p{font-size:13px}
+  .target,dd{font-size:12px}
+  .ticket-top h2{font-size:21px}
+  .summary-total{gap:8px}
+  #summary{padding:12px}
+  .receipt .simple{font-size:13px}
+  .primary{padding:12px 7px;font-size:16px}
+  .profit strong{font-size:24px}
+  .orders-heading .eyebrow{letter-spacing:.025em;font-size:11px}
+  .dot{margin-right:6px}
+  .simple{padding:0 1px}
+}
+@media(max-width:274px){
+  .brand svg{display:none}
+  .top{gap:0}
+  .intro{display:flex;align-items:flex-start;flex-direction:column}
+  .progress{width:96px;align-self:flex-start}
+  .progress .eyebrow{justify-content:flex-start}
+  .sheet .orders-heading{height:auto;flex-wrap:wrap}
+  .number{display:none}
+}
+@media(max-width:210px){
+  #orders{grid-template-columns:1fr}
+  .pair{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+@media(forced-colors:active){
+  button,.check,#marks i{border:1px solid ButtonText}
+  .order[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:1px}
+  .order[aria-pressed="true"]:focus-visible{outline:4px double Highlight;outline-offset:1px}
+  #marks i.current{border:3px solid Highlight}
+  #fill{border-top:6px solid Highlight}
+}</style>
+</head>
+<body>
+<div class="sheet">
+<header class="top">
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 40 42" width="38" height="40">
+      <path fill="currentColor" d="M3 3H31V34H3Z"/>
+      <path fill="#f7f1df" d="M7 5H34V37H7Z"/>
+      <path fill="#c63e20" d="M9 7H37V39H9Z"/>
+      <path fill="#fff7df" d="M15 13H24A10 10 0 0 1 24 33H15ZM20 18V28H24A5 5 0 0 0 24 18Z" fill-rule="evenodd"/>
+    </svg>
+    Dollar Press
+  </div>
+  <div class="utility">
+    <button class="utility-btn" id="sound" aria-label="Sound" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5 -4v14l-5 -4H3Z"/><path class="off" d="M16 10l5 5m0 -5l-5 5"/><path class="on" d="M15 9a5 5 0 0 1 0 6m3 -9a9 9 0 0 1 0 12"/></svg>
+      <span id="sound-label">Sound off</span>
+    </button>
+    <button class="utility-btn" id="help" aria-label="How to play" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .4-1 2M12 17v.1"/></svg>
+      <span>How to play</span>
+    </button>
+  </div>
+</header>
+<noscript>Enable JavaScript to play this puzzle.</noscript>
+<main>
+  <div class="intro">
+    <div>
+      <h1 id="title" tabindex="-1">Make a <em>dollar.</em></h1>
+      <p id="rules">Pick <b>3 of 6</b> orders. Pay setup <b>once per design</b> and <b id="rate">5¢ per order</b>.</p>
+    </div>
+    <div class="progress">
+      <div class="eyebrow" id="round">Round 1 of 5</div>
+      <div id="marks" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="workbench" id="game">
+    <section aria-labelledby="choices" id="rack">
+      <div class="orders-heading">
+        <h2 id="choices" class="eyebrow"><span class="dot"></span> Incoming orders</h2>
+        <button id="clear" class="simple">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>
+          Clear
+        </button>
+      </div>
+      <div id="orders"></div>
+    </section>
+    <section class="receipt" aria-labelledby="ticket">
+      <div class="pair ticket-top">
+        <h2 id="ticket">Print slip</h2>
+        <div class="quantity" id="count">0 / 3</div>
+      </div>
+      <div class="rule"></div>
+      <dl id="sums">
+        <div><dt>Sales</dt><dd id="sales">$0.00</dd></div>
+        <div><dt>Setup <span id="designs"></span></dt><dd id="cost">$0.00</dd></div>
+        <div><dt>Fees <span id="fees"></span></dt><dd id="total-fees">$0.00</dd></div>
+      </dl>
+      <div class="rule"></div>
+      <div class="pair profit"><b>Profit</b><strong id="net">$0.00</strong></div>
+      <div class="meter" aria-hidden="true"><div id="fill"></div></div>
+      <div class="pair target"><span id="distance">$1.00 to go</span><span>Goal $1</span></div>
+      <div class="verdict" id="verdict" hidden>
+        <h3 id="result" tabindex="-1"></h3>
+        <p id="explain"></p>
+      </div>
+      <button class="primary" id="action" disabled>Print orders</button>
+      <button class="simple" id="revise" hidden>Adjust orders</button>
+      <button class="simple" id="clue" aria-expanded="false" aria-controls="tip">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M9 15c0-2-3-3-3-7a6 6 0 0 1 12 0c0 4-3 5-3 7Z"/></svg>
+        <span id="clue-label">Get a hint</span>
+      </button>
+      <p id="tip" hidden></p>
+    </section>
+  </div>
+  <section id="summary" hidden aria-labelledby="totals-title">
+    <h2 id="totals-title" class="eyebrow">Five rounds complete</h2>
+    <div class="pair summary-total"><span>Total profit</span><strong id="total"></strong></div>
+    <table>
+      <thead><tr><th>Round</th><th>Your profit</th><th>Best possible</th></tr></thead>
+      <tbody id="scores"></tbody>
+    </table>
+    <p id="report"></p>
+    <button class="primary" id="again">Play a fresh edition</button>
+  </section>
+  <p class="sr" id="voice" role="status" aria-atomic="true"></p>
+  <p id="notice" role="status" hidden>Sound is unavailable. You can keep playing or try sound again.</p>
+</main>
+<footer>
+  <span id="edition">Daily edition</span>
+  <span>Fictional money only</span>
+  <div class="credit">
+    <span>Sounds from <a href="/card-table-sounds/">Card Table</a> by <a href="https://github.com/sabre-coder/card-table-sounds">sabre-coder</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <a href="https://github.com/sabre-coder/dollar-press">Get the game source</a>
+  </div>
+</footer>
+</div>
+<dialog aria-labelledby="how">
+  <h2 id="how">How to play</h2>
+  <p>Each card is a customer order for a digital print. Pick three. Keep <b>$1 or more</b> after costs in each of five rounds.</p>
+  <ol>
+    <li>Add the three prices to get your sales.</li>
+    <li>Pay setup once for each different design. Pick both Tide cards and you pay for Tide once.</li>
+    <li>Subtract the fee for each of your three orders. Watch the rate change between rounds.</li>
+  </ol>
+  <p>Tap a card again to remove it. You can use keys 1–6 to pick cards, or turn off these shortcuts below. Try as often as you like. There is no timer.</p>
+  <label><input id="keys" type="checkbox" checked> Enable number keys</label>
+  <p>The first daily round is a fixed lesson. Fresh puzzles follow each UTC day. Replay for a new set. Reloading resets your run. All money is fictional.</p>
+  <button id="close" class="primary">Back to the press</button>
+</dialog>
+<script>'use strict';
+// MIT code. Audio has its own CC BY 4.0 terms.
+(function (root) {
+  'use strict';
+  class CardTable {
+    constructor(pack, base, options={}) {
+      this.sounds = new Map(pack.sounds.map(s => [s.id, s]));
+      this.cursor = new Map();
+      this.base = base;
+      this.cache = new Map();
+      this.active = new Set();
+      this.read = options.read || (async file => {
+        const response = await fetch(new URL(file,base));
+        if (!response.ok) throw new Error('Cannot load '+file);
+        return response.arrayBuffer();
+      });
+      this.create = options.create || (()=>new AudioContext());
+      this.volume = options.volume ?? .65;
+      this.epoch = 0;
+    }
+    static async open(url,options={}) {
+      const path = new URL(url,document.baseURI);
+      const response = await fetch(path);
+      if(!response.ok) throw new Error('Cannot load '+path);
+      return new CardTable(await response.json(),path,options);
+    }
+    get volume() {return this.level;}
+    set volume(value) {
+      if(!Number.isFinite(value)||value<0||value>1)throw new RangeError('Volume must be 0 to 1.');
+      this.level=value;
+      if(this.out)this.out.gain.setTargetAtTime(value,this.ctx.currentTime,.009);
+    }
+    // Call from a click, key or touch handler. No audio until a user gesture.
+    async start() {
+      if(!this.ctx){
+        this.ctx=this.create();
+        this.out=this.ctx.createGain();
+        this.out.gain.value=this.level;
+        this.out.connect(this.ctx.destination);
+      }
+      if(this.ctx.state==='suspended')await this.ctx.resume();
+    }
+    next(id) {
+      const sound=this.sounds.get(id);
+      if(!sound)throw new RangeError('Unknown sound '+id);
+      const index=this.cursor.get(id)||0;
+      this.cursor.set(id,(index+1)%sound.takes.length);
+      return {sound,index,take:sound.takes[index]};
+    }
+    buffer(take) {
+      if(!this.cache.has(take.file)){
+        const job=this.read(take.file).then(data=>this.ctx.decodeAudioData(data))
+            .catch(err=>{this.cache.delete(take.file);throw err});
+        this.cache.set(take.file,job);
+      }
+      return this.cache.get(take.file);
+    }
+    async play(id) {
+      const epoch=this.epoch;
+      const choice=this.next(id);
+      await this.start();
+      const data=await this.buffer(choice.take);
+      if(this.epoch!==epoch)return null;
+      const source=this.ctx.createBufferSource();
+      source.buffer=data;
+      source.connect(this.out);
+      this.active.add(source);
+      source.onended=()=>{this.active.delete(source);source.disconnect()};
+      source.start();
+      return choice;
+    }
+    stop() {
+      this.epoch++;
+      for(const source of this.active)source.stop();
+      this.active.clear();
+    }
+  }
+  root.CardTable=CardTable;
+})(globalThis);
+(() => {
+// src/puzzles.mjs
+// SPDX-License-Identifier: MIT
+// Dollar Press · all arithmetic is in fictional cents.
+const target=100;
+const rounds=5;
+const themes=['Tide','Citrus','Summit','Bloom','Luna','Grove'];
+const opening=[
+  [0,58,23],[1,70,44],[2,45,20],
+  [2,55,20],[0,49,23],[1,50,44]
+];
+function receipt(orders,ids,fee=5){
+  if(!Array.isArray(ids)||ids.length>3||new Set(ids).size!==ids.length||
+     ids.some(i=>!Number.isInteger(i)||i<0||i>=orders.length))
+    throw Error('Pick up to three different orders.');
+  const setup=new Map();
+  let gross=0;
+  for(const i of ids){
+    const [design,price,cost]=orders[i];
+    gross+=price;
+    setup.set(design,cost);
+  }
+  const paid=Array.from(setup.values()).reduce((a,b)=>a+b,0);
+  const fees=fee*ids.length;
+  return {gross,fees,paid,net:gross-paid-fees,setup};
+}
+function ranked(orders,fee=5){
+  const list=[];
+  for(let a=0;a<4;a++)for(let b=a+1;b<5;b++)for(let c=b+1;c<6;c++){
+    const ids=[a,b,c];
+    list.push({ids,net:receipt(orders,ids,fee).net});
+  }
+  return list.sort((a,b)=>b.net-a.net);
+}
+function generator(key){
+  let x=2166136261;
+  for(const char of key)x=Math.imul(x^char.charCodeAt(0),16777619);
+  return (from,to)=>{
+    x=(Math.imul(x,1664525)+1013904223)>>>0;
+    return from+Math.floor(x/4294967296*(to-from+1));
+  };
+}
+function shuffle(items,rand){
+  const arr=items.slice();
+  for(let j=arr.length-1;j>0;j--){
+    const i=rand(0,j);
+    [arr[j],arr[i]]=[arr[i],arr[j]];
+  }
+  return arr;
+}
+// Each puzzle is fixed for a given UTC date, edition and round.
+// Never serve a candidate without checking the twenty possible selections.
+function puzzle(date,round=1,edition=0){
+  if(!/^20\d\d-\d\d-\d\d$/.test(date)||!Number.isFinite(Date.parse(date))||
+     new Date(date).toISOString().slice(0,10)!==date||
+     !Number.isInteger(round)||round<1||round>rounds||
+     !Number.isSafeInteger(edition)||edition<0)
+    throw Error('Invalid print run.');
+  const rand=generator(date+'-'+edition+'-'+round);
+  if(round===1&&edition===0)return {orders:opening.map(a=>a.slice()),fee:5};
+  const fee=round<=2?5:round===3?6:round===4?7:8;
+  for(let attempt=0;attempt<240;attempt++){
+    const kinds=shuffle([0,1,2,3,4,5],rand).slice(0,3);
+    const pairs=kinds.map(k=>{
+      const cost=rand(9,45);
+      return [[k,cost+rand(24,43),cost],[k,cost+rand(10,31),cost]];
+    });
+    const orders=shuffle(pairs.flat(),rand);
+    if(new Set(orders.map(a=>a[1])).size<6)continue;
+    const best=ranked(orders,fee);
+    const count=best.filter(h=>h.net>=target).length;
+    if(!count||count>Math.min(4,6-round)||best[0].net>118||best[0].net===best[1].net)continue;
+    const pricey=orders.map((_,i)=>i).sort((a,b)=>orders[b][1]-orders[a][1]).slice(0,3);
+    if(receipt(orders,pricey,fee).net>=target)continue;
+    if(round===5&&best[1].net<94)continue;
+    return {orders,fee};
+  }
+  // A bounded, pre-checked fallback keeps the same margin if the fee changes.
+  return {orders:shuffle(opening.map(([d,price,cost],i)=>[d,price+fee-5-(i===2?1:0),cost]),rand),fee};
+}
+function hint(orders,fee,selected){
+  const top=ranked(orders,fee)[0],pair=top.ids.map(i=>orders[i][0]).find((d,i,all)=>all.indexOf(d)!==i);
+  if(pair===undefined)return 'Try the best single order from each design after setup.';
+  const name=themes[pair];
+  const chosen=selected.filter(i=>orders[i][0]===pair);
+  if(chosen.length<2){
+    const cost=orders.find(a=>a[0]===pair)[2];
+    return 'Try both '+name+' orders. Together they share a single '+cost+'¢ setup.';
+  }
+  return 'Keep both '+name+' orders. For the last slot, compare the price minus setup on each other design.';
+}
+function money(n){
+  if(!Number.isSafeInteger(n))throw Error('Expected whole cents.');
+  return (n<0?'−':'')+'$'+Math.floor(Math.abs(n)/100)+'.'+String(Math.abs(n)%100).padStart(2,'0');
+}
+
+// src/game.mjs
+// SPDX-License-Identifier: MIT
+
+
+function deal(date,edition,history){
+  const round=history.length+1;
+  return {...puzzle(date,round,edition),date,edition,round,history,selected:[],phase:'pick'};
+}
+function start(date,edition=0){
+  return deal(date,edition,[]);
+}
+function totals(state){
+  return receipt(state.orders,state.selected,state.fee);
+}
+function play(state,move,index){
+  const {selected,orders,fee,phase,date,edition,history}=state;
+  if(phase==='complete')return move==='again'?start(date,edition+1):state;
+  if(phase==='won'){
+    if(move==='next'){
+      const net=totals(state).net, best=ranked(orders,fee)[0].net;
+      const scores=history.concat({net,best});
+      return scores.length===rounds?{...state,history:scores,phase:'complete'}:deal(date,edition,scores);
+    }
+    if(move!=='adjust')return state;
+  }
+  if(move==='pick'&&Number.isInteger(index)&&index>=0&&index<orders.length){
+    if(selected.includes(index))
+      return {...state,phase:'pick',selected:selected.filter(i=>i!==index)};
+    if(selected.length<3)
+      return {...state,phase:'pick',selected:[...selected,index]};
+  }
+  if(move==='clear')return {...state,phase:'pick',selected:[]};
+  if(move==='adjust')return {...state,phase:'pick'};
+  if(phase==='pick'&&move==='print'&&selected.length===3)
+    return {...state,phase:totals(state).net>=target?'won':'short'};
+  return state;
+}
+
+// src/prints.mjs
+// SPDX-License-Identifier: MIT
+// The six prints use only vector paths in a 216 × 112 frame.
+const paper='#fff2ce',fern='#183f36',tomato='#e44a29',sun='#ffc24b';
+const disc=(cx,cy,r,color)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+color+'"/>';
+const cut=(d,color)=>'<path d="'+d+'" fill="'+color+'"/>';
+const spin=(angle,cx,cy,shape)=>'<g transform="rotate('+angle+' '+cx+' '+cy+')">'+shape+'</g>';
+const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('');
+const print=(sky,drawing)=>'<svg viewBox="0 0 216 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path fill="'+sky+'" d="M0 0h216v112H0z"/>'+drawing+'</svg>';
+
+function waves(y,color){
+  const ribbon=repeat(6,()=> ' q12 -10 24 0 t24 0');
+  return cut('M-24 '+y+ribbon+'v18H-24Z',color);
+}
+function tide(){
+  return print('#8acdd8',disc(133,52,34,tomato)+
+    cut('M17 42q9 -9 17 -3q11 -18 23 -3q12 -4 19 6zM160 26q8 -8 16 -5q10 -14 18 0q8 -4 16 5z',paper)+
+    cut('M75 22q6 -2 10 3q4 -6 12 -6l-12 10zM58 13q6 -1 9 3q6 -5 10 -4l-10 8z',fern)+
+    ['#155168',paper,'#218b9d','#155168',paper,'#218b9d','#155168',paper].map((c,i)=>waves(58+i*8,c)).join(''));
+}
+function orange(x,y,r,skin){
+  return '<g transform="translate('+x+' '+y+') scale('+r/43+')">'+
+    disc(0,0,43,skin)+disc(0,0,38,paper)+repeat(9,i=>spin(i*40,0,0,cut('M2 -7Q2 -4 5 -6L20 -26Q12 -34 2 -34Z',i%3?skin:'#f58824')))+
+    disc(0,0,3,sun)+'</g>';
+}
+function citrus(){
+  return print('#ffbf56',cut('M94 78Q67 8 143 6Q139 46 94 78M117 82Q138 20 210 17Q180 90 117 82',fern)+
+    cut('M43 89Q-10 66 4 27Q53 42 43 89M126 82Q170 61 196 34Q180 65 126 82','#668345')+
+    disc(148,94,42,'#f27820')+orange(59,84,39,'#f1731c')+orange(106,66,47,tomato)+
+    repeat(8,i=>disc(174+7*(i%4),86+7*Math.floor(i/4),1.5,'#b93c23')));
+}
+function summit(){
+  return print('#f0b2a6',disc(62,42,29,paper)+
+    cut('M0 101L48 48L82 77L137 11L180 63L211 39L216 44V112H0Z','#8e695e')+
+    cut('M33 107L86 41L105 52L137 11L203 107Z','#335d59')+
+    cut('M137 11L111 107L202 107Z','#173f3c')+
+    cut('M137 11L165 46L148 39L141 50L133 38L117 52L121 39L105 52Z',paper)+
+    cut('M0 60L85 103L109 86L142 98L216 66V112H0Z','#de542f')+
+    cut('M0 77Q47 78 72 92T134 98L216 84V112H0Z',fern)+
+    repeat(15,i=>cut('M'+(6+15*i)+' '+(i%2?89:83)+'l7 -17l7 17h-4l6 11h-18l6 -11Z',fern)));
+}
+function bloom(){
+  return print('#ffc4b9',cut('M103 122V62h10v60Z M101 119Q47 66 10 82Q34 119 101 119M115 119Q146 63 207 72Q191 109 115 119',fern)+
+    repeat(11,i=>spin(i*360/11,108,54,'<ellipse cx="108" cy="27" rx="11" ry="25" fill="'+tomato+'"/>'))+
+    disc(108,54,22,sun)+repeat(11,i=>spin(i*360/11,108,54,disc(108,41,2.1,fern)))+disc(108,54,7,fern));
+}
+function luna(){
+  const sky='#243d52';
+  return print(sky,disc(110,50,40,sun)+disc(129,38,35,sky)+
+    [[39,29],[77,12],[162,55],[172,16],[127,34],[204,58],[51,69],[22,50]].map(([x,y],i)=>
+      '<g transform="translate('+x+' '+y+') scale('+(i%2?.6:1)+')">'+cut('M0 -10L2 -2L9 0L2 2L0 10L-2 2L-9 0L-2 -2Z',paper)+'</g>').join('')+
+    waves(87,'#86bfca')+waves(96,'#4c8691')+waves(106,fern));
+}
+function grove(){
+  return print('#ffcf71',disc(123,43,31,paper)+cut('M0 59Q86 73 216 45V112H0Z','#acad5d')+
+    [16,48,42,17,34,12,24,45,36].map((y,i)=>cut('M'+(24*i)+' '+y+'l29 69h-58z',i%2?'#436b42':fern)).join('')+
+    cut('M0 68Q89 112 216 64V112H0Z','#728947')+cut('M0 97Q78 77 216 104V112H0Z',fern)+
+    cut('M128 112C83 89 149 88 88 81C168 83 110 95 161 112Z',paper));
+}
+const prints=[tide(),citrus(),summit(),bloom(),luna(),grove()];
+
+// src/audio.mjs
+// SPDX-License-Identifier: MIT
+// Web build only. Use a same-origin copy of the Card Table 1.0 audio folder.
+const soundButton=document.getElementById('sound');
+const soundNotice=document.getElementById('notice');
+const ids=['shuffle','select','pass','reject','nudge','win','deal','score'];
+const pack={sounds:ids.map(id=>({
+  id,takes:Array.from({length:5},(_,n)=>({file:'audio/'+id+'-0'+(n+1)+'.wav'}))
+}))};
+let player=null,enabled=false,sequence=0;
+function toggle(enabledNow){
+  enabled=enabledNow;
+  sequence++;
+  if(!enabled)player?.stop();
+  soundButton.setAttribute('aria-pressed',String(enabled));
+  document.getElementById('sound-label').textContent=enabled?'Sound on':'Sound off';
+  soundNotice.hidden=true;
+}
+function sound(id){
+  if(!enabled)return;
+  const current=sequence;
+  try{
+    if(!player){
+      const base=new URL('/card-table-sounds/',location.href);
+      if(!/^https?:$/.test(base.protocol))throw Error('Sound needs the web version.');
+      player=new globalThis.CardTable(pack,base,{volume:.52,read:async file=>{
+        const response=await fetch(new URL(file,base),{
+          credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(6000)
+        });
+        if(!response.ok)throw Error('Sound unavailable.');
+        return response.arrayBuffer();
+      }});
+    }
+    player.play(id).catch(quiet);
+  }catch{quiet();}
+  function quiet(){
+    if(sequence!==current)return;
+    toggle(false);
+    soundNotice.hidden=false;
+  }
+}
+soundButton.addEventListener('click',()=>{
+  toggle(!enabled);
+  if(enabled)sound('shuffle');
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)player?.stop();
+});
+
+// src/app.mjs
+// SPDX-License-Identifier: MIT
+
+
+
+
+
+const byId=id=>document.getElementById(id);
+const write=(id,s)=>{byId(id).textContent=s;};
+const show=(id,visible)=>{byId(id).hidden=!visible;};
+const focus=id=>byId(id).focus();
+const plural=(n,s)=>n+' '+s+(n===1?'':'s');
+const today=new Date().toISOString().slice(0,10);
+let game=start(/^20\d\d-/.test(today)?today:'2026-01-01');
+let clue=false;
+const empty=()=>document.createElement('span');
+
+function buildOrders(){
+  // The only markup inserted is the set of original, local SVG prints.
+  byId('orders').replaceChildren(...game.orders.map(([design,price],index)=>{
+    const card=document.createElement('button');
+    card.className='order';
+    const art=empty(),num=empty(),check=empty(),tag=empty(),name=empty(),sale=empty(),setup=empty();
+    art.className='art';
+    art.setAttribute('aria-hidden','true');
+    art.innerHTML=prints[design];
+    num.className='number';
+    num.textContent=String(index+1);
+    check.className='check';
+    check.textContent='✓';
+    art.append(num,check);
+    tag.className='tag';
+    name.className='name';
+    name.textContent=themes[design];
+    sale.className='price';
+    sale.textContent=price+'¢';
+    tag.append(name,sale);
+    setup.className='setup';
+    card.append(art,tag,setup);
+    card.addEventListener('click',()=>change('pick',index));
+    return card;
+  }));
+}
+function refreshOrders(totalsNow){
+  const {orders,selected,phase}=game;
+  Array.from(byId('orders').children).forEach((card,i)=>{
+    const [design,price,cost]=orders[i];
+    const active=selected.includes(i);
+    const payer=selected.find(j=>orders[j][0]===design);
+    const shared=totalsNow.setup.has(design)&&payer!==i;
+    const locked=phase==='won'||(!active&&selected.length===3);
+    card.setAttribute('aria-pressed',String(active));
+    card.setAttribute('aria-disabled',String(locked));
+    const label=card.querySelector('.setup');
+    label.classList.toggle('shared',shared);
+    label.textContent=shared?(active?cost+'¢ saved':'Setup paid'):cost+'¢ setup';
+    const details=shared?(active?' shared with the other order':' already covered'):'';
+    card.setAttribute('aria-label','Order '+(i+1)+', '+themes[design]+', '+price+'¢, '+cost+'¢ setup'+details);
+    if(byId('keys').checked)card.setAttribute('aria-keyshortcuts',String(i+1));
+    else card.removeAttribute('aria-keyshortcuts');
+  });
+}
+function progress(){
+  const {round,history,phase,edition,date,fee}=game;
+  const complete=phase==='complete';
+  write('rate',fee+'¢ per order');
+  write('edition',date+' UTC · Edition '+(edition+1));
+  write('round',complete?'5 of 5 done':'Round '+round+' of '+rounds);
+  byId('marks').replaceChildren(...Array.from({length:rounds},(_,i)=>{
+    const tick=document.createElement('i');
+    tick.className=i<history.length||i===round-1&&phase==='won'?'done':i===round-1?'current':'';
+    return tick;
+  }));
+  show('game',!complete);
+  show('rules',!complete);
+  show('summary',complete);
+}
+function finish(){
+  const {history}=game;
+  const sum=history.reduce((n,h)=>n+h.net,0);
+  const top=history.reduce((n,h)=>n+h.best,0);
+  const hits=history.filter(h=>h.net===h.best).length;
+  write('title','That’s a wrap.');
+  write('total',money(sum));
+  write('report',hits===rounds?'Perfect run. You found the best combination in all five rounds.':
+    'You found the best combination in '+plural(hits,'round')+'. The best possible total was '+money(top)+'.');
+  byId('scores').replaceChildren(...history.map(({net,best},i)=>{
+    const row=document.createElement('tr');
+    for(const value of [i+1,money(net),money(best)]){
+      const cell=document.createElement('td');
+      cell.textContent=value;
+      row.append(cell);
+    }
+    return row;
+  }));
+  write('voice','Finished with '+money(sum)+' in fictional profit.');
+  focus('title');
+}
+function redraw(){
+  const {orders,fee,selected,phase,round}=game;
+  progress();
+  if(phase==='complete')return finish();
+  const slip=totals(game), count=selected.length, win=phase==='won', miss=phase==='short';
+  const {net,gross,paid,fees,setup}=slip;
+  refreshOrders(slip);
+  write('sales',money(gross));
+  write('designs',count?'· '+plural(setup.size,'design'):'');
+  write('cost',money(-paid));
+  write('fees',count?'· '+count+' × '+fee+'¢':'');
+  write('total-fees',money(-fees));
+  write('net',money(net));
+  write('count',count+' / 3');
+  const enough=net>=target&&count===3;
+  byId('fill').style.width=Math.min(100,Math.max(0,net/target*100))+'%';
+  document.querySelector('.receipt').classList.toggle('ready',enough);
+  write('distance',enough?'Target reached':net>=target?'Pick one more':money(target-net)+' to go');
+  byId('clear').disabled=!count||win;
+  show('verdict',win||miss);
+  show('revise',win);
+  const best=win?ranked(orders,fee)[0].net:0;
+  if(win){
+    write('result',net===best?'Best possible!':'Dollar made!');
+    const sub=net===best?'No other selection pays more.':'You can still improve this by '+(best-net)+'¢.';
+    write('explain','You kept '+money(net)+'. '+sub);
+  }
+  if(miss){
+    write('result',(target-net)+'¢ short');
+    write('explain',setup.size===3?'Try two orders with the same design. You only pay its setup once.':
+      'Try a different pair, or compare what each third order earns after setup.');
+  }
+  const action=byId('action');
+  action.disabled=count!==3;
+  action.textContent=count<3?(count?'Pick '+(3-count)+' more':'Pick 3 orders'):win?(round===rounds?'See the totals':'Next round →'):miss?'Adjust orders':'Print orders';
+  show('clue',!win);
+  show('tip',!win&&clue);
+  byId('clue').setAttribute('aria-expanded',String(!win&&clue));
+  write('clue-label',clue?'Hide hint':'Get a hint');
+  if(clue&&!win)write('tip',hint(orders,fee,selected));
+  write('voice',count+' of 3 selected. Profit '+money(net)+'. '+(count===3?'Three orders ready.':''));
+}
+function change(move,index){
+  const previous=game;
+  game=play(previous,move,index);
+  if(game===previous){
+    if(move==='pick'){
+      write('voice',game.phase==='won'?'Choose Adjust orders to change your combination.':'All three slots are full. Remove an order first.');
+      sound('nudge');
+    }
+    return;
+  }
+  const fresh=move==='again'||move==='next';
+  if(fresh||move==='clear'||move==='adjust')clue=false;
+  if(move==='again'){
+    const title=byId('title'),em=document.createElement('em');
+    em.textContent='dollar.';
+    title.replaceChildren('Make a ',em);
+  }
+  if(fresh&&game.phase!=='complete')buildOrders();
+  redraw();
+  if(move==='pick')sound(game.selected.length>previous.selected.length?'select':'pass');
+  if(move==='print'){
+    sound(game.phase==='won'?'win':'reject');
+    focus('result');
+  }
+  if(move==='adjust'||move==='clear'){
+    sound('pass');
+    byId('orders').children[game.selected[0]??0].focus();
+  }
+  if(fresh){
+    sound(game.phase==='complete'?'score':'deal');
+    if(game.phase!=='complete')focus('title');
+  }
+}
+byId('action').addEventListener('click',()=>change(game.phase==='won'?'next':game.phase==='short'?'adjust':'print'));
+byId('revise').addEventListener('click',()=>change('adjust'));
+byId('again').addEventListener('click',()=>change('again'));
+byId('clear').addEventListener('click',()=>change('clear'));
+byId('help').addEventListener('click',()=>document.querySelector('dialog').showModal());
+byId('close').addEventListener('click',()=>document.querySelector('dialog').close());
+byId('keys').addEventListener('change',()=>refreshOrders(totals(game)));
+byId('clue').addEventListener('click',()=>{
+  clue=!clue;
+  redraw();
+  write('voice',clue?byId('tip').textContent:'Hint hidden.');
+  if(clue)byId('tip').scrollIntoView({block:'nearest'});
+});
+document.addEventListener('keydown',event=>{
+  if(!byId('keys').checked||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||
+     event.defaultPrevented||event.isComposing||event.repeat||document.querySelector('dialog').open||
+     game.phase==='complete'||!/^[1-6]$/.test(event.key))return;
+  event.preventDefault();
+  change('pick',Number(event.key)-1);
+});
+buildOrders();
+redraw();
+})();</script>
+</body>
+</html>

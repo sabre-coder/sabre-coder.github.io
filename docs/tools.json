@@ -15,6 +15,16 @@
       "licence": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
+      "id": "dollar-press",
+      "name": "Dollar Press",
+      "demo": "https://sabre-coder.github.io/dollar-press/",
+      "source": "https://github.com/sabre-coder/dollar-press",
+      "orcaPanel": "https://github.com/sabre-coder/dollar-press",
+      "input": "Three of six print orders each round",
+      "output": "A five-round puzzle score based on fictional profit after setup and order fees",
+      "scope": "Free MIT game and offline panel. Optional web sounds from Card Table under CC BY 4.0."
+    },
+    {
       "id": "godot-sound-variations",
       "name": "Sound variations for Godot",
       "demo": "https://sabre-coder.github.io/card-table-sounds/godot/",
@@ -98,6 +108,7 @@
       "output": "Unexplained requests by file, a scan scenario, a Markdown report and a cumulative JSON snapshot",
       "scope": "Free MIT browser tool and Python audit. The browser sends requested public release lookups to GitHub. Snapshots are read locally.",
       "demo": "https://sabre-coder.github.io/buck/",
+      "orcaPanel": "https://github.com/sabre-coder/release-downloads",
       "skill": "https://github.com/sabre-coder/buck/tree/main/skills/release-check"
     },
     {

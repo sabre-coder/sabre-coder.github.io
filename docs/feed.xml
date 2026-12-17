@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://sabre-coder.github.io/feed.xml</id>
   <title>Sabre Tools · Free browser tools</title>
-  <updated>2026-12-17T12:47:01Z</updated>
+  <updated>2026-12-17T13:34:10Z</updated>
   <author><name>Sabre Tools</name><uri>https://sabre-coder.github.io/</uri></author>
   <link rel="self" type="application/atom+xml" href="https://sabre-coder.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/"/>
+  <entry>
+    <id>https://sabre-coder.github.io/dollar-press/</id>
+    <title>Play Dollar Press, a daily print shop puzzle</title>
+    <updated>2026-12-17T13:33:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/dollar-press/"/>
+    <category term="Games"/>
+    <summary>Pick three print orders. Pay setup once per design and keep a fictional dollar in each of five rounds. Turn on sound to hear Card Table effects in the game.</summary>
+  </entry>
   <entry>
     <id>https://sabre-coder.github.io/fixture-sheet/</id>
     <title>Turn sports fixtures into a calendar or printable schedule</title>
