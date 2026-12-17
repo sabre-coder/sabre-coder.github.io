@@ -1,9 +1,9 @@
 # Sabre Tools
 
 [Open the tool directory](https://sabre-coder.github.io/) or see the
-[machine-readable index](docs/tools.json). Fourteen free browser demos
+[machine-readable index](docs/tools.json). Fifteen free browser demos
 cover card game sound effects, [a daily card puzzle](https://sabre-coder.github.io/dollar-press/), [Godot sound variations](https://sabre-coder.github.io/card-table-sounds/godot/),
-EV memberships,
+[grocery savings after travel](https://sabre-coder.github.io/second-stop/), EV memberships,
 [kerbside charging costs](https://sabre-coder.github.io/ev-pass-check/kerbside/),
 [wallet history exports](https://sabre-coder.github.io/bitcoin-statement-kit/#units),
 [Sats Progress badges](https://sabre-coder.github.io/sats-progress/),

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Is a second supermarket worth it? Grocery savings calculator</title>
+  <meta name="description" content="Compare one supermarket with a split grocery shop. Enter two basket totals, travel costs and extra minutes. See your cash saving and the most time worth spending.">
+  <link rel="canonical" href="https://sabre-coder.github.io/second-stop/">
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Sabre Tools updates">
+  <link rel="license" href="../LICENSE.txt">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="page.css">
+  <script type="module" src="page.js"></script>
+</head>
+<body>
+  <header><a href="/#costs"><span aria-hidden="true">←</span> Sabre Tools</a><span>Grocery calculator · AUD</span></header>
+  <main>
+    <div class="intro">
+      <div><h1>One supermarket or two?</h1>
+        <p>Would you make a second stop for $5.40? See what’s left after travel and how much time that saving is worth to you.</p></div>
+      <svg class="art" viewBox="0 0 244 114" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M34 80C-3 111 105 112 103 77C102 47 156 39 154 70C152 102 226 105 223 75" stroke-dasharray="4 8"/>
+        <g id="shop"><rect x="14" y="31" width="61" height="41" rx="3" fill="#fff"/>
+          <path d="M26 72V49h15v23M51 49h14v13H51z" fill="#c8e9e2"/>
+          <path d="M8 30 19 10h50l12 20v4c0 9-13 10-15 1-2 9-13 9-14 0-2 9-13 9-15 0-2 9-13 9-14 0-3 9-15 8-15-1z" fill="#ffbd8c"/>
+          <path d="M8 30h73m-58 0 6-20m8 20 2-20m13 20-2-20m16 20-6-20"/>
+        </g>
+        <use href="#shop" x="154" y="-5"/>
+        <circle cx="128" cy="103" r="4" fill="#22574e"/>
+        <path d="M120 22h10m-5-5v10M97 19h4" />
+      </svg>
+    </div>
+    <noscript>Turn on JavaScript to change the example amounts. The calculation is explained below.</noscript>
+    <div class="workbench">
+      <section class="panel" aria-labelledby="inputs">
+        <div class="row"><h2 id="inputs">Your shop</h2><button type="button" class="quiet" id="example" disabled>Load example</button></div>
+        <p id="mode">Example prices · Change any number to try your own.</p>
+        <a class="jump" href="#answer" id="jump">See result ↓</a>
+        <div class="fields">
+          <div>
+            <label for="one">Best single shop</label>
+            <div class="entry"><span aria-hidden="true">$</span><input id="one" inputmode="decimal" aria-describedby="one-hint one-error" autocomplete="off" value="49.00" required disabled></div>
+            <small id="one-hint">Cheaper one-store total</small><p class="error" id="one-error"></p>
+          </div>
+          <div>
+            <label for="two">Split shop</label>
+            <div class="entry"><span aria-hidden="true">$</span><input id="two" inputmode="decimal" aria-describedby="two-hint two-error" autocomplete="off" value="42.10" required disabled></div>
+            <small id="two-hint">Both stores before travel</small><p class="error" id="two-error"></p>
+          </div>
+          <div>
+            <label for="travel">Extra travel cost</label>
+            <div class="entry"><span aria-hidden="true">$</span><input id="travel" inputmode="decimal" aria-describedby="travel-hint travel-error" autocomplete="off" value="1.50" required disabled></div>
+            <small id="travel-hint">Fuel, parking or fares</small><p class="error" id="travel-error"></p>
+          </div>
+          <div>
+            <label for="minutes">Extra minutes</label>
+            <div class="entry"><input id="minutes" inputmode="numeric" aria-describedby="minutes-hint minutes-error" autocomplete="off" value="20" required disabled><span aria-hidden="true">min</span></div>
+            <small id="minutes-hint">Include travel and queues</small><p class="error" id="minutes-error"></p>
+          </div>
+        </div>
+        <div class="optional">
+          <div><label for="target">Your target per hour</label><small id="target-hint">Optional. How much would an extra hour need to save?</small></div>
+          <div class="entry"><span aria-hidden="true">$</span><input id="target" inputmode="decimal" aria-describedby="target-hint target-error" placeholder="Skip" autocomplete="off" value="15.00" disabled></div>
+          <p class="error" id="target-error"></p>
+        </div>
+        <div class="row actions"><button class="quiet" id="clear" type="button" disabled>Clear all</button><a href="#answer">See result ↓</a></div>
+      </section>
+      <section class="receipt" aria-labelledby="answer">
+        <h2 id="answer" tabindex="-1"><span>Trip summary</span><span aria-hidden="true">AUD</span></h2>
+        <div role="status" aria-atomic="true">
+          <p id="missing" hidden>Enter both basket totals, the extra cost and minutes to compare.</p>
+          <div id="result">
+            <p id="winner">Two stops save</p>
+            <p id="saving">$5.40</p>
+            <dl>
+              <div><dt>One stop</dt><dd id="single">$49.00</dd></div>
+              <div><dt>Two stops with travel</dt><dd id="billed">$43.60</dd></div>
+              <div><dt>Extra time</dt><dd id="time">20 minutes</dd></div>
+              <div id="rate"><dt>Approx. saving per hour</dt><dd id="hourly">$16.20</dd></div>
+            </dl>
+            <div class="test">
+              <h3 id="decision">Up to 21 extra minutes</h3>
+              <p id="reason">Your target for 20 minutes is $5.00. You’re $0.40 over.</p>
+            </div>
+          </div>
+        </div>
+        <div class="copy"><button type="button" id="copy" disabled>Copy summary</button><span role="status" id="notice"></span></div>
+        <textarea readonly hidden id="manual" rows="6" aria-label="Select and copy your trip summary"></textarea>
+      </section>
+    </div>
+    <aside aria-labelledby="further"><h2 id="further">Need the basket totals first?</h2>
+      <p id="pair" hidden><a href="https://buck-pack-check-au.heroicpeacock128.chatgpt.site" rel="noreferrer">Compare two pack sizes</a> in Pack Check. Choose <strong>Plan a full shop</strong> to save a list. Available through 12 January 2027 in Sydney.</p>
+      <p><a href="https://github.com/sabre-coder/buck-split-shop#try-it-in-a-minute" rel="noreferrer">Plan a shopping list in Split Shop</a> to find the cheapest mix of whole packs. One trip is free. Repeat household use requires a licence.</p>
+    </aside>
+    <details><summary>How to compare the same shop fairly</summary>
+      <p>Use the same grocery list, quantities and discounts in both totals. One stop means the less expensive supermarket for the entire list. Two stops means the sum of both baskets. Enter only the additional travel cost and time. Leave shared costs out of both totals.</p>
+      <p>Subtract the two baskets and extra travel from the single shop. For example, $49.00 − $42.10 − $1.50 leaves $5.40. Dividing by 20 extra minutes and multiplying by 60 gives $16.20 saved per hour. With no extra minutes, an hourly rate has no meaning.</p>
+      <p>The hourly target is yours to choose. The hourly rate shown is rounded. We compare the exact amounts before rounding the required saving up to a cent and the time limit down to a whole minute. A target of $15 per hour allows 21 whole minutes for $5.40. At 22 minutes you’d want $5.50. Time affects your target only. Cash stays the same.</p>
+    </details>
+  </main>
+  <footer><span>Example prices only. Entries stay in your browser.</span><a href="https://github.com/sabre-coder/sabre-coder.github.io/tree/main/docs/second-stop">Source and maths</a></footer>
+</body>
+</html>

@@ -112,6 +112,15 @@
       "skill": "https://github.com/sabre-coder/buck/tree/main/skills/release-check"
     },
     {
+      "id": "second-stop",
+      "name": "One supermarket or two?",
+      "source": "https://github.com/sabre-coder/sabre-coder.github.io/tree/main/docs/second-stop",
+      "demo": "https://sabre-coder.github.io/second-stop/",
+      "input": "Best single-store total, split basket before travel, extra travel cost, extra minutes and an optional savings target per hour",
+      "output": "Cash difference after travel, hourly equivalent and time limit in whole minutes",
+      "scope": "Free local calculation in Australian dollars. Uses only your totals. No live shelf prices."
+    },
+    {
       "id": "groceries",
       "name": "Grocery pack example",
       "source": "https://github.com/sabre-coder/buck-split-shop#comparing-just-two-packs",
