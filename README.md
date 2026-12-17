@@ -1,8 +1,9 @@
 # Sabre Tools
 
 [Open the tool directory](https://sabre-coder.github.io/) or see the
-[machine-readable index](docs/tools.json). Seven free browser demos
+[machine-readable index](docs/tools.json). Eight free browser demos
 cover card game sound effects, EV charging costs, wallet history exports,
+[a reading recap](https://sabre-coder.github.io/reading-shelf/),
 [illustrated sleep calendars](https://sabre-coder.github.io/ink-calendar/),
 [printable QR signs](https://sabre-coder.github.io/qr-sign/),
 [e-ink icons](https://sabre-coder.github.io/ink-icons/)
@@ -19,6 +20,8 @@ including its code and drawings is excluded and has its own
 [personal-use terms](docs/ink-calendar/TERMS.md). [Counter Card](docs/qr-sign/)
 has [separate terms for free personal and business signs](docs/qr-sign/TERMS.md).
 Its editor runs locally without sending the provided image to a server.
+The [reading recap](docs/reading-shelf/) has its own
+[personal-use and sharing terms](docs/reading-shelf/TERMS.md).
 
 The charging example divides the pass fee by a constant discount in the same
 units. It rounds up to a hundredth of a kWh. The full calculator supports
@@ -29,7 +32,7 @@ Each individual SVG includes its own MIT notice. Projects were created
 with AI assistance.
 
 The public site is served from `docs/`. Its [sitemap](docs/sitemap.xml)
-lists the directory and the seven linked demo pages. The directory includes
+lists the directory and the eight linked demo pages. The directory includes
 five more projects on GitHub, including the offline
 [Commit Letter editor](https://github.com/sabre-coder/commit-letter). No indexing or search ranking is guaranteed.
 

@@ -116,6 +116,16 @@
       "output": "5 × 7 inch sign as a 300 ppi PNG or as a PDF on A4 or US Letter",
       "scope": "One-code signs are free for your own personal or business use. Scan the print independently. The editor cannot verify destinations.",
       "licence": "https://github.com/sabre-coder/counter-card/blob/v1.0.0/LICENSE.md"
+    },
+    {
+      "id": "reading-shelf",
+      "name": "Year on the Shelf",
+      "demo": "https://sabre-coder.github.io/reading-shelf/",
+      "source": "https://github.com/sabre-coder/bookplate#year-on-the-shelf",
+      "input": "Year from 1900 to 2099 and twelve monthly books-finished counts",
+      "output": "Illustrated reading recap PNG or monochrome 24-bit BMP for Xteink X4 or X3 with CrossPoint",
+      "scope": "Free personal use and sharing of your uninscribed recap. Offline edition adds local CSV import and optional personal inscriptions.",
+      "licence": "https://github.com/sabre-coder/bookplate/blob/main/LICENSE.md"
     }
   ],
   "skillIndex": "https://sabre-coder.github.io/.well-known/agent-skills/index.json"

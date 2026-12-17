@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-geuL3p0/HtMuWHUQTyj6Dz1kxBHI5pOS9o8oSIwEXdQ='; img-src data: blob:; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'">
+<meta name="description" content="Make a free illustrated reading wrap-up with your monthly book counts. Download a private PNG for sharing or a sleep screen for your e-reader.">
+<meta name="color-scheme" content="light">
+<title>Year on the Shelf · Free reading recap by Bookplate</title>
+<link rel="icon" href="data:,">
+
+<link rel="canonical" href="https://sabre-coder.github.io/reading-shelf/">
+<meta property="og:title" content="Year on the Shelf · Turn your reading year into a bookcase">
+<meta property="og:description" content="Add your monthly reading totals, pick an ink colour and save a free illustrated reading recap. Leave out book titles and personal details.">
+<meta property="og:url" content="https://sabre-coder.github.io/reading-shelf/">
+
+<style>*{box-sizing:border-box}
+:root{--leaf:#163b31;--muted:#4b5b50;--rust:#963b1c;--cream:#fbf8f0;--edge:#d0d3c5;--focus:#144bad;--quiet:#edf0e7;background:var(--cream);color:var(--leaf);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{max-width:1390px;margin:0 auto;padding:0 clamp(18px,5vw,78px)}
+h1,h2,h3,p,fieldset,legend{margin:0;padding:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+header,.brand,nav,footer,.year,.heading,.below,.previewBar,.action,.extra{display:flex;justify-content:space-between;align-items:center;gap:14px}
+header{min-height:77px;border-bottom:1px solid var(--edge)}
+nav{font-size:.9rem;gap:26px}
+a,.text{display:inline;border:0;border-radius:0;background:none;color:var(--rust);padding:0;font-weight:620;text-decoration:underline;text-underline-offset:3px}
+a:hover,.text:hover{color:var(--leaf)}
+.brand,h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.039em;font-weight:bold;line-height:1.1}
+.brand{font-size:1.72rem;gap:10px}
+h1{font-size:clamp(2rem,4.15vw,3.85rem);margin:7px 0 12px}
+h2{font-size:1.47rem}
+h3{font-size:1rem}
+p{color:var(--muted)}
+.eyebrow{font-weight:720;font-size:.78rem;text-transform:uppercase;letter-spacing:.17em;color:var(--rust)}
+input,button,select{min-width:0;font:inherit;color:inherit}
+button,select,summary,input[type=radio],input[type=checkbox]{cursor:pointer}
+button:not(.text){border:1px solid var(--leaf);border-radius:8px;background:var(--leaf);color:#fffdf8;font-weight:670;font-size:.94rem;padding:12px 19px;min-height:45px}
+button:not(.text):not(:disabled):hover{background:#34604c}
+button:disabled{background:var(--edge);color:var(--muted);cursor:default;opacity:.65}
+button.text{font-size:inherit;font-family:inherit}
+:focus-visible,.palette input:focus-visible + span{outline:3px solid var(--focus);outline-offset:3px}
+main{display:grid;grid-template-areas:"intro art" "form art";grid-template-columns:minmax(0,.93fr) minmax(0,1.18fr);column-gap:clamp(28px,6vw,83px);grid-template-rows:auto 1fr;align-items:start;padding:34px 0}
+main>*, label,div,fieldset{min-width:0}
+#intro{grid-area:intro}
+#intro p:last-child{max-width:53ch}
+#fields{grid-area:form;scroll-margin:20px}
+label,legend{font-size:.92rem;font-weight:650}
+.year{padding-block:18px;border-bottom:1px solid var(--edge)}
+.year label{font-size:1rem}
+input:not([type=radio],[type=checkbox]),select{display:block;font-weight:450;font-size:1rem;line-height:1.3;background:white;border:1px solid #848d7e;border-radius:7px;margin-top:6px;padding:10px 12px;width:100%;min-height:43px}
+input#year{max-width:105px;text-align:center;font-weight:620;font-size:1.125rem;margin:0;font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{box-shadow:0 0 0 2px #a1260d}
+.group{padding:20px 0}
+.heading,.below,.extra,.previewBar{font-size:.86rem;gap:9px;flex-wrap:wrap}
+.heading{margin-bottom:15px}
+#months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+#months label{display:block;font-size:.84rem}
+#months input{padding:9px 6px 9px 11px;font-size:1.04rem;margin-top:4px;font-variant-numeric:tabular-nums}
+.below{margin-top:16px}.below p{max-width:68%}
+.guide{padding:14px;background:var(--quiet);border-radius:9px;font-size:.91rem;margin:0 0 19px}
+fieldset{border:0;margin-bottom:18px}
+.palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:7px}
+.palette label{position:relative;display:flex}
+.palette input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0}
+.palette span{display:flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid #979f91;border-radius:8px;flex-grow:1;padding:10px 3px}
+.palette input:checked + span{background:var(--quiet);border-color:var(--leaf);box-shadow:inset 0 0 0 1px var(--leaf)}
+.palette i{flex:none;display:inline-block;width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#296159 50%,#cc863d 51%)}
+.palette label:nth-child(2) i{background:linear-gradient(135deg,#642446 50%,#ec8468 51%)}
+.palette label:last-child i{background:#161616}
+fieldset:disabled .palette input:checked + span{background:#f6f6f3}
+.hint,.light,.note{color:var(--muted);font-weight:440;font-size:.875rem}
+.hint{margin:7px 0 0}
+.hint:empty{display:none}
+.preview{grid-area:art;position:sticky;top:14px;background:white;border-radius:16px;border:1px solid #d9ddd0;overflow:hidden;scroll-margin-top:12px}
+.previewBar{padding:16px 21px}
+.previewBar h2{font-size:1.26rem}
+#kind{color:var(--muted);font-weight:510}
+.board{display:grid;place-items:center;background:linear-gradient(135deg,#e2e5d9,#d6decc);padding:clamp(16px,2.3vw,36px)}
+canvas{display:block;width:min(100%,50vh,520px);height:auto;box-shadow:0 6px 28px #14261725,0 1px 3px #14261720}
+canvas.tall{width:min(100%,39vh,435px)}
+.action{padding:18px 21px}
+#save{flex:none}
+#status{font-size:1rem;font-weight:650;color:var(--leaf)}
+#status.error,.error{color:#982308;font-weight:660}
+.note{margin-top:5px;font-size:.84rem;max-width:40ch}
+.extra{justify-content:end;border-top:1px solid #e4e8db;padding:12px 21px}
+.extra a{display:none}
+.mobileBar{display:none}
+footer{border-top:1px solid var(--edge);padding:23px 0 29px;color:var(--muted);font-size:.9rem;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+details{border-bottom:1px solid var(--edge)}
+summary{font-weight:650;padding:15px 0;color:var(--rust)}
+.inside{font-size:.9rem;margin-bottom:14px;padding:15px;border-radius:8px;background:var(--quiet)}
+.inside p:not(:empty){margin-bottom:12px}
+.inside input[type=file]{font-size:.86rem}
+#fileNotice,#estimate{margin:9px 0}
+#forget{display:block;margin-top:13px}
+#personalise{margin-top:18px}
+dialog{max-height:85vh;width:min(555px,95vw);padding:clamp(18px,4vw,34px);border:0;background:white;border-radius:15px;color:var(--leaf);overflow:auto}
+dialog::backdrop{background:#13261fc4}
+dialog h2{font-size:1.55rem;margin:5px 0 25px}
+dialog p{margin:.75em 0}
+dialog p,li{font-size:.965rem}
+button.close{float:right;font-size:.85rem;padding:8px 13px;min-height:36px;margin:0 0 10px 10px}
+.request{display:grid;grid-template-columns:136px minmax(0,1fr);align-items:center;gap:14px;border-block:1px solid var(--edge);padding-block:9px}
+.request+.request{border-top:0}
+.request p{margin:4px 0}
+.request img{image-rendering:pixelated}
+code{font-size:.9rem;overflow-wrap:anywhere;user-select:all}
+.check{display:flex;gap:9px;font-weight:550;align-items:flex-start}
+.check input{height:18px;width:18px;flex:none;accent-color:var(--leaf)}
+button.close.back{float:none;margin:18px 0 0}
+@media(max-width:980px){
+ body{padding:0 22px}
+ main{column-gap:28px}
+ #months{gap:9px}
+ .action{padding:15px;align-items:stretch;flex-direction:column}
+ .note{max-width:none}
+}
+@media(max-width:760px){
+ body{padding:0 16px;max-width:590px}
+ header{min-height:60px;flex-wrap:wrap;gap:9px;padding:8px 0}
+ .brand{font-size:1.36rem;gap:6px}
+ .brand svg{width:29px}
+ nav{font-size:.86rem;gap:14px;flex-wrap:wrap}
+ main{padding:20px 0;grid-template-areas:"intro" "art" "form" "bar";grid-template-columns:1fr;row-gap:14px}
+ #intro .eyebrow{display:none}
+ h1{font-size:2.25rem;margin:0 0 6px}
+ #intro p{font-size:.947rem}
+ .preview{position:static}
+ .previewBar,.extra{padding:11px 15px}
+ .extra{justify-content:space-between}
+ .extra a{display:inline}
+ canvas{width:min(86%,323px)}
+ canvas.tall{width:min(80%,275px)}
+ .year{padding-top:4px}
+ .mobileBar{display:flex;align-items:center;justify-content:space-between;gap:6px;grid-area:bar;padding-top:6px;flex-wrap:wrap;font-size:.91rem}
+ .request{grid-template-columns:auto;gap:4px}
+ .palette span{gap:5px}
+ .palette{gap:6px}
+}
+@media(max-width:395px){
+ #months{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #months input{padding-left:7px}
+ .palette i{width:12px;height:12px}
+ h1{font-size:2rem}
+ .palette span{font-size:.85rem}
+ .below p{max-width:100%}
+}
+@media print{body>*{display:none!important}body::before{content:"Save the finished image from Bookplate first. Print the saved file to keep your settings and private details off the page."}}</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><g fill="#b8522b" stroke="#253e34" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="9" width="7" height="25" rx="1.5"/><rect fill="#f7e8c8" x="12" y="5" width="7" height="29" rx="1.5"/><path fill="#62866e" d="m20 10 7-3 9 24-7 3z"/></g><path d="M1 35h38" stroke="#253e34" stroke-width="3" stroke-linecap="round"/></svg>Bookplate</div>
+<nav aria-label="Tools">
+<a href="/ink-calendar/">Sleep calendar</a>
+
+<button id="openGuide" class="text" type="button">How it works</button></nav></header>
+<main>
+<div id="intro"><p class="eyebrow">Reading recap</p><h1>Year on the Shelf</h1>
+<p>Turn twelve monthly totals into an illustrated bookcase. Make a keepsake, a reading wrap-up to share or a sleep screen for your e-reader.</p>
+</div>
+<section aria-label="Your reading year" id="fields">
+<div class="year">
+<label for="year">Reading year</label>
+<input id="year" type="text" inputmode="numeric" maxlength="4" aria-describedby="yearHelp" autocomplete="off">
+<span class="sr" id="yearHelp">From 1900 to 2099</span>
+</div>
+
+<div class="group">
+<div class="heading"><h2>Books finished</h2><button class="text" id="clear" type="button">Clear counts</button></div>
+<div id="months"></div>
+<div class="below"><p id="source">Example year</p><button type="button" class="text" id="example">Load example</button></div>
+</div>
+<p class="guide">Prefer a CSV? The <a href="https://github.com/sabre-coder/bookplate#year-on-the-shelf">offline edition</a> can count dated Goodreads entries on your computer.</p>
+<fieldset><legend>Ink</legend>
+<div class="palette">
+<label><input name="theme" type="radio" value="pine" checked><span><i></i>Pine</span></label>
+<label><input name="theme" type="radio" value="plum"><span><i></i>Plum</span></label>
+<label><input name="theme" type="radio" value="ink"><span><i></i>Black</span></label>
+</div></fieldset>
+<label>Output
+<select id="size">
+<option value="social">Share · 1080 × 1350 PNG</option>
+<option value="print">Portrait · 1500 × 2100 PNG</option>
+<option value="reader">E-reader · 1072 × 1448 PNG</option>
+<option value="paper">E-reader · 1264 × 1680 PNG</option>
+<option value="xfour">Xteink X4 · 480 × 800 BMP</option>
+<option value="xthree">Xteink X3 · 528 × 792 BMP</option>
+</select></label>
+<p class="hint" id="format"></p>
+
+</section>
+<section aria-labelledby="proof" class="preview" id="preview">
+<div class="previewBar"><h2 id="proof">Your print</h2><span id="kind">Example · PNG</span></div>
+<div class="board"><canvas width="1080" height="1350" id="canvas" role="img" aria-label="Reading year preview"></canvas></div>
+<div class="action"><div><p id="status" role="status"></p><p class="note">Each shelf shows up to ten spines. The number gives the full count.</p></div>
+<button id="save" disabled type="button">Save PNG</button></div>
+<div class="extra"><a href="#fields">Edit your counts</a><button type="button" id="textVersion" class="text">View text version</button></div>
+</section>
+<div class="mobileBar"><a href="#preview">Check preview ↑</a><button id="mobileSave" disabled type="button">Save PNG</button></div>
+</main>
+<footer>
+<a href="/">More free tools</a><a href="https://github.com/sabre-coder/bookplate#year-on-the-shelf">Project</a><a href="TERMS.md">Use terms</a>
+
+</footer>
+<dialog id="guide" aria-labelledby="guideHeading">
+<button type="button" class="close">Close</button>
+<h2 id="guideHeading">How it works</h2>
+<p>Choose a year and count each book in the month you finished it. Use zero for months without finishes. If your club counts rereads or audiobooks, use the same rule throughout.</p>
+
+<h3>Illustrations and exports</h3>
+<p>The twelve shelves follow January to December, left to right. The spines are decorative and stop at ten per month. Use the number for the actual tally. If several months tie for the highest count, the print reports the tie.</p>
+<p>Save the Share preset for a 4 to 5 portrait PNG. The X4 and X3 use monochrome, uncompressed 24-bit BMPs for CrossPoint. Check your device settings and back up your previous sleep image before replacing it.</p>
+<p>Your inputs stay in this tab. Closing the page clears the working copy. Check your final image for private details before sharing.</p>
+</dialog>
+<dialog id="summary" aria-labelledby="asText">
+<button type="button" class="close">Close</button>
+<h2 id="asText">Reading totals</h2>
+<p id="summaryText"></p><p>Use this as a starting point for the image description when you share your print.</p>
+</dialog>
+
+<noscript>Enable JavaScript to draw your reading recap.</noscript>
+<script>'use strict';
+const ShelfCounts=(()=>{
+  const months='January February March April May June July August September October November December'.split(' ');
+  function card(values,year) {
+    const stamp=String(year).trim();
+    if(!/^(19|20)\d\d$/.test(stamp))throw Error('Choose a year from 1900 to 2099.');
+    if(!Array.isArray(values)||values.length!==12)throw Error('Twelve monthly counts are required.');
+    const counts=Array.from(values,(v,i)=>{
+      const text=String(v).trim();
+      if(!/^\d{1,4}$/.test(text)) throw Error('Use a whole number from 0 to 9,999 for '+months[i]+'.');
+      return Number(text);
+    });
+    const total=counts.reduce((a,b)=>a+b,0);
+    const peak=Math.max(...counts);
+    const best=months.filter((_,i)=>peak&&counts[i]===peak);
+    const active=counts.filter(n=>n>0).length;
+    return {counts,year:stamp,total,peak,best,active};
+  }
+  function caption(summary){
+    const {active,year,total,counts}=summary;
+    return year+' · '+total+' '+(total===1?'book':'books')+' · '+active+' active '+(active===1?'month':'months')+'. '+
+      counts.map((count,i)=>months[i]+' '+count).join(', ')+'.';
+  }
+  return {months,card,caption};
+})();
+if(typeof module!=='undefined')module.exports=ShelfCounts;
+// Bookplate · original shelf illustration. Monthly labels carry the actual counts.
+'use strict';
+const ShelfPrint=(()=>{
+  const colour={
+    pine:['#fff8e9','#15392f','#984326','#e19d43','#376759','#f6dfb5','#bed2b6'],
+    plum:['#fff3e8','#411c38','#7d2653','#df886e','#955171','#f8d7bd','#d4bad1'],
+    ink:['#ffffff','#101010','#181818','#d1d1d1','#3a3a3a','#f6f6f6','#eeeeee']
+  };
+  const presets={
+    social:[1080,1350,'png'], print:[1500,2100,'png'], reader:[1072,1448,'png'],
+    paper:[1264,1680,'png'], xfour:[480,800,'bmp'], xthree:[528,792,'bmp']
+  };
+  const serif='Georgia, "Times New Roman", serif';
+  const sans='"Helvetica Neue",Arial,sans-serif';
+  function draw(canvas,summary,theme,preset,line=''){
+    const [width,height,extension]=presets[preset];
+    const mono=extension==='bmp';
+    const [paper,ink,accent,gold,mid,pale,sage]=colour[mono?'ink':theme];
+    const {total,counts,year,active,best}=summary;
+    const h=1080*height/width, scale=width/1080;
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+    const ctx=canvas.getContext('2d',{alpha:false});
+    ctx.setTransform(scale,0,0,scale,0,0);
+    ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    function rect(x,y,w,h,r,fill,stroke=null,n=3){
+      const t=new Path2D(); t.roundRect(x,y,w,h,r);
+      if(fill){ctx.fillStyle=fill;ctx.fill(t);}
+      if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=n;ctx.stroke(t);}
+    }
+    function stroke(x1,y1,x2,y2,c=ink,n=3) {
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);
+      ctx.strokeStyle=c;ctx.lineWidth=n;ctx.stroke();
+    }
+    function path(str,fill,outline=null,n=3) {
+      const p=new Path2D(str);
+      if(fill){ctx.fillStyle=fill;ctx.fill(p);}
+      if(outline){ctx.strokeStyle=outline;ctx.lineWidth=n;ctx.stroke(p);}
+    }
+    function dot(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=c;ctx.fill();}
+    function word(text,x,y,max,size,min,face=serif,style='bold',tint=ink,spacing=0){
+      ctx.save();ctx.fillStyle=tint;ctx.letterSpacing=spacing+'px';
+      const set=()=>{ctx.font=style+' '+size+'px '+face;};
+      const measure=()=>{const m=ctx.measureText(text);return Math.max(m.width,2*m.actualBoundingBoxLeft,2*m.actualBoundingBoxRight);};
+      set();while(measure()>max&&size>min){size--;set();}
+      const fit=measure()<=max;
+      ctx.fillText(text,x,y,max);ctx.restore();return fit;
+    }
+    function spark(x,y,k,c=accent) {
+      ctx.save();ctx.translate(x,y);ctx.scale(k,k);
+      path('M0 -13 Q1 -1 10 0 Q1 1 0 13 Q-1 1 -10 0 Q-1 -1 0 -13Z',c);
+      ctx.restore();
+    }
+    function littlePlant(x,y,s){
+      ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+      path('M0 -24Q-1 -60 -15 -85M1 -26Q-1 -64 24 -74M-1 -35Q-15 -54 -32 -55',null,ink,3);
+      path('M-8 -65Q-30 -64 -22 -99Q-3 -96 -8 -65M8 -56Q7 -84 39 -84Q38 -67 8 -56M-7 -45Q-23 -40 -43 -59Q-24 -68 -7 -45M3 -40Q13 -61 36 -49Q23 -32 3 -40',mid,ink,2);
+      path('M-24 -30H24L18 0H-18Z',gold,ink,3);
+      rect(-26,-36,52,10,3,accent,ink,3);
+      stroke(-13,-17,13,-17,ink,2);
+      ctx.restore();
+    }
+    function mug(x,y,s){
+      ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+      path('M12 -34C56 -46 43 -4 15 -13',null,ink,6);
+      path('M-27 -43H24L19 -10Q17 0 -4 0Q-23 0 -24 -11Z',pale,ink,4);
+      path('M-10 -55 Q-23 -63 -8 -70 Q-2 -76 -11 -84 M7 -54 Q-3 -62 9 -69',null,mid,3);
+      spark(0,-23,.93,accent);
+      ctx.restore();
+    }
+    function cat(x,y,s) {
+      ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+      path('M-11 -1C-43 -23 -28 -83 3 -56Q30 -45 23 -4M-24 -60 L-28 -87 L-9 -75 Q0 -79 8 -74L27 -86 L22 -57 Q18 -41 -2 -41Q-27 -40 -24 -60Z',ink,ink,4);
+      path('M-14 -8Q-3 -32 -8 -45Q15 -35 13 -7Z',paper);
+      path('M-17 -7Q-62 -4 -43 -40',null,ink,9);
+      stroke(-16,-60,-10,-58,paper,3);stroke(8,-58,14,-60,paper,3);dot(-1,-54,2,paper);
+      ctx.restore();
+    }
+    function arch(x,y,dir){
+      ctx.save();ctx.translate(x,y);ctx.scale(dir,1);
+      path('M0 103H119V54Q113 -9 60 -9Q7 -9 0 54Z',pale,ink,4);
+      path('M5 75Q22 49 43 60Q70 72 114 43L114 100H5Z',sage);
+      dot(47,29,15,gold);
+      path('M4 90Q31 51 68 75Q100 93 115 65L115 100H4Z',mid);
+      stroke(60,-6,60,101,ink,4);stroke(2,51,117,51,ink,4);
+      stroke(-6,104,126,104,ink,6);
+      ctx.restore();
+    }
+    function book(x,y,w,b,i,tilt=0){
+      ctx.save();ctx.translate(x,y);ctx.rotate(tilt);
+      const palette=[mid,pale,accent,sage,ink,gold,paper];
+      const bg=palette[i%palette.length], fg=[mid,ink,accent].includes(bg)?paper:ink;
+      rect(0,-b,w,b,3,bg,ink,2.5);
+      stroke(3,-8,w-3,-8,fg,2);
+      if(i%4===0){
+        stroke(3,-b+9,w-3,-b+9,fg,2);stroke(3,-b+14,w-3,-b+14,fg,2);
+        spark(w/2,-b*.49,Math.min(w/23,.75),fg);
+      }else if(i%4===1){
+        rect(w*.22,-b+12,w*.56,Math.min(32,b*.37),1,fg);
+        dot(w/2,-18,2,fg);
+      }else if(i%4===2){
+        for(let a=0;a<3;a++)stroke(4,-b+11+a*6,w-4,-b+11+a*6,fg,2);
+        stroke(4,-13,w-4,-13,fg,1.8);
+      }else stroke(w/2,-b+11,w/2,-21,fg,2.8);
+      ctx.restore();
+    }
+    rect(0,0,1080,h,0,paper);
+    rect(30,30,1020,h-60,28,null,ink,4);
+    rect(43,43,994,h-86,20,null,ink,2);
+    const top=264+(h-1350)*.08, bottom=h-(210+(h-1350)*.055);
+    const head=top/260;
+    arch(96,100*head,1);arch(984,100*head,-1);
+    spark(259,137*head,1.1);spark(274,169*head,.56);
+    spark(821,137*head,1.1);spark(806,169*head,.56);
+    word(year+'   /   MY READING YEAR',540,89*head,608,26,22,sans,'bold',accent,3);
+    word(total.toLocaleString('en-AU')+(total===1?' book':' books'),540,174*head,513,96,53,serif,'bold',ink);
+    const left=88, span=904/3, dy=(bottom-top)/4;
+    rect(left-8,top-8,920,bottom-top+16,7,paper,ink,5);
+    for(let i=0;i<12;i++){
+      const x=left+(i%3)*span, y=top+Math.floor(i/3)*dy, n=counts[i];
+      const base=y+dy-61;
+      rect(x+2,y+2,span-4,dy-4,0,paper);
+      rect(x+1,base+6,span-2,48,1,pale);
+      stroke(x,base+1,x+span,base+1,ink,5);
+      stroke(x,y+dy,x+span,y+dy,ink,4);
+      if(i%3!==0)stroke(x,y,x,y+dy,ink,5);
+      const visible=Math.min(10,n), space=span-30;
+      const gap=4, width=Math.min(32,(space-9)/Math.max(visible,1)-gap);
+      const scaleBook=Math.min(1.38,(dy-86)/132);
+      const start=x+18;
+      for(let j=0;j<visible;j++){
+        const seed=(i+2)*23+j*17;
+        const b=(95+Math.round(32*Math.sin(seed)**2))*scaleBook;
+        const lean=j===visible-1&&visible<5?.13:0;
+        book(start+j*(width+gap),base-1,width,b,seed,lean);
+      }
+      if(visible<=5){
+        const size=Math.min((dy-84)/108,1.18, (span-visible*(width+gap)-45)/87);
+        const obj=i%5===0?cat:i%3===1?mug:littlePlant;
+        const point=Math.min(x+span-48,(x+span+start+visible*(width+gap))/2+10);
+        obj(point,base-2,size);
+      }
+      if(visible===0){spark(x+55,y+45,1.2,mid);spark(x+88,y+65,.75,mid);}
+      const month=ShelfCounts.months[i].slice(0,3).toUpperCase();
+      word(month,x+68,base+33,108,26,22,sans,'bold',ink,2);
+      word(String(n),x+span-67,base+32,110,32,23,sans,'bold',ink);
+    }
+    rect(left-18,top-18,940,17,5,ink);
+    rect(left-18,bottom+1,940,17,5,ink);
+    const floor=bottom+(h-bottom-40)*.39;
+    const peak=best.length===1?'Peak month · '+best[0]:best.length>1?best.length+' months tied for most':'Your next chapter awaits';
+    word(active+' active '+(active===1?'month':'months')+'     /     '+peak,540,floor,850,32,24,sans,'bold',ink);
+    const fits=word(line||'A year on the shelf',540,floor+56,774,42,26,serif,'italic',accent);
+    spark(130,floor+56,1.2);spark(950,floor+56,1.2);
+    return {fits,extension};
+  }
+  return {draw,presets};
+})();
+function bitmap24(width,height,rgba){
+  if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||
+     width>3000||height>3000||rgba.length!==width*height*4)throw RangeError('Invalid bitmap dimensions');
+  const rowBytes=Math.ceil(3*width/4)*4;
+  const buffer=new ArrayBuffer(54+rowBytes*height);
+  const header=new DataView(buffer);
+  header.setUint8(0,66);header.setUint8(1,77);
+  const u32=(offset,value)=>header.setUint32(offset,value,true);
+  u32(2,buffer.byteLength);u32(10,54);u32(14,40);u32(18,width);u32(22,height);
+  header.setUint16(26,1,true);header.setUint16(28,24,true);
+  u32(34,rowBytes*height);u32(38,3780);u32(42,3780);
+  const bgr=new Uint8Array(buffer,54);
+  for(let y=0;y<height;y++){
+    let dest=(height-1-y)*rowBytes;
+    for(let i=y*width*4,stop=i+width*4;i<stop;i+=4){
+      bgr[dest++]=rgba[i+2];bgr[dest++]=rgba[i+1];bgr[dest++]=rgba[i];
+    }
+  }
+  return buffer;
+}
+
+'use strict';
+(()=>{
+  const el=id=>document.getElementById(id);
+  const canvas=el('canvas');
+  const thisYear=Math.max(1900,Math.min(2099,new Date().getFullYear()));
+  const demo=[4,2,0,6,2,5,12,1,8,3,5,1];
+  const inputs=[];
+  let base=null, example=false, summary=null, pass=false, tick=0, writing=false;
+  for(const [n,month] of ShelfCounts.months.entries()){
+    const label=document.createElement('label');
+    const input=document.createElement('input');
+    input.type='text';input.inputMode='numeric';input.maxLength=4;input.autocomplete='off';
+    input.id='month'+(n+1);input.setAttribute('aria-label',month+' books');
+    label.append(month.slice(0,3),input);
+    el('months').append(label);inputs.push(input);
+    input.addEventListener('focus',()=>input.select());
+    input.addEventListener('input',edited);
+    input.addEventListener('blur',()=>{if(!input.value.trim()){input.value='0';refresh();}});
+  }
+  function edited(event){
+    if(event.target===el('year')){refresh();return;}
+    if(example)for(const input of inputs)if(input!==event.target)input.value='0';
+    example=false;
+    el('source').textContent='Your counts';
+    refresh();
+  }
+  function set(counts,year,source,isExample=false){
+    counts.forEach((x,k)=>inputs[k].value=x);
+    el('year').value=year;
+    example=isExample;
+    el('source').textContent=source+(isExample?' · Edit a count to start fresh.':'');
+    refresh();
+  }
+  function notice(message,problem){
+    el('status').textContent=message;
+    el('status').classList.toggle('error',Boolean(problem));
+  }
+  function refresh(){
+    tick++;
+    pass=false;
+    const preset=el('size').value;
+    const [w,h,ext]=ShelfPrint.presets[preset];
+    const bmp=ext==='bmp';
+    canvas.classList.toggle('tall',bmp);
+    const palette=document.querySelector('fieldset');
+    if(!palette.disabled && bmp){
+      base=document.querySelector('input[name=theme]:checked').value;
+      document.querySelector('[value="ink"]').checked=true;
+    } else if(palette.disabled&&!bmp&&base){
+      document.querySelector('input[name=theme][value="'+base+'"]').checked=true;
+    }
+    palette.disabled=bmp;
+    el('format').textContent=bmp?'Black ink · Uncompressed 24-bit BMP for CrossPoint.':'';
+    const ink=document.querySelector('input[name=theme]:checked').value;
+    const line='';
+    el('kind').textContent=(example?'Example · ':'')+w+' × '+h+' '+ext.toUpperCase();
+    for(const x of inputs)x.setAttribute('aria-invalid',String(!/^\d{1,4}$/.test(x.value.trim())));
+    el('year').setAttribute('aria-invalid',String(!/^(19|20)\d\d$/.test(el('year').value.trim())));
+    el('line')?.removeAttribute('aria-invalid');
+    try{
+      summary=ShelfCounts.card(inputs.map(i=>i.value),el('year').value);
+      if(/[\u0000-\u001f\u007f-\u009f\u200e\u200f\u2028-\u202e\u2066-\u2069]/.test(line)){
+        el('line')?.setAttribute('aria-invalid','true');
+        throw Error('Use one line without text direction controls.');
+      }
+      const result=ShelfPrint.draw(canvas,summary,ink,preset,line);
+      if(!result.fits){
+        el('line')?.setAttribute('aria-invalid','true');
+        throw Error('Shorten the inscription to fit the print.');
+      }
+      pass=true;
+      const caption=ShelfCounts.caption(summary);
+      canvas.setAttribute('aria-label',caption+(line?' '+line:''));
+      const book=summary.total===1?'book':'books';
+      const month=summary.active===1?'month':'months';
+      notice(summary.total+' '+book+' in '+summary.active+' '+month);
+      el('summaryText').textContent=caption;
+    } catch(e){
+      notice(e.message,true);
+      const ctx=canvas.getContext('2d');
+      ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#fff8e9';ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle='#15392f';ctx.textAlign='center';ctx.font='bold '+(canvas.width/21)+'px Georgia,serif';
+      ctx.fillText('Check the highlighted field',canvas.width/2,canvas.height/2,canvas.width*.9);
+      canvas.setAttribute('aria-label','Check the highlighted field.');
+    }
+    el('textVersion').disabled=!pass;
+    for(const id of ['save','mobileSave']){
+      el(id).disabled=!pass||writing;
+      el(id).textContent='Save '+ext.toUpperCase();
+    }
+  }
+  async function save(){
+    if(!pass||writing)return;
+    writing=true;
+    el('save').disabled=el('mobileSave').disabled=true;
+    const initial=tick;
+    try {
+      const k=el('size').value,[w,h,ext]=ShelfPrint.presets[k];
+      const blob=ext==='bmp'?new Blob([bitmap24(w,h,canvas.getContext('2d').getImageData(0,0,w,h).data)],{type:'image/bmp'}):
+        await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      if(tick!==initial || !pass){
+        notice('The preview changed. Check it before saving.');return;
+      }
+      const url=URL.createObjectURL(blob),link=document.createElement('a');
+      link.href=url;
+      link.download='Reading-'+summary.year+'-'+w+'x'+h+(example?'-example':'')+'.'+ext;
+      document.body.append(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      notice(ext.toUpperCase()+' prepared · '+w+' × '+h);
+    }catch{notice('Unable to prepare this image. Try a smaller preset.',true);}
+    finally{writing=false;el('save').disabled=el('mobileSave').disabled=!pass;}
+  }
+  for(const id of ['save','mobileSave'])el(id).addEventListener('click',save);
+  for(const choice of document.querySelectorAll('input[type=radio]'))choice.addEventListener('change',refresh);
+  el('year').addEventListener('input',edited);
+  el('size').addEventListener('change',refresh);
+  el('example').addEventListener('click',()=>set(demo,thisYear,'Example year',true));
+  el('clear').addEventListener('click',()=>set(Array(12).fill(0),Number(el('year').value)||thisYear,'Counts cleared'));
+  el('openGuide').onclick=()=>el('guide').showModal();
+  el('textVersion').onclick=()=>el('summary').showModal();
+  for(const btn of document.querySelectorAll('.close'))btn.onclick=()=>btn.closest('dialog').close();
+  set(demo,thisYear,'Example year',true);
+})();</script>
+</body>
+</html>
