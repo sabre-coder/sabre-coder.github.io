@@ -1,9 +1,9 @@
 # Sabre Tools
 
 [Open the tool directory](https://sabre-coder.github.io/) or see the
-[machine-readable index](docs/tools.json). Three free browser demos
-include card game sound effects, an EV charging comparison and an
-explanation of incoming Bitcoin rows in wallet exports.
+[machine-readable index](docs/tools.json). Four free browser demos
+cover card game sound effects, EV charging costs, wallet history exports
+and [GitHub release download counts](https://sabre-coder.github.io/buck/).
 
 The index is static HTML, CSS and JavaScript. No build step, tracking
 scripts or third-party packages. Audio loads on request from the separate
@@ -19,8 +19,8 @@ different prices at each stop. The CSV guide and examples are fictional.
 Projects were created with AI assistance.
 
 The public site is served from `docs/`. Its [sitemap](docs/sitemap.xml)
-lists the directory and the three linked demo pages. The directory includes
-five further examples on GitHub. No indexing or search ranking is guaranteed.
+lists the directory and the four linked demo pages. The directory includes
+four further examples on GitHub. No indexing or search ranking is guaranteed.
 
 ## Agent skills
 
