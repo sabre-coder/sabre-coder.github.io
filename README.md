@@ -1,7 +1,7 @@
 # Sabre Tools
 
 [Open the tool directory](https://sabre-coder.github.io/) or see the
-[machine-readable index](docs/tools.json). Ten free browser demos
+[machine-readable index](docs/tools.json). Eleven free browser demos
 cover card game sound effects, EV memberships,
 [kerbside charging costs](https://sabre-coder.github.io/ev-pass-check/kerbside/),
 [wallet history exports](https://sabre-coder.github.io/bitcoin-statement-kit/#units),
@@ -9,6 +9,7 @@ cover card game sound effects, EV memberships,
 [a reading recap](https://sabre-coder.github.io/reading-shelf/),
 [illustrated sleep calendars](https://sabre-coder.github.io/ink-calendar/),
 [printable QR signs](https://sabre-coder.github.io/qr-sign/),
+[folding signs for musicians](https://sabre-coder.github.io/gig-sign/),
 [e-ink icons](https://sabre-coder.github.io/ink-icons/)
 and [GitHub release download counts](https://sabre-coder.github.io/buck/).
 
@@ -34,7 +35,9 @@ keep their project licences. Code for this directory uses the
 including its code and drawings is excluded and has its own
 [personal-use terms](docs/ink-calendar/TERMS.md). [Counter Card](docs/qr-sign/)
 has [separate terms for free personal and business signs](docs/qr-sign/TERMS.md).
-Its editor runs locally without sending the provided image to a server.
+[Gig Sign](docs/gig-sign/) folds into a table tent, with its own
+[terms for one QR image on both sides](docs/gig-sign/TERMS.md).
+Both editors lay out your images without uploading them.
 The [reading recap](docs/reading-shelf/) has its own
 [personal-use and sharing terms](docs/reading-shelf/TERMS.md).
 
@@ -52,7 +55,7 @@ Each individual SVG includes its own MIT notice. Projects were created
 with AI assistance.
 
 The public site is served from `docs/`. Its [sitemap](docs/sitemap.xml)
-lists the directory and the ten linked demo pages. The directory includes
+lists the directory and the eleven linked demo pages. The directory includes
 five more projects on GitHub, including the offline
 [Commit Letter editor](https://github.com/sabre-coder/commit-letter). No indexing or search ranking is guaranteed.
 

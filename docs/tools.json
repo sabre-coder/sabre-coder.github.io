@@ -85,7 +85,7 @@
       "name": "Buck release audit",
       "source": "https://github.com/sabre-coder/buck",
       "input": "A public GitHub repository or release link, the number of known test downloads per file, optional earlier JSON snapshot",
-      "output": "Unexplained requests by file, an interactive example of automated downloads and a cumulative JSON snapshot",
+      "output": "Unexplained requests by file, a scan scenario, a Markdown report and a cumulative JSON snapshot",
       "scope": "Free MIT browser tool and Python audit. The browser sends requested public release lookups to GitHub. Snapshots are read locally.",
       "demo": "https://sabre-coder.github.io/buck/",
       "skill": "https://github.com/sabre-coder/buck/tree/main/skills/release-check"
@@ -137,6 +137,16 @@
       "output": "5 × 7 inch sign as a 300 ppi PNG or as a PDF on A4 or US Letter",
       "scope": "One-code signs are free for your own personal or business use. Scan the print independently. The editor cannot verify destinations.",
       "licence": "https://github.com/sabre-coder/counter-card/blob/v1.0.0/LICENSE.md"
+    },
+    {
+      "id": "gig-sign",
+      "name": "Gig Sign",
+      "demo": "https://sabre-coder.github.io/gig-sign/",
+      "source": "https://github.com/sabre-coder/counter-card#music-table-tents",
+      "input": "One reusable public QR image as a square PNG, 128–4096 pixels per side, up to 4 MiB. Artist name, headline and destination label.",
+      "output": "One printable table tent with the same code on both sides. A4 or US Letter PDF with trim and fold marks, or a 7 × 10 inch PNG at 300 ppi.",
+      "scope": "Free single destination for the creator or business. The QR image stays in the browser. Scan printed destinations independently.",
+      "licence": "https://github.com/sabre-coder/sabre-coder.github.io/blob/main/docs/gig-sign/TERMS.md"
     },
     {
       "id": "reading-shelf",
