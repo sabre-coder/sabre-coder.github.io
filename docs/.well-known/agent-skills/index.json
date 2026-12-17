@@ -21,6 +21,13 @@
       "type": "archive",
       "url": "https://github.com/sabre-coder/bitcoin-statement-kit/releases/download/skill-v1.0.0/wallet-history-csv.zip",
       "digest": "sha256:43784c695964a117398f37ff65136bfef0acd7a58cfe3b73f39b8b087c6ad848"
+    },
+    {
+      "name": "release-check",
+      "description": "Check public GitHub release asset counters, subtract known test requests, compare two Buck snapshots and explain whether complete sets of requests could account for apparent demand. Use for download audits, launch reviews and questions about automated traffic.",
+      "type": "archive",
+      "url": "https://sabre-coder.github.io/.well-known/agent-skills/release-check-v1.0.0.zip",
+      "digest": "sha256:63ccd4f6bb98e2da273935a6e646edd036ed1fe0e9ccb58163fdf4772b80776f"
     }
   ]
 }

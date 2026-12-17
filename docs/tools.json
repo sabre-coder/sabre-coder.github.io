@@ -66,7 +66,8 @@
       "input": "A public GitHub repository or release link, the number of known test downloads per file, optional earlier JSON snapshot",
       "output": "Unexplained requests by file, an interactive example of automated downloads and a cumulative JSON snapshot",
       "scope": "Free MIT browser tool and Python audit. The browser sends requested public release lookups to GitHub. Snapshots are read locally.",
-      "demo": "https://sabre-coder.github.io/buck/"
+      "demo": "https://sabre-coder.github.io/buck/",
+      "skill": "https://github.com/sabre-coder/buck/tree/main/skills/release-check"
     },
     {
       "id": "groceries",
