@@ -1,0 +1,31 @@
+{
+  "name": "wallet-history-csv",
+  "version": "1.0.0",
+  "description": "Summarise incoming Bitcoin by month from an exported Electrum or Sparrow CSV or a Bitcoin Receipt Log file. Keep the records offline.",
+  "author": {
+    "name": "sabre-coder",
+    "url": "https://github.com/sabre-coder"
+  },
+  "homepage": "https://sabre-coder.github.io/bitcoin-statement-kit/",
+  "repository": "https://github.com/sabre-coder/sabre-coder.github.io",
+  "license": "MIT",
+  "keywords": [
+    "bitcoin",
+    "csv",
+    "offline"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Wallet History CSV",
+    "shortDescription": "Summarise incoming Bitcoin by month from an exported Electrum or Sparrow CSV or a Bitcoin Receipt Log file.",
+    "longDescription": "Summarise incoming Bitcoin by month from an exported Electrum or Sparrow CSV or a Bitcoin Receipt Log file. Keep the records offline.",
+    "category": "Productivity",
+    "developerName": "sabre-coder",
+    "websiteURL": "https://sabre-coder.github.io/bitcoin-statement-kit/",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "defaultPrompt": [
+      "Summarise the five incoming entries in the fictional Sparrow CSV for March 2026. Use only the bundled example."
+    ]
+  }
+}

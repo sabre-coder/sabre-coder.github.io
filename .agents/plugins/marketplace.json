@@ -1,0 +1,44 @@
+{
+  "name": "sabre-tools",
+  "interface": {
+    "displayName": "Sabre Tools"
+  },
+  "plugins": [
+    {
+      "name": "release-check",
+      "source": {
+        "source": "local",
+        "path": "./plugins/release-check"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "wallet-history-csv",
+      "source": {
+        "source": "local",
+        "path": "./plugins/wallet-history-csv"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "card-table-sounds",
+      "source": {
+        "source": "local",
+        "path": "./plugins/card-table-sounds"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}

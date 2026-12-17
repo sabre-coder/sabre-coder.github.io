@@ -12,6 +12,18 @@ cover card game sound effects, EV memberships,
 [e-ink icons](https://sabre-coder.github.io/ink-icons/)
 and [GitHub release download counts](https://sabre-coder.github.io/buck/).
 
+## Plugins for Codex and Claude Code
+
+[Try three agent plugins](PLUGINS.md) for reviewing GitHub release counts,
+summarising wallet CSVs and picking card game audio. See the
+[Codex catalogue](.agents/plugins/marketplace.json) and
+[Claude Code catalogue](.claude-plugin/marketplace.json).
+Each plugin includes an [Agent Plugins](https://agent-plugins.org/) manifest
+and the same local scripts as the standalone skill archives. The scripts
+have MIT licences. Card Table audio requires [CC BY 4.0 credit](plugins/card-table-sounds/skills/card-table-sounds/assets/CREDITS.txt).
+
+## Browser tools
+
 The index is static HTML, CSS and JavaScript. No build step, tracking
 scripts or third-party packages. Audio loads on request from the separate
 [Card Table project](https://github.com/sabre-coder/card-table-sounds)

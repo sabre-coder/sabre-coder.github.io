@@ -1,0 +1,31 @@
+{
+  "name": "release-check",
+  "version": "1.0.0",
+  "description": "Compare GitHub release counters and subtract your own tests. Check whether a complete pass over all files could explain the remaining requests.",
+  "author": {
+    "name": "sabre-coder",
+    "url": "https://github.com/sabre-coder"
+  },
+  "homepage": "https://sabre-coder.github.io/buck/",
+  "repository": "https://github.com/sabre-coder/sabre-coder.github.io",
+  "license": "MIT",
+  "keywords": [
+    "github",
+    "releases",
+    "download-counts"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Release Check",
+    "shortDescription": "Compare GitHub release counters and subtract your own tests.",
+    "longDescription": "Compare GitHub release counters and subtract your own tests. Check whether a complete pass over all files could explain the remaining requests.",
+    "category": "Developer Tools",
+    "developerName": "sabre-coder",
+    "websiteURL": "https://sabre-coder.github.io/buck/",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "defaultPrompt": [
+      "Compare the built-in Release Check snapshots and explain how much a scanner could account for."
+    ]
+  }
+}

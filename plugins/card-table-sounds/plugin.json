@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "card-table-sounds",
+  "version": "1.0.0",
+  "description": "Choose original card game sound effects for draws, deals and scores. Export WAV clips or an audio sprite with the required credit.",
+  "author": {
+    "name": "sabre-coder",
+    "url": "https://github.com/sabre-coder"
+  },
+  "homepage": "https://sabre-coder.github.io/card-table-sounds/",
+  "repository": "https://github.com/sabre-coder/sabre-coder.github.io",
+  "license": "MIT AND CC-BY-4.0",
+  "keywords": [
+    "game-audio",
+    "sound-effects",
+    "wav"
+  ]
+}

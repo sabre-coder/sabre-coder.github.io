@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "release-check",
+  "version": "1.0.0",
+  "description": "Compare GitHub release counters and subtract your own tests. Check whether a complete pass over all files could explain the remaining requests.",
+  "author": {
+    "name": "sabre-coder",
+    "url": "https://github.com/sabre-coder"
+  },
+  "homepage": "https://sabre-coder.github.io/buck/",
+  "repository": "https://github.com/sabre-coder/sabre-coder.github.io",
+  "license": "MIT",
+  "keywords": [
+    "github",
+    "releases",
+    "download-counts"
+  ]
+}

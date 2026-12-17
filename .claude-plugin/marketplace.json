@@ -1,0 +1,28 @@
+{
+  "name": "sabre-tools",
+  "owner": {
+    "name": "sabre-coder",
+    "url": "https://github.com/sabre-coder"
+  },
+  "metadata": {
+    "description": "Local tools for release counts, wallet CSV summaries and game audio.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "release-check",
+      "source": "./plugins/release-check",
+      "description": "Compare GitHub release counters and subtract your own tests. Check whether a complete pass over all files could explain the remaining requests."
+    },
+    {
+      "name": "wallet-history-csv",
+      "source": "./plugins/wallet-history-csv",
+      "description": "Summarise incoming Bitcoin by month from an exported Electrum or Sparrow CSV or a Bitcoin Receipt Log file. Keep the records offline."
+    },
+    {
+      "name": "card-table-sounds",
+      "source": "./plugins/card-table-sounds",
+      "description": "Choose original card game sound effects for draws, deals and scores. Export WAV clips or an audio sprite with the required credit."
+    }
+  ]
+}

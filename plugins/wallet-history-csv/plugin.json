@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wallet-history-csv",
+  "version": "1.0.0",
+  "description": "Summarise incoming Bitcoin by month from an exported Electrum or Sparrow CSV or a Bitcoin Receipt Log file. Keep the records offline.",
+  "author": {
+    "name": "sabre-coder",
+    "url": "https://github.com/sabre-coder"
+  },
+  "homepage": "https://sabre-coder.github.io/bitcoin-statement-kit/",
+  "repository": "https://github.com/sabre-coder/sabre-coder.github.io",
+  "license": "MIT",
+  "keywords": [
+    "bitcoin",
+    "csv",
+    "offline"
+  ]
+}

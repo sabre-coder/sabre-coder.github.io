@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Release Check"
+  short_description: "Compare release requests and known test downloads"
+  default_prompt: "Use $release-check to compare my two saved release snapshots and explain which requests a complete scan could account for."
