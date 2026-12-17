@@ -22,7 +22,7 @@
       "module": "https://github.com/sabre-coder/ev-pass-check/blob/main/docs/price.mjs",
       "input": "One fee in dollars plus up to 180 stops, each with kWh, two rates in cents per kWh and common fees in dollars",
       "output": "Comparison in cents, CSV",
-      "scope": "Free MIT calculator and CSV. Separate terms for the 12-period workbook."
+      "scope": "Free MIT calculator and CSV. Separate household terms cover the 12-period workbook and 31-day charging log."
     },
     {
       "id": "kerbside",
@@ -61,6 +61,16 @@
       "input": "Three example Python validators and test cases",
       "output": "Version-pinned v1 and v2 comparisons",
       "scope": "MIT samples"
+    },
+    {
+      "id": "sats-progress",
+      "name": "Sats Progress",
+      "demo": "https://sabre-coder.github.io/sats-progress/",
+      "source": "https://github.com/sabre-coder/bitcoin-receipt-log/tree/main/progress",
+      "module": "https://github.com/sabre-coder/bitcoin-receipt-log/blob/main/progress/card.mjs",
+      "input": "Manual total and goal in whole sats or a built-in fictional example. Optional UTC start date and required end date.",
+      "output": "Static SVG and PNG goal cards or percentage badges with relative Markdown image syntax",
+      "scope": "Free MIT editor. File import runs only offline. Figures are supplied by the user and cannot verify a payment."
     },
     {
       "id": "receipt-log",

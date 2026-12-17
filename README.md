@@ -1,10 +1,11 @@
 # Sabre Tools
 
 [Open the tool directory](https://sabre-coder.github.io/) or see the
-[machine-readable index](docs/tools.json). Nine free browser demos
+[machine-readable index](docs/tools.json). Ten free browser demos
 cover card game sound effects, EV memberships,
 [kerbside charging costs](https://sabre-coder.github.io/ev-pass-check/kerbside/),
 [wallet history exports](https://sabre-coder.github.io/bitcoin-statement-kit/#units),
+[Sats Progress badges](https://sabre-coder.github.io/sats-progress/),
 [a reading recap](https://sabre-coder.github.io/reading-shelf/),
 [illustrated sleep calendars](https://sabre-coder.github.io/ink-calendar/),
 [printable QR signs](https://sabre-coder.github.io/qr-sign/),
@@ -25,6 +26,11 @@ Its editor runs locally without sending the provided image to a server.
 The [reading recap](docs/reading-shelf/) has its own
 [personal-use and sharing terms](docs/reading-shelf/TERMS.md).
 
+[Sats Progress](docs/sats-progress/) makes an SVG or PNG with a Bitcoin goal
+percentage and optional totals. It takes a manual amount or a fictional log.
+[The MIT source](https://github.com/sabre-coder/bitcoin-receipt-log/tree/main/progress)
+also builds an offline version that reads a local Markdown receipt log.
+
 The charging example divides the pass fee by a constant discount in the same
 units. It rounds up to a hundredth of a kWh. The full calculator supports
 different prices at each stop. The CSV guide and examples are fictional.
@@ -34,7 +40,7 @@ Each individual SVG includes its own MIT notice. Projects were created
 with AI assistance.
 
 The public site is served from `docs/`. Its [sitemap](docs/sitemap.xml)
-lists the directory and the eight linked demo pages. The directory includes
+lists the directory and the ten linked demo pages. The directory includes
 five more projects on GitHub, including the offline
 [Commit Letter editor](https://github.com/sabre-coder/commit-letter). No indexing or search ranking is guaranteed.
 
