@@ -132,7 +132,7 @@ function monthGrid(year,month,first){
     days:Array.from({length:7},(_,i)=>dayNames[(first+i)%7]),
     entries:Array.from({length:42},(_,i)=>(i>=start&&i<start+n)?String(i-start+1):'')};
 }
-function calendarArt(g,ink,paper,design,grid,ry,face,rule,typeset){
+function calendarArt(g,ink,paper,design,grid,ry,face,rule,typeset,owner,motto){
   g.fillStyle=ink;
   typeset(grid.title,-ry*.825,73,710,35);
   rule(-ry*.73,125);
@@ -153,7 +153,10 @@ function calendarArt(g,ink,paper,design,grid,ry,face,rule,typeset){
   const hasLastRow=grid.entries[35]!=='';
   const offset=hasLastRow ? .04 : 0;
   rule(ry*(.61+offset),151);
-  typeset('Just one more page',ry*(.759+offset),40,695,26,true);
+  const heading=owner||(motto?'':'Just one more page');
+  const fitName=!heading||typeset(heading,ry*((motto ? .694:.759)+offset),owner?56:40,695,26,!owner);
+  const fitLine=!motto||typeset(motto,ry*((owner ? .782:.759)+offset),36,695,22,true);
+  return [fitName,fitLine];
 }
 // Windows BITMAPINFOHEADER, uncompressed BGR rows, four-byte scanline alignment.
 function bitmap24(width,height,rgba){
@@ -187,21 +190,34 @@ function setupMonth(){
 const by=id=>document.getElementById(id);
 const canvas=by('print');
 const texts={lamp:['The night desk','A reading lamp, books and leaves'],folio:['Herbarium','An open book with branches growing from its pages'],ridge:['Moon lake','Moonlit mountains above a lake framed by pines']};
+const tidy=id=>by(id).value.trim().replace(/\s+/gu,' ').normalize('NFC');
 let valid=false;
+let personalised=false;
 let slug='', bmp=false;
 setupMonth();
-function draw(){
+function draw(showText=true){
   valid=false;
   by('save').disabled=true;
   canvas.hidden=true;
+  canvas.removeAttribute('aria-label');
+  if(canvas.width && !tidy('owner') && !tidy('line'))canvas.getContext('2d',{alpha:false}).clearRect(0,0,canvas.width,canvas.height);
   by('printTitle').textContent='Check settings';
   by('result').textContent='';
   by('issue').textContent='';
+
+  const preview=showText && by('lettering').open;
+  const personalName=preview?tidy('owner'):'', motto=preview?tidy('line'):'';
+  for(const id of ['owner','line'])by(id).removeAttribute('aria-invalid');
+  by('example').disabled=Boolean(by('owner').value||by('line').value);
+  personalised=Boolean(personalName||motto);
   bmp=['480,800','528,792'].includes(by('size').value);
   const fmt=bmp?'BMP':'PNG';
   by('kind').textContent=bmp?'Uncompressed BMP for manual use with CrossPoint.':'PNG for software that accepts custom sleep images.';
   by('monthPanel').hidden=!by('calendar').checked;
-  by('save').textContent='Save free '+fmt;
+  by('save').textContent='Save free '+fmt+(personalised?' without inscription':'');
+  by('cost').textContent=personalised?
+      'Preview only. The free file leaves out your name and inscription.':
+      'Free for personal use. Your image is made in this browser.';
   const custom=by('size').value==='custom';
   by('custom').hidden=!custom;
   by('year').removeAttribute('aria-invalid');
@@ -224,7 +240,7 @@ function draw(){
   const design=document.querySelector('input[name="design"]:checked').value;
   slug=design+'-'+width+'x'+height+(by('night').checked?'-night':'');
   if(grid)slug+='-'+by('year').valueAsNumber+'-'+String(by('month').value).padStart(2,'0')+(by('week').value==='1'?'-mon':'-sun');
-  by('printTitle').textContent=grid?grid.title:texts[design][0];
+  by('printTitle').textContent=(personalised?'Preview · ':'')+(grid?grid.title:texts[design][0]);
   by('dimensions').textContent=width+' × '+height+' px';
   const dark=by('night').checked;
   const ink=dark?'#fff':'#000',paper=dark?'#000':'#fff';
@@ -271,16 +287,17 @@ function draw(){
     return true;
   }
   const upper=-ry*.76, lower=ry*.76;
-  const head=grid?grid.title:texts[design][0];
-  const tail='Just one more page';
+  let fitName,fitLine;
+  const head=personalName||(grid?grid.title:texts[design][0]);
+  const tail=motto||'Just one more page';
   if(grid){
-    calendarArt(g,ink,paper,design,grid,ry,face,rule,typeset);
+    [fitName,fitLine]=calendarArt(g,ink,paper,design,grid,ry,face,rule,typeset,personalName,motto);
   }else{
-  header('INTERLUDE',upper);
+  header(personalName?'EX LIBRIS':'INTERLUDE',upper);
   rule(upper+49,157);
   g.save();g.translate(-400,-405);illustration(g,design,ink,paper);g.restore();
-  typeset(head,ry*.46,83,710,27);
-  typeset(tail,ry*.635,37,710,22,true);
+  fitName=typeset(head,ry*.46,83,710,27);
+  fitLine=typeset(tail,ry*.635,37,710,22,true);
   rule(lower+22,118);
   }
   // Emoji fonts and subpixel text can contain colour. Preserve only luminance.
@@ -293,12 +310,18 @@ function draw(){
     }
   }
   g.putImageData(pixels,0,0);
-  canvas.setAttribute('aria-label', [texts[design][1],head,tail,dark?'White on black':'Black on white'].filter(Boolean).join('. '));
+  canvas.setAttribute('aria-label', [texts[design][1],fitName?head:'',fitLine&&(!grid||motto||!personalName)?tail:'',grid&&personalName?grid.title:'',dark?'White on black':'Black on white'].filter(Boolean).join('. '));
   canvas.hidden=false;
+  if(!fitName||!fitLine) {
+    if(!fitName)by('owner').setAttribute('aria-invalid','true');
+    if(!fitLine)by('line').setAttribute('aria-invalid','true');
+    by('issue').textContent='Please shorten the '+(!fitName?'name':'inscription')+' so the letters fit at a readable size.';
+    return;
+  }
   valid=true;by('save').disabled=false;
 }
 function download(){
-  if(!valid)return;
+  if(!valid || personalised)return;
   const fmt=bmp?'BMP':'PNG';
   const name='bookplate-'+slug+'.'+fmt.toLowerCase();
   by('result').textContent='Preparing '+fmt+'…';
@@ -318,7 +341,31 @@ function download(){
 for (const field of document.querySelectorAll('main input, main select')){
   field.addEventListener('input',draw);
 }
+by('clear').onclick=()=>{by('owner').value='';by('line').value='';draw();by('owner').focus();};
 by('jump').onclick=()=>{by('paper').focus();by('paper').scrollIntoView({block:'center'});};
 by('guide').onclick=()=>{by('instructions').open=true;};
-by('save').onclick=()=>{draw();download();};
+by('lettering').ontoggle=()=>draw();
+by('example').onclick=()=>{
+  if(by('owner').value||by('line').value)return;
+  by('owner').value='Mira';
+  by('line').value='A chapter before dawn';
+  draw();by('owner').focus();by('owner').select();
+};
+by('save').onclick=()=>{
+  // Encode only the uninscribed version. Both toBlob and bitmap24 take
+  // their snapshot before the customised preview is restored.
+  draw();
+  if(!valid)return;
+  if(!personalised){download();return;}
+  try{draw(false);download();}
+  finally{
+    const message=by('result').textContent;
+    draw();
+    by('result').textContent=message;
+  }
+};
+window.addEventListener('pagehide',()=>{
+  by('owner').value='';by('line').value='';draw();
+});
+if(location.hash==='#lettering')by('lettering').open=true;
 draw();

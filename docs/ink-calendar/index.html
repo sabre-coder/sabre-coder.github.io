@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Free e-reader sleep calendar for Xteink X4, X3 and KOReader · Lamp &amp; Leaf</title>
-<meta name="description" content="Create a monthly e-ink wallpaper with three illustrations. Download a 480 × 800 or 528 × 792 sleep BMP for CrossPoint, or a custom portrait PNG.">
+<meta name="description" content="Create a monthly e-ink wallpaper with three illustrations. Download a 480 × 800 or 528 × 792 sleep BMP for CrossPoint, or a custom portrait PNG. Preview a name or inscription in your browser.">
 <meta property="og:title" content="Sleep calendar · Lamp &amp; Leaf">
 <meta property="og:description" content="Pick a month and make a monochrome calendar for your sleeping e-reader.">
 <meta property="og:url" content="https://sabre-coder.github.io/ink-calendar/">
@@ -29,7 +29,7 @@
  <section aria-labelledby="title">
   <div class="tag">E-reader sleep screens</div>
   <h1 id="title">Sleep calendar</h1>
-  <p class="help">Make a monthly wallpaper for your Xteink X4, X3 or another e-reader. Choose a print and save a file that fits your screen.</p>
+  <p class="help">Make a monthly wallpaper for your Xteink X4, X3 or another e-reader. Try a name on your print. Save a free image without the inscription.</p>
   <fieldset>
    <legend>Illustration</legend>
    <div class="choices">
@@ -64,6 +64,16 @@
     <small>Calendar images stay on the selected month. Export again for a new month.</small>
   </div>
   <p class="filetype" id="kind"></p>
+  <details id="lettering">
+   <summary>Preview an inscription</summary>
+   <p class="help">Preview for free. Your text stays in this tab. Personalised downloads need a one-time Bookplate licence, available with Bitcoin or Ether.</p>
+   <button class="plain" id="example">Try an example</button>
+   <div class="row"><label for="owner">Name or initials <span class="help">· optional</span></label><button id="clear" class="plain">Clear text</button></div>
+   <input id="owner" type="text" autocomplete="off" maxlength="50" dir="auto" placeholder="Try your name" spellcheck="false">
+   <div class="group"><label for="line">Short inscription <span class="help">· optional</span></label>
+   <input id="line" type="text" autocomplete="off" dir="auto" maxlength="70" placeholder="Just one more page" spellcheck="false"></div>
+   <p class="edition"><a id="edition" href="https://github.com/sabre-coder/bookplate/releases/download/v1.1.0-beta.1/Bookplate.html">Download Bookplate</a> to keep your inscription. Open the file in a browser and enter the text again. <a href="https://github.com/sabre-coder/bookplate#what-is-free">Licence and fees</a></p>
+  </details>
   <div class="mobileJump row">
     <button class="plain" id="jump">See preview</button>
   </div>
@@ -71,7 +81,7 @@
   <p id="issue" role="alert"></p>
   <button id="save" class="primary" aria-describedby="cost issue">Save free print</button>
   <p id="result" role="status"></p>
-  <p class="next"><a href="#instructions" id="guide">How to install your image</a> · <a href="https://github.com/sabre-coder/lamp-and-leaf#bookplate">Standalone editor and inscriptions</a></p>
+  <p class="next"><a href="#instructions" id="guide">How to install your image</a></p>
   <noscript>This calendar needs JavaScript enabled in a web browser.</noscript>
  </section>
 </article>
@@ -84,8 +94,8 @@
 </details>
 <details>
  <summary>Personal use and privacy</summary>
- <p>You can save and use all three designs and their calendars free on your own devices. Please keep the files for yourself. Licence terms exclude redistribution, commercial printing, sales and product bundles. Applicable consumer rights remain unchanged.</p>
- <p>The page creates the file on your device. The calendar uses your device clock to choose an initial month. The page has no trackers or upload function. Hosting is provided by GitHub Pages.</p>
+ <p>Save all three designs and their calendars without custom text for free on your own devices. Inscription previews are free. Keep a personalised print using the separate Bookplate editor and its personal licence. Please keep the files for yourself. Licence terms exclude redistribution, commercial printing, sales and product bundles. Applicable consumer rights remain unchanged.</p>
+ <p>The page creates the file on your device. It never adds your inscription to a link or to a downloaded file. Use Clear text to erase it before sharing your screen. The calendar uses your device clock to choose an initial month. The page has no trackers or upload function. Hosting is provided by GitHub Pages.</p>
  <p>Original drawings and code by sabre-coder with AI assistance. This independent project has no affiliation with Xteink, CrossPoint or KOReader.</p>
 </details>
 <footer class="foot">

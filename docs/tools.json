@@ -153,9 +153,9 @@
       "name": "Bookplate sleep calendar",
       "demo": "https://sabre-coder.github.io/ink-calendar/",
       "source": "https://github.com/sabre-coder/lamp-and-leaf#bookplate",
-      "input": "Month, year 2000–2099, week start, drawing, colour scheme and screen dimensions",
+      "input": "Month, year 2000–2099, week start, drawing, colour scheme, screen dimensions and optional preview text",
       "output": "24-bit uncompressed BMP for Xteink X4 or X3 with CrossPoint, or a portrait PNG",
-      "scope": "Free for personal use. Each image stays on the selected month. The browser creates it locally.",
+      "scope": "Personal use. Preview your own inscription locally. Web downloads omit the inscription. Personalised exports require the separate Bookplate editor and licence. Each calendar stays on the selected month.",
       "licence": "https://github.com/sabre-coder/sabre-coder.github.io/blob/main/docs/ink-calendar/TERMS.md"
     },
     {

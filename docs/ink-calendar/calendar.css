@@ -40,7 +40,7 @@ label.tick{display:flex;align-items:center;gap:9px;cursor:pointer;text-align:lef
 .tick input{flex-shrink:0;width:19px;height:19px;margin:2px 0}
 [hidden]{display:none!important}
 
-
+.group{margin-top:14px}
 #issue{font-weight:600;color:var(--berry);font-size:14px}
 #result{font-size:14px}
 details{border-top:1px solid var(--rule);padding:16px 0}
@@ -97,4 +97,14 @@ a:hover{color:var(--berry)}
 #kind{border-left:3px solid var(--rule);padding:2px 0 2px 11px}
 #instructions{scroll-margin-top:16px}
 #guide{display:inline}
+#lettering{margin:18px 0 2px;border-block:1px solid var(--rule)}
+#lettering[open] summary{margin-bottom:12px}
+#lettering summary{color:var(--dark);font-size:20px}
+#lettering .row{flex-wrap:wrap}
+#lettering p{font-size:14px}
+#lettering .edition{padding:12px 15px;background:#ebebdf;margin:16px 0 0}
+.edition a{font-weight:650}
+#example,#clear{min-height:30px}
+input[type=text]::placeholder{color:#62685c;opacity:1}
+#lettering:target{scroll-margin-top:18px}
 @media(max-width:330px){h1{font-size:38px}.mark{font-size:19px}.tick{font-size:13px}}

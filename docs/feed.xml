@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://sabre-coder.github.io/feed.xml</id>
   <title>Sabre Tools · Free browser tools</title>
-  <updated>2026-12-19T03:51:07Z</updated>
+  <updated>2026-12-19T04:36:20Z</updated>
   <author><name>Sabre Tools</name><uri>https://sabre-coder.github.io/</uri></author>
   <link rel="self" type="application/atom+xml" href="https://sabre-coder.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/"/>
+  <entry>
+    <id>https://sabre-coder.github.io/ink-calendar/</id>
+    <title>Preview a name on your e-reader sleep calendar</title>
+    <updated>2026-12-19T04:36:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/ink-calendar/"/>
+    <category term="Reading"/>
+    <summary>Try an inscription on a monthly calendar or a standalone drawing. Preview your text in the browser, then save the free version without the inscription.</summary>
+  </entry>
   <entry>
     <id>https://sabre-coder.github.io/ink-icons/</id>
     <title>Copy SVG code for ZenOS and KOReader icons</title>
@@ -117,13 +125,5 @@
     <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/qr-sign/"/>
     <category term="Print"/>
     <summary>Place a public QR image and a destination label on a counter sign. Download a print-ready PDF with trim marks or a 300 ppi PNG.</summary>
-  </entry>
-  <entry>
-    <id>https://sabre-coder.github.io/ink-calendar/</id>
-    <title>Make an e-reader sleep screen calendar</title>
-    <updated>2026-12-17T05:38:09Z</updated>
-    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/ink-calendar/"/>
-    <category term="Reading"/>
-    <summary>Pick the month, first day of the week, ink colour and image size. Save a monochrome calendar for an e-reader.</summary>
   </entry>
 </feed>
