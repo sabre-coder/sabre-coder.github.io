@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://sabre-coder.github.io/feed.xml</id>
   <title>Sabre Tools · Free browser tools</title>
-  <updated>2026-12-17T14:18:02Z</updated>
+  <updated>2026-12-19T03:51:07Z</updated>
   <author><name>Sabre Tools</name><uri>https://sabre-coder.github.io/</uri></author>
   <link rel="self" type="application/atom+xml" href="https://sabre-coder.github.io/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/"/>
+  <entry>
+    <id>https://sabre-coder.github.io/ink-icons/</id>
+    <title>Copy SVG code for ZenOS and KOReader icons</title>
+    <updated>2026-12-19T03:51:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/ink-icons/"/>
+    <category term="Reading"/>
+    <summary>Pick any of 261 filenames and copy the matching SVG with its MIT licence. Save the same file directly or select the code when clipboard access is blocked.</summary>
+  </entry>
   <entry>
     <id>https://sabre-coder.github.io/second-stop/</id>
     <title>Is a second supermarket worth it?</title>
@@ -117,13 +125,5 @@
     <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/ink-calendar/"/>
     <category term="Reading"/>
     <summary>Pick the month, first day of the week, ink colour and image size. Save a monochrome calendar for an e-reader.</summary>
-  </entry>
-  <entry>
-    <id>https://sabre-coder.github.io/ink-icons/</id>
-    <title>Find monochrome e-reader icons</title>
-    <updated>2026-12-17T05:22:59Z</updated>
-    <link rel="alternate" type="text/html" href="https://sabre-coder.github.io/ink-icons/"/>
-    <category term="Reading"/>
-    <summary>Browse 131 original icons for ZenOS and KOReader. Search by control name, see night mode and save individual SVGs.</summary>
   </entry>
 </feed>

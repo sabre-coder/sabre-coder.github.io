@@ -23,7 +23,16 @@
     by('tiles').dataset.size=by('size').value;
     by('tiles').classList.toggle('inverted',by('night').checked);
   }
+  let revision=0;
+  function clearMessage(){
+    revision++;
+    by('result').textContent='';
+    by('source').hidden=true;
+    by('source').value='';
+    by('credit').hidden=true;
+  }
   function select(){
+    clearMessage();
     const name=by('filename').value;
     const area=current.keys.find(([n])=>n===name)[1];
     by('category').textContent=Array.from(by('area').options).find(o=>o.value===area).textContent;
@@ -35,17 +44,44 @@
       const name=tile.el.querySelector('span').textContent;
       by('sample').replaceChildren(...[1,2].map(()=>tile.el.querySelector('svg').cloneNode(true)));
       by('filename').replaceChildren(...tile.keys.map(([n])=>new Option(n+'.svg',n,false,n===name)));
-      select();by('viewer').showModal();
+      select();by('viewer').showModal();by('viewer').scrollTop=0;
     });
   }
+  function sourceText(){
+    return originals[current.index].replace('</svg>',notice+'</svg>');
+  }
+  function ready(message){
+    by('result').textContent=message;
+    by('credit').hidden=false;
+    by('credit').scrollIntoView({block:'nearest'});
+  }
+  by('copy').onclick=async()=>{
+    if(!current)return;
+    clearMessage();
+    const pending=revision, text=sourceText();
+    try{
+      await navigator.clipboard.writeText(text);
+    }catch{
+      if(revision!==pending||!by('viewer').open)return;
+      const source=by('source');
+      source.value=text;
+      source.hidden=false;
+      ready('Copy the selected SVG text below.');
+      source.focus();source.select();
+      return;
+    }
+    if(revision===pending&&by('viewer').open)ready('SVG code copied with the licence.');
+  };
   by('save').onclick=()=>{
     if(!current)return;
-    const file=originals[current.index].replace('</svg>',notice+'</svg>');
+    clearMessage();
+    const file=sourceText();
     const url=URL.createObjectURL(new Blob([file],{type:'image/svg+xml'}));
     const a=document.createElement('a');
     a.href=url;a.download=by('filename').value+'.svg';
     document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),15000);
+    ready('Look for '+a.download+' in your downloads.');
   };
   by('filename').onchange=select;
   by('dismiss').onclick=()=>by('viewer').close();

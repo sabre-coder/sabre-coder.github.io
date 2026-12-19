@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Lamp &amp; Leaf · 131 free e-ink icons for ZenOS and KOReader</title>
-<meta name="description" content="Search 261 ZenOS and KOReader icon names, preview light and dark ink at four sizes, and download individual MIT-licensed SVGs for your own projects.">
+<meta name="description" content="Search 261 ZenOS and KOReader icon names, preview light and dark ink at four sizes, and save or copy MIT-licensed SVGs for your own projects.">
 <link rel="canonical" href="https://sabre-coder.github.io/ink-icons/">
 <link rel="license" href="https://github.com/sabre-coder/lamp-and-leaf/blob/v1.0.0/LICENSE">
 <link rel="stylesheet" href="gallery.css">
@@ -18,7 +18,7 @@
  <section aria-labelledby="title" class="intro">
   <p class="meta">Monochrome icons · ZenOS / KOReader</p>
   <h1 id="title">Lamp &amp; Leaf</h1>
-  <p>Find a reading control by name or try a design at e-ink sizes. The 131 drawings cover 261 filenames. Choose a drawing to save a transparent SVG.</p>
+  <p>Find a reading control by name or try a design at e-ink sizes. The 131 drawings cover 261 filenames. Choose a drawing to save a file or copy the SVG code.</p>
   <nav aria-label="Download and setup"><a href="https://github.com/sabre-coder/lamp-and-leaf/releases/tag/v1.0.0" class="call">Get the full pack</a><a href="https://github.com/sabre-coder/lamp-and-leaf#install">Install on ZenOS</a><a href="https://github.com/sabre-coder/lamp-and-leaf#bookplate">Matching sleep screens</a></nav>
  </section>
  <section aria-label="Browse icons" id="browser">
@@ -172,7 +172,13 @@
  <label>Compatible filename<select id="filename"></select></label>
  <p id="category"></p>
  <p>The SVG has black strokes and a transparent background. Night mode inverts the preview only.</p>
- <button class="call" id="save">Save SVG</button>
+ <div class="export">
+  <button class="call" id="save">Save SVG</button>
+  <button id="copy" type="button">Copy SVG code</button>
+ </div>
+ <p id="result" role="status"></p>
+ <textarea id="source" aria-label="SVG source including the MIT licence" spellcheck="false" readonly hidden></textarea>
+ <p id="credit" hidden>Keep the MIT notice. <a href="https://github.com/sabre-coder/lamp-and-leaf/blob/main/SUPPORT.md" rel="noreferrer">Optional support for the icons</a></p>
 </dialog>
 </body>
 </html>
